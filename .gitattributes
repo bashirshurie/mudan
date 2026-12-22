@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.webp binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.woff binary
+*.woff2 binary
+
+# The importer verifies these exact bytes, including JSON and README line endings.
+catalog/** -text !eol
+# Keep both npm locks byte-identical to the source snapshot.
+package-lock.json -text !eol

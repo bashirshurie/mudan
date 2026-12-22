@@ -1,0 +1,7 @@
+{
+  "Collection": {
+    "home": "Bogga hore",
+    "collectionNotFound": "Xulashadan lama helin",
+    "browseCollectionAt": "Eeg xulashada {name} ee {siteName}"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "Sort": {
+    "nameAsc": "Magaca A ilaa Z",
+    "nameDesc": "Magaca Z ilaa A",
+    "priceAsc": "Qiimaha ugu hooseeya",
+    "priceDesc": "Qiimaha ugu sarreeya",
+    "placeholder": "Kala hormari"
+  },
+  "Filters": {
+    "title": "Shaandhee",
+    "clearAll": "Wada tirtir",
+    "filtersButton": "Shaandhee"
+  },
+  "Search": {
+    "title": "Raadi",
+    "pageTitle": "Raadi alaab",
+    "resultsFor": "Natiijooyinka “{query}”",
+    "resultsTitle": "Natiijooyinka “{query}”",
+    "metaDescription": "Ka raadi “{query}” dukaanka {siteName}",
+    "metaCatalogDescription": "Ka raadi dharka {siteName}"
+  },
+  "Browse": {
+    "filters": "Shaandhee",
+    "newest": "Kuwa ugu cusub",
+    "sort": "Kala hormari",
+    "low": "Qiimaha hoose ilaa kan sare",
+    "high": "Qiimaha sare ilaa kan hoose",
+    "lowFirst": "Ugu jaban",
+    "highFirst": "Ugu qaalisan",
+    "name": "Magaca, A ilaa Z",
+    "az": "A ilaa Z",
+    "featured": "Sida loo xulay",
+    "all": "Dhammaan",
+    "category": "Qaybta",
+    "size": "Cabbirka",
+    "color": "Midabka",
+    "price": "Qiimaha",
+    "under": "Ka yar $30",
+    "middle": "$30–$60",
+    "over": "Ka badan $60",
+    "show": "Muuji {count} shay",
+    "count": "{count} shay",
+    "reset": "Ka saar shaandhaynta",
+    "remove": "Ka saar {name}",
+    "clear": "Wada tirtir",
+    "updating": "Waa la cusboonaysiinayaa…",
+    "none": "Waxba lama helin",
+    "try": "Wax kale raadi ama ka saar shaandhaynta.",
+    "previous": "Hore",
+    "next": "Xiga",
+    "page": "Bogga {page} ee {pages}"
+  }
+}

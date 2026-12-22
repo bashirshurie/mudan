@@ -1,0 +1,1524 @@
+{
+  "schemaVersion": 1,
+  "brand": "MUDAN",
+  "languageCode": "en",
+  "currencyCode": "USD",
+  "collections": [
+    {
+      "name": "Abayas",
+      "slug": "abayas"
+    },
+    {
+      "name": "Jackets",
+      "slug": "jackets"
+    },
+    {
+      "name": "Garbasaar",
+      "slug": "garbasaar"
+    }
+  ],
+  "colors": [
+    {
+      "name": "Merlot",
+      "hex": "#6c182c"
+    },
+    {
+      "name": "Espresso",
+      "hex": "#492f27"
+    },
+    {
+      "name": "Black",
+      "hex": "#201e1f"
+    },
+    {
+      "name": "Ivory",
+      "hex": "#f3ebdc"
+    },
+    {
+      "name": "Camel",
+      "hex": "#b8885d"
+    },
+    {
+      "name": "Navy",
+      "hex": "#252c42"
+    },
+    {
+      "name": "Rose",
+      "hex": "#bf8986"
+    },
+    {
+      "name": "Almond",
+      "hex": "#d6bc9a"
+    },
+    {
+      "name": "Olive",
+      "hex": "#777550"
+    },
+    {
+      "name": "Mist",
+      "hex": "#a4bacc"
+    },
+    {
+      "name": "Mocha",
+      "hex": "#96755d"
+    }
+  ],
+  "products": [
+    {
+      "slug": "hodan-crepe-abaya",
+      "name": "Hodan Crepe Abaya",
+      "collection": "abayas",
+      "description": "Soft gathers at the shoulders open into loose sleeves and a sweeping skirt. A closed front keeps the drape uninterrupted.",
+      "fabric": "Matte crepe",
+      "care": "Cold hand wash and line dry in shade.",
+      "dimensions": null,
+      "displayOrder": 1,
+      "featuredAsset": {
+        "path": "images/hodan-crepe-abaya.webp",
+        "alt": "Hodan Crepe Abaya in Merlot",
+        "shownColor": "Merlot"
+      },
+      "options": {
+        "Color": [
+          "Merlot",
+          "Black",
+          "Mocha"
+        ],
+        "Size": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "MUDAN-HODAN-MER-XS",
+          "color": "Merlot",
+          "size": "XS",
+          "priceInCents": 6800,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-HODAN-MER-S",
+          "color": "Merlot",
+          "size": "S",
+          "priceInCents": 6800,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-HODAN-MER-M",
+          "color": "Merlot",
+          "size": "M",
+          "priceInCents": 6800,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-HODAN-MER-L",
+          "color": "Merlot",
+          "size": "L",
+          "priceInCents": 6800,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-HODAN-MER-XL",
+          "color": "Merlot",
+          "size": "XL",
+          "priceInCents": 6800,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-HODAN-MER-XXL",
+          "color": "Merlot",
+          "size": "XXL",
+          "priceInCents": 6800,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-HODAN-BLA-XS",
+          "color": "Black",
+          "size": "XS",
+          "priceInCents": 6800,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-HODAN-BLA-S",
+          "color": "Black",
+          "size": "S",
+          "priceInCents": 6800,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-HODAN-BLA-M",
+          "color": "Black",
+          "size": "M",
+          "priceInCents": 6800,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-HODAN-BLA-L",
+          "color": "Black",
+          "size": "L",
+          "priceInCents": 6800,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-HODAN-BLA-XL",
+          "color": "Black",
+          "size": "XL",
+          "priceInCents": 6800,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-HODAN-BLA-XXL",
+          "color": "Black",
+          "size": "XXL",
+          "priceInCents": 6800,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-HODAN-MOC-XS",
+          "color": "Mocha",
+          "size": "XS",
+          "priceInCents": 6800,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-HODAN-MOC-S",
+          "color": "Mocha",
+          "size": "S",
+          "priceInCents": 6800,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-HODAN-MOC-M",
+          "color": "Mocha",
+          "size": "M",
+          "priceInCents": 6800,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-HODAN-MOC-L",
+          "color": "Mocha",
+          "size": "L",
+          "priceInCents": 6800,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-HODAN-MOC-XL",
+          "color": "Mocha",
+          "size": "XL",
+          "priceInCents": 6800,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-HODAN-MOC-XXL",
+          "color": "Mocha",
+          "size": "XXL",
+          "priceInCents": 6800,
+          "initialStock": 6
+        }
+      ]
+    },
+    {
+      "slug": "imaan-tailored-jacket",
+      "name": "Imaan Tailored Jacket",
+      "collection": "jackets",
+      "description": "A relaxed, hip-length cut with notched lapels and dark buttons. The roomy shoulders leave space for a fine knit underneath.",
+      "fabric": "Lined cotton twill",
+      "care": "Dry clean and hang on a wide hanger.",
+      "dimensions": null,
+      "displayOrder": 2,
+      "featuredAsset": {
+        "path": "images/imaan-tailored-jacket.webp",
+        "alt": "Imaan Tailored Jacket in Ivory",
+        "shownColor": "Ivory"
+      },
+      "options": {
+        "Color": [
+          "Ivory",
+          "Navy",
+          "Camel"
+        ],
+        "Size": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "MUDAN-IMAAN-IVO-XS",
+          "color": "Ivory",
+          "size": "XS",
+          "priceInCents": 5600,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-IMAAN-IVO-S",
+          "color": "Ivory",
+          "size": "S",
+          "priceInCents": 5600,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-IMAAN-IVO-M",
+          "color": "Ivory",
+          "size": "M",
+          "priceInCents": 5600,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-IMAAN-IVO-L",
+          "color": "Ivory",
+          "size": "L",
+          "priceInCents": 5600,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-IMAAN-IVO-XL",
+          "color": "Ivory",
+          "size": "XL",
+          "priceInCents": 5600,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-IMAAN-IVO-XXL",
+          "color": "Ivory",
+          "size": "XXL",
+          "priceInCents": 5600,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-IMAAN-NAV-XS",
+          "color": "Navy",
+          "size": "XS",
+          "priceInCents": 5600,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-IMAAN-NAV-S",
+          "color": "Navy",
+          "size": "S",
+          "priceInCents": 5600,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-IMAAN-NAV-M",
+          "color": "Navy",
+          "size": "M",
+          "priceInCents": 5600,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-IMAAN-NAV-L",
+          "color": "Navy",
+          "size": "L",
+          "priceInCents": 5600,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-IMAAN-NAV-XL",
+          "color": "Navy",
+          "size": "XL",
+          "priceInCents": 5600,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-IMAAN-NAV-XXL",
+          "color": "Navy",
+          "size": "XXL",
+          "priceInCents": 5600,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-IMAAN-CAM-XS",
+          "color": "Camel",
+          "size": "XS",
+          "priceInCents": 5600,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-IMAAN-CAM-S",
+          "color": "Camel",
+          "size": "S",
+          "priceInCents": 5600,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-IMAAN-CAM-M",
+          "color": "Camel",
+          "size": "M",
+          "priceInCents": 5600,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-IMAAN-CAM-L",
+          "color": "Camel",
+          "size": "L",
+          "priceInCents": 5600,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-IMAAN-CAM-XL",
+          "color": "Camel",
+          "size": "XL",
+          "priceInCents": 5600,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-IMAAN-CAM-XXL",
+          "color": "Camel",
+          "size": "XXL",
+          "priceInCents": 5600,
+          "initialStock": 7
+        }
+      ]
+    },
+    {
+      "slug": "ruun-chiffon-garbasaar",
+      "name": "Ruun Chiffon Garbasaar",
+      "collection": "garbasaar",
+      "description": "A light scarf with a softly textured finish and a narrow rolled hem. Fold it twice for extra coverage.",
+      "fabric": "Airy chiffon",
+      "care": "Hand wash in cold water and air dry.",
+      "dimensions": "180 × 75 cm",
+      "displayOrder": 3,
+      "featuredAsset": {
+        "path": "images/ruun-chiffon-garbasaar.webp",
+        "alt": "Ruun Chiffon Garbasaar in Rose",
+        "shownColor": "Rose"
+      },
+      "options": {
+        "Color": [
+          "Rose",
+          "Almond",
+          "Mist"
+        ],
+        "Size": [
+          "One size"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "MUDAN-RUUN-ROS-OS",
+          "color": "Rose",
+          "size": "One size",
+          "priceInCents": 1800,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-RUUN-ALM-OS",
+          "color": "Almond",
+          "size": "One size",
+          "priceInCents": 1800,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-RUUN-MIS-OS",
+          "color": "Mist",
+          "size": "One size",
+          "priceInCents": 1800,
+          "initialStock": 8
+        }
+      ]
+    },
+    {
+      "slug": "layla-embroidered-abaya",
+      "name": "Layla Embroidered Abaya",
+      "collection": "abayas",
+      "description": "Fine floral embroidery traces each cuff. Wide sleeves fall softly against a straight, full-length cut.",
+      "fabric": "Nida crepe",
+      "care": "Wash inside out by hand. Steam on low.",
+      "dimensions": null,
+      "displayOrder": 4,
+      "featuredAsset": {
+        "path": "images/layla-embroidered-abaya.webp",
+        "alt": "Layla Embroidered Abaya in Black",
+        "shownColor": "Black"
+      },
+      "options": {
+        "Color": [
+          "Black",
+          "Navy",
+          "Espresso"
+        ],
+        "Size": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "MUDAN-LAYLA-BLA-XS",
+          "color": "Black",
+          "size": "XS",
+          "priceInCents": 8200,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-LAYLA-BLA-S",
+          "color": "Black",
+          "size": "S",
+          "priceInCents": 8200,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-LAYLA-BLA-M",
+          "color": "Black",
+          "size": "M",
+          "priceInCents": 8200,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-LAYLA-BLA-L",
+          "color": "Black",
+          "size": "L",
+          "priceInCents": 8200,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-LAYLA-BLA-XL",
+          "color": "Black",
+          "size": "XL",
+          "priceInCents": 8200,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-LAYLA-BLA-XXL",
+          "color": "Black",
+          "size": "XXL",
+          "priceInCents": 8200,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-LAYLA-NAV-XS",
+          "color": "Navy",
+          "size": "XS",
+          "priceInCents": 8200,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-LAYLA-NAV-S",
+          "color": "Navy",
+          "size": "S",
+          "priceInCents": 8200,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-LAYLA-NAV-M",
+          "color": "Navy",
+          "size": "M",
+          "priceInCents": 8200,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-LAYLA-NAV-L",
+          "color": "Navy",
+          "size": "L",
+          "priceInCents": 8200,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-LAYLA-NAV-XL",
+          "color": "Navy",
+          "size": "XL",
+          "priceInCents": 8200,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-LAYLA-NAV-XXL",
+          "color": "Navy",
+          "size": "XXL",
+          "priceInCents": 8200,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-LAYLA-ESP-XS",
+          "color": "Espresso",
+          "size": "XS",
+          "priceInCents": 8200,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-LAYLA-ESP-S",
+          "color": "Espresso",
+          "size": "S",
+          "priceInCents": 8200,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-LAYLA-ESP-M",
+          "color": "Espresso",
+          "size": "M",
+          "priceInCents": 8200,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-LAYLA-ESP-L",
+          "color": "Espresso",
+          "size": "L",
+          "priceInCents": 8200,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-LAYLA-ESP-XL",
+          "color": "Espresso",
+          "size": "XL",
+          "priceInCents": 8200,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-LAYLA-ESP-XXL",
+          "color": "Espresso",
+          "size": "XXL",
+          "priceInCents": 8200,
+          "initialStock": 4
+        }
+      ]
+    },
+    {
+      "slug": "ayan-modal-garbasaar",
+      "name": "Ayan Modal Garbasaar",
+      "collection": "garbasaar",
+      "description": "Fine fringe finishes a generously cut rectangle of breathable modal. Its lightly textured weave holds a loose wrap.",
+      "fabric": "Woven modal",
+      "care": "Hand wash separately and dry flat.",
+      "dimensions": "185 × 80 cm",
+      "displayOrder": 5,
+      "featuredAsset": {
+        "path": "images/ayan-modal-garbasaar.webp",
+        "alt": "Ayan Modal Garbasaar in Almond",
+        "shownColor": "Almond"
+      },
+      "options": {
+        "Color": [
+          "Almond",
+          "Mocha",
+          "Black"
+        ],
+        "Size": [
+          "One size"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "MUDAN-AYAN-ALM-OS",
+          "color": "Almond",
+          "size": "One size",
+          "priceInCents": 2200,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-AYAN-MOC-OS",
+          "color": "Mocha",
+          "size": "One size",
+          "priceInCents": 2200,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-AYAN-BLA-OS",
+          "color": "Black",
+          "size": "One size",
+          "priceInCents": 2200,
+          "initialStock": 5
+        }
+      ]
+    },
+    {
+      "slug": "idil-wrap-abaya",
+      "name": "Idil Wrap Abaya",
+      "collection": "abayas",
+      "description": "A matching sash draws in the waist of this wrap-front abaya. Wear it open over a dress or tie it at the side.",
+      "fabric": "Washed crepe",
+      "care": "Cold gentle wash and hang to dry.",
+      "dimensions": null,
+      "displayOrder": 6,
+      "featuredAsset": {
+        "path": "images/idil-wrap-abaya.webp",
+        "alt": "Idil Wrap Abaya in Olive",
+        "shownColor": "Olive"
+      },
+      "options": {
+        "Color": [
+          "Olive",
+          "Mocha",
+          "Black"
+        ],
+        "Size": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "MUDAN-IDIL-OLI-XS",
+          "color": "Olive",
+          "size": "XS",
+          "priceInCents": 7200,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-IDIL-OLI-S",
+          "color": "Olive",
+          "size": "S",
+          "priceInCents": 7200,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-IDIL-OLI-M",
+          "color": "Olive",
+          "size": "M",
+          "priceInCents": 7200,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-IDIL-OLI-L",
+          "color": "Olive",
+          "size": "L",
+          "priceInCents": 7200,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-IDIL-OLI-XL",
+          "color": "Olive",
+          "size": "XL",
+          "priceInCents": 7200,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-IDIL-OLI-XXL",
+          "color": "Olive",
+          "size": "XXL",
+          "priceInCents": 7200,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-IDIL-MOC-XS",
+          "color": "Mocha",
+          "size": "XS",
+          "priceInCents": 7200,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-IDIL-MOC-S",
+          "color": "Mocha",
+          "size": "S",
+          "priceInCents": 7200,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-IDIL-MOC-M",
+          "color": "Mocha",
+          "size": "M",
+          "priceInCents": 7200,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-IDIL-MOC-L",
+          "color": "Mocha",
+          "size": "L",
+          "priceInCents": 7200,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-IDIL-MOC-XL",
+          "color": "Mocha",
+          "size": "XL",
+          "priceInCents": 7200,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-IDIL-MOC-XXL",
+          "color": "Mocha",
+          "size": "XXL",
+          "priceInCents": 7200,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-IDIL-BLA-XS",
+          "color": "Black",
+          "size": "XS",
+          "priceInCents": 7200,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-IDIL-BLA-S",
+          "color": "Black",
+          "size": "S",
+          "priceInCents": 7200,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-IDIL-BLA-M",
+          "color": "Black",
+          "size": "M",
+          "priceInCents": 7200,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-IDIL-BLA-L",
+          "color": "Black",
+          "size": "L",
+          "priceInCents": 7200,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-IDIL-BLA-XL",
+          "color": "Black",
+          "size": "XL",
+          "priceInCents": 7200,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-IDIL-BLA-XXL",
+          "color": "Black",
+          "size": "XXL",
+          "priceInCents": 7200,
+          "initialStock": 6
+        }
+      ]
+    },
+    {
+      "slug": "sagal-suede-jacket",
+      "name": "Sagal Suede Jacket",
+      "collection": "jackets",
+      "description": "A brushed jacket with a pointed collar, patch pockets and an easy drop shoulder. Cut for layering over a long dress.",
+      "fabric": "Faux suede",
+      "care": "Spot clean with a soft cloth.",
+      "dimensions": null,
+      "displayOrder": 7,
+      "featuredAsset": {
+        "path": "images/sagal-suede-jacket.webp",
+        "alt": "Sagal Suede Jacket in Espresso",
+        "shownColor": "Espresso"
+      },
+      "options": {
+        "Color": [
+          "Espresso",
+          "Camel",
+          "Black"
+        ],
+        "Size": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "MUDAN-SAGAL-ESP-XS",
+          "color": "Espresso",
+          "size": "XS",
+          "priceInCents": 6400,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-SAGAL-ESP-S",
+          "color": "Espresso",
+          "size": "S",
+          "priceInCents": 6400,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-SAGAL-ESP-M",
+          "color": "Espresso",
+          "size": "M",
+          "priceInCents": 6400,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-SAGAL-ESP-L",
+          "color": "Espresso",
+          "size": "L",
+          "priceInCents": 6400,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-SAGAL-ESP-XL",
+          "color": "Espresso",
+          "size": "XL",
+          "priceInCents": 6400,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-SAGAL-ESP-XXL",
+          "color": "Espresso",
+          "size": "XXL",
+          "priceInCents": 6400,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-SAGAL-CAM-XS",
+          "color": "Camel",
+          "size": "XS",
+          "priceInCents": 6400,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-SAGAL-CAM-S",
+          "color": "Camel",
+          "size": "S",
+          "priceInCents": 6400,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-SAGAL-CAM-M",
+          "color": "Camel",
+          "size": "M",
+          "priceInCents": 6400,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-SAGAL-CAM-L",
+          "color": "Camel",
+          "size": "L",
+          "priceInCents": 6400,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-SAGAL-CAM-XL",
+          "color": "Camel",
+          "size": "XL",
+          "priceInCents": 6400,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-SAGAL-CAM-XXL",
+          "color": "Camel",
+          "size": "XXL",
+          "priceInCents": 6400,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-SAGAL-BLA-XS",
+          "color": "Black",
+          "size": "XS",
+          "priceInCents": 6400,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-SAGAL-BLA-S",
+          "color": "Black",
+          "size": "S",
+          "priceInCents": 6400,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-SAGAL-BLA-M",
+          "color": "Black",
+          "size": "M",
+          "priceInCents": 6400,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-SAGAL-BLA-L",
+          "color": "Black",
+          "size": "L",
+          "priceInCents": 6400,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-SAGAL-BLA-XL",
+          "color": "Black",
+          "size": "XL",
+          "priceInCents": 6400,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-SAGAL-BLA-XXL",
+          "color": "Black",
+          "size": "XXL",
+          "priceInCents": 6400,
+          "initialStock": 7
+        }
+      ]
+    },
+    {
+      "slug": "safa-chiffon-garbasaar",
+      "name": "Safa Chiffon Garbasaar",
+      "collection": "garbasaar",
+      "description": "A sheer, finely hemmed scarf with extra length for a flowing wrap. Pair it with the Hodan abaya for a tonal look.",
+      "fabric": "Fine chiffon",
+      "care": "Hand wash separately and hang to dry.",
+      "dimensions": "200 × 80 cm",
+      "displayOrder": 8,
+      "featuredAsset": {
+        "path": "images/safa-chiffon-garbasaar.webp",
+        "alt": "Safa Chiffon Garbasaar in Merlot",
+        "shownColor": "Merlot"
+      },
+      "options": {
+        "Color": [
+          "Merlot",
+          "Black",
+          "Ivory"
+        ],
+        "Size": [
+          "One size"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "MUDAN-SAFA-MER-OS",
+          "color": "Merlot",
+          "size": "One size",
+          "priceInCents": 1600,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-SAFA-BLA-OS",
+          "color": "Black",
+          "size": "One size",
+          "priceInCents": 1600,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-SAFA-IVO-OS",
+          "color": "Ivory",
+          "size": "One size",
+          "priceInCents": 1600,
+          "initialStock": 8
+        }
+      ]
+    },
+    {
+      "slug": "najax-longline-jacket",
+      "name": "Najax Longline Jacket",
+      "collection": "jackets",
+      "description": "A double-breasted jacket with gold-tone buttons, defined lapels and a long, straight cut.",
+      "fabric": "Lined woven suiting",
+      "care": "Dry clean only.",
+      "dimensions": null,
+      "displayOrder": 9,
+      "featuredAsset": {
+        "path": "images/najax-longline-jacket.webp",
+        "alt": "Najax Longline Jacket in Navy",
+        "shownColor": "Navy"
+      },
+      "options": {
+        "Color": [
+          "Navy",
+          "Black",
+          "Ivory"
+        ],
+        "Size": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "MUDAN-NAJAX-NAV-XS",
+          "color": "Navy",
+          "size": "XS",
+          "priceInCents": 7500,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-NAJAX-NAV-S",
+          "color": "Navy",
+          "size": "S",
+          "priceInCents": 7500,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-NAJAX-NAV-M",
+          "color": "Navy",
+          "size": "M",
+          "priceInCents": 7500,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-NAJAX-NAV-L",
+          "color": "Navy",
+          "size": "L",
+          "priceInCents": 7500,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-NAJAX-NAV-XL",
+          "color": "Navy",
+          "size": "XL",
+          "priceInCents": 7500,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-NAJAX-NAV-XXL",
+          "color": "Navy",
+          "size": "XXL",
+          "priceInCents": 7500,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-NAJAX-BLA-XS",
+          "color": "Black",
+          "size": "XS",
+          "priceInCents": 7500,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-NAJAX-BLA-S",
+          "color": "Black",
+          "size": "S",
+          "priceInCents": 7500,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-NAJAX-BLA-M",
+          "color": "Black",
+          "size": "M",
+          "priceInCents": 7500,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-NAJAX-BLA-L",
+          "color": "Black",
+          "size": "L",
+          "priceInCents": 7500,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-NAJAX-BLA-XL",
+          "color": "Black",
+          "size": "XL",
+          "priceInCents": 7500,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-NAJAX-BLA-XXL",
+          "color": "Black",
+          "size": "XXL",
+          "priceInCents": 7500,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-NAJAX-IVO-XS",
+          "color": "Ivory",
+          "size": "XS",
+          "priceInCents": 7500,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-NAJAX-IVO-S",
+          "color": "Ivory",
+          "size": "S",
+          "priceInCents": 7500,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-NAJAX-IVO-M",
+          "color": "Ivory",
+          "size": "M",
+          "priceInCents": 7500,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-NAJAX-IVO-L",
+          "color": "Ivory",
+          "size": "L",
+          "priceInCents": 7500,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-NAJAX-IVO-XL",
+          "color": "Ivory",
+          "size": "XL",
+          "priceInCents": 7500,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-NAJAX-IVO-XXL",
+          "color": "Ivory",
+          "size": "XXL",
+          "priceInCents": 7500,
+          "initialStock": 4
+        }
+      ]
+    },
+    {
+      "slug": "nasra-satin-garbasaar",
+      "name": "Nasra Satin Garbasaar",
+      "collection": "garbasaar",
+      "description": "A smooth scarf with a quiet sheen. The bias-cut ends fall softly over the shoulder.",
+      "fabric": "Satin weave",
+      "care": "Cold hand wash with mild soap.",
+      "dimensions": "180 × 70 cm",
+      "displayOrder": 10,
+      "featuredAsset": {
+        "path": "images/nasra-satin-garbasaar.webp",
+        "alt": "Nasra Satin Garbasaar in Mist",
+        "shownColor": "Mist"
+      },
+      "options": {
+        "Color": [
+          "Mist",
+          "Rose",
+          "Ivory"
+        ],
+        "Size": [
+          "One size"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "MUDAN-NASRA-MIS-OS",
+          "color": "Mist",
+          "size": "One size",
+          "priceInCents": 2400,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-NASRA-ROS-OS",
+          "color": "Rose",
+          "size": "One size",
+          "priceInCents": 2400,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-NASRA-IVO-OS",
+          "color": "Ivory",
+          "size": "One size",
+          "priceInCents": 2400,
+          "initialStock": 5
+        }
+      ]
+    },
+    {
+      "slug": "amal-drape-abaya",
+      "name": "Amal Drape Abaya",
+      "collection": "abayas",
+      "description": "Layered sleeves and a generous kaftan cut let the fabric fall in long folds from shoulder to hem.",
+      "fabric": "Fluid crepe",
+      "care": "Cool gentle wash and hang to dry.",
+      "dimensions": null,
+      "displayOrder": 11,
+      "featuredAsset": {
+        "path": "images/amal-drape-abaya.webp",
+        "alt": "Amal Drape Abaya in Mocha",
+        "shownColor": "Mocha"
+      },
+      "options": {
+        "Color": [
+          "Mocha",
+          "Merlot",
+          "Olive"
+        ],
+        "Size": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "MUDAN-AMAL-MOC-XS",
+          "color": "Mocha",
+          "size": "XS",
+          "priceInCents": 7400,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-AMAL-MOC-S",
+          "color": "Mocha",
+          "size": "S",
+          "priceInCents": 7400,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-AMAL-MOC-M",
+          "color": "Mocha",
+          "size": "M",
+          "priceInCents": 7400,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-AMAL-MOC-L",
+          "color": "Mocha",
+          "size": "L",
+          "priceInCents": 7400,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-AMAL-MOC-XL",
+          "color": "Mocha",
+          "size": "XL",
+          "priceInCents": 7400,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-AMAL-MOC-XXL",
+          "color": "Mocha",
+          "size": "XXL",
+          "priceInCents": 7400,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-AMAL-MER-XS",
+          "color": "Merlot",
+          "size": "XS",
+          "priceInCents": 7400,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-AMAL-MER-S",
+          "color": "Merlot",
+          "size": "S",
+          "priceInCents": 7400,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-AMAL-MER-M",
+          "color": "Merlot",
+          "size": "M",
+          "priceInCents": 7400,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-AMAL-MER-L",
+          "color": "Merlot",
+          "size": "L",
+          "priceInCents": 7400,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-AMAL-MER-XL",
+          "color": "Merlot",
+          "size": "XL",
+          "priceInCents": 7400,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-AMAL-MER-XXL",
+          "color": "Merlot",
+          "size": "XXL",
+          "priceInCents": 7400,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-AMAL-OLI-XS",
+          "color": "Olive",
+          "size": "XS",
+          "priceInCents": 7400,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-AMAL-OLI-S",
+          "color": "Olive",
+          "size": "S",
+          "priceInCents": 7400,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-AMAL-OLI-M",
+          "color": "Olive",
+          "size": "M",
+          "priceInCents": 7400,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-AMAL-OLI-L",
+          "color": "Olive",
+          "size": "L",
+          "priceInCents": 7400,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-AMAL-OLI-XL",
+          "color": "Olive",
+          "size": "XL",
+          "priceInCents": 7400,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-AMAL-OLI-XXL",
+          "color": "Olive",
+          "size": "XXL",
+          "priceInCents": 7400,
+          "initialStock": 6
+        }
+      ]
+    },
+    {
+      "slug": "hani-trench-jacket",
+      "name": "Hani Trench Jacket",
+      "collection": "jackets",
+      "description": "A short take on a classic trench, with wide lapels and an adjustable waist tie.",
+      "fabric": "Cotton gabardine",
+      "care": "Dry clean and steam on low.",
+      "dimensions": null,
+      "displayOrder": 12,
+      "featuredAsset": {
+        "path": "images/hani-trench-jacket.webp",
+        "alt": "Hani Trench Jacket in Camel",
+        "shownColor": "Camel"
+      },
+      "options": {
+        "Color": [
+          "Camel",
+          "Ivory",
+          "Olive"
+        ],
+        "Size": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      },
+      "variants": [
+        {
+          "sku": "MUDAN-HANI-CAM-XS",
+          "color": "Camel",
+          "size": "XS",
+          "priceInCents": 5900,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-HANI-CAM-S",
+          "color": "Camel",
+          "size": "S",
+          "priceInCents": 5900,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-HANI-CAM-M",
+          "color": "Camel",
+          "size": "M",
+          "priceInCents": 5900,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-HANI-CAM-L",
+          "color": "Camel",
+          "size": "L",
+          "priceInCents": 5900,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-HANI-CAM-XL",
+          "color": "Camel",
+          "size": "XL",
+          "priceInCents": 5900,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-HANI-CAM-XXL",
+          "color": "Camel",
+          "size": "XXL",
+          "priceInCents": 5900,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-HANI-IVO-XS",
+          "color": "Ivory",
+          "size": "XS",
+          "priceInCents": 5900,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-HANI-IVO-S",
+          "color": "Ivory",
+          "size": "S",
+          "priceInCents": 5900,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-HANI-IVO-M",
+          "color": "Ivory",
+          "size": "M",
+          "priceInCents": 5900,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-HANI-IVO-L",
+          "color": "Ivory",
+          "size": "L",
+          "priceInCents": 5900,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-HANI-IVO-XL",
+          "color": "Ivory",
+          "size": "XL",
+          "priceInCents": 5900,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-HANI-IVO-XXL",
+          "color": "Ivory",
+          "size": "XXL",
+          "priceInCents": 5900,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-HANI-OLI-XS",
+          "color": "Olive",
+          "size": "XS",
+          "priceInCents": 5900,
+          "initialStock": 7
+        },
+        {
+          "sku": "MUDAN-HANI-OLI-S",
+          "color": "Olive",
+          "size": "S",
+          "priceInCents": 5900,
+          "initialStock": 8
+        },
+        {
+          "sku": "MUDAN-HANI-OLI-M",
+          "color": "Olive",
+          "size": "M",
+          "priceInCents": 5900,
+          "initialStock": 4
+        },
+        {
+          "sku": "MUDAN-HANI-OLI-L",
+          "color": "Olive",
+          "size": "L",
+          "priceInCents": 5900,
+          "initialStock": 5
+        },
+        {
+          "sku": "MUDAN-HANI-OLI-XL",
+          "color": "Olive",
+          "size": "XL",
+          "priceInCents": 5900,
+          "initialStock": 6
+        },
+        {
+          "sku": "MUDAN-HANI-OLI-XXL",
+          "color": "Olive",
+          "size": "XXL",
+          "priceInCents": 5900,
+          "initialStock": 7
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "enabled": true,
+  "eyebrow": "New season",
+  "title": "The Dune Edit",
+  "tagline": "Elegance You Deserve.",
+  "desktopImage": "images/dune-desktop.webp",
+  "mobileImage": "images/dune-mobile.webp",
+  "alt": "Burgundy chiffon and a flowing abaya in the sunlit dunes",
+  "action": {
+    "label": "Shop the collection",
+    "target": "all-products"
+  },
+  "shopTheLook": {
+    "label": "Shop the look",
+    "description": "Pair the Hodan abaya with the Safa garbasaar in Merlot. Each piece is available separately.",
+    "products": [
+      {
+        "slug": "hodan-crepe-abaya",
+        "color": "Merlot"
+      },
+      {
+        "slug": "safa-chiffon-garbasaar",
+        "color": "Merlot"
+      }
+    ]
+  },
+  "featuredHeading": "New Arrivals",
+  "featuredProductSlugs": [
+    "hodan-crepe-abaya",
+    "imaan-tailored-jacket",
+    "ruun-chiffon-garbasaar",
+    "layla-embroidered-abaya",
+    "ayan-modal-garbasaar",
+    "idil-wrap-abaya",
+    "sagal-suede-jacket",
+    "safa-chiffon-garbasaar",
+    "najax-longline-jacket",
+    "nasra-satin-garbasaar",
+    "amal-drape-abaya",
+    "hani-trench-jacket"
+  ]
+}

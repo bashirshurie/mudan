@@ -1,0 +1,124 @@
+import { DemoCheckoutPlugin, cashHandoff, cash, mobile, demoRate, demoProcess, receiptAccess } from './plugins/demo/checkout.plugin';
+import { defaultOrderProcess, defaultFulfillmentProcess, defaultShippingCalculator } from '@vendure/core';
+import { HomepagePlugin } from './plugins/homepage/homepage.plugin';
+import { FavoritesPlugin } from './plugins/favorites/favorites.plugin';
+import { DEFAULT_CHANNEL_CODE } from '@vendure/common/lib/shared-constants';
+import {
+    dummyPaymentHandler,
+    DefaultJobQueuePlugin,
+    DefaultSchedulerPlugin,
+    DefaultSearchPlugin,
+    VendureConfig,
+} from '@vendure/core';
+import { demoEmailHandlers } from './plugins/demo/mail';
+import { EmailPlugin, FileBasedTemplateLoader } from '@vendure/email-plugin';
+import { AssetServerPlugin } from '@vendure/asset-server-plugin';
+import { DashboardPlugin } from '@vendure/dashboard/plugin';
+import { GraphiqlPlugin } from '@vendure/graphiql-plugin';
+import 'dotenv/config';
+import path from 'path';
+
+const serverPort = Number(process.env.VENDURE_SERVER_PORT);
+const localOrigins = ['http://127.0.0.1:3000', 'http://127.0.0.1:3001', 'http://127.0.0.1:5173'];
+const origins = process.env.CORS_ORIGINS?.split(',').map(origin => origin.trim()) ?? [];
+if (serverPort !== 3000 || origins.some(origin => !localOrigins.includes(origin)) ||
+    process.env.DB_HOST !== '127.0.0.1' || Number(process.env.DB_PORT) !== 55434 ||
+    process.env.DB_NAME !== 'mudan_dev' || process.env.DB_USERNAME !== 'mudan_dev_owner' || process.env.DB_SCHEMA !== 'public') {
+    throw new Error('Expected the local MUDAN server and database. Check apps/server/.env.');
+}
+
+export const config: VendureConfig = {
+    defaultChannelToken: DEFAULT_CHANNEL_CODE,
+    apiOptions: {
+        hostname: '127.0.0.1',
+        port: serverPort,
+        adminApiPath: 'admin-api',
+        shopApiPath: 'shop-api',
+        trustProxy: false,
+        cors: {
+            origin: origins,
+            credentials: true,
+        },
+    },
+    authOptions: {
+        tokenMethod: ['bearer', 'cookie'],
+        superadminCredentials: {
+            identifier: process.env.SUPERADMIN_USERNAME,
+            password: process.env.SUPERADMIN_PASSWORD,
+        },
+        cookieOptions: {
+          secret: process.env.COOKIE_SECRET,
+        },
+    },
+    dbConnectionOptions: {
+        type: 'postgres',
+        // See the README.md "Migrations" section for an explanation of
+        // the `synchronize` and `migrations` options.
+        synchronize: false,
+        migrations: [path.join(__dirname, './migrations/*.+(js|ts)')],
+        logging: false,
+        database: process.env.DB_NAME,
+        schema: process.env.DB_SCHEMA,
+        host: process.env.DB_HOST,
+        port: +process.env.DB_PORT,
+        username: process.env.DB_USERNAME,
+        password: process.env.DB_PASSWORD,
+    },
+    orderOptions: { orderByCodeAccessStrategy: receiptAccess, process: [defaultOrderProcess, demoProcess] },
+    shippingOptions: { process: [defaultFulfillmentProcess, cashHandoff], shippingCalculators: [defaultShippingCalculator, demoRate] },
+    paymentOptions: {
+        paymentMethodHandlers: [dummyPaymentHandler, mobile, cash],
+    },
+    // When adding or altering custom field definitions, the database will
+    // need to be updated. See the "Migrations" section in README.md.
+    customFields: {
+        Product: [
+            { name: 'localFabric', type: 'localeString', nullable: true },
+            { name: 'localCare', type: 'localeText', nullable: true },
+            { name: 'localAlt', type: 'localeString', nullable: true },
+            { name: 'fabric', type: 'string', nullable: true },
+            { name: 'care', type: 'text', nullable: true },
+            { name: 'dimensions', type: 'string', nullable: true },
+            { name: 'imageAlt', type: 'string', nullable: true },
+            { name: 'shownColor', type: 'string', nullable: true },
+        ],
+        ProductOption: [
+            { name: 'swatch', type: 'string', nullable: true, pattern: '^#[0-9a-fA-F]{6}$' },
+        ],
+    },
+    plugins: [
+        HomepagePlugin, DemoCheckoutPlugin, FavoritesPlugin,
+        GraphiqlPlugin.init(),
+        AssetServerPlugin.init({
+            route: 'assets',
+            assetUploadDir: path.join(__dirname, '../static/assets'),
+            assetUrlPrefix: 'http://127.0.0.1:3000/assets/',
+        }),
+        DefaultSchedulerPlugin.init(),
+        DefaultJobQueuePlugin.init({ useDatabaseForBuffer: true }),
+        DefaultSearchPlugin.init({ bufferUpdates: false, indexStockStatus: true }),
+        EmailPlugin.init({
+            transport: {
+                type: 'file',
+                outputPath: path.join(__dirname, process.env.MUDAN_LAB === '1' ? '../../../.local/phase04/mail' : '../static/email/test-emails'),
+            },
+            handlers: demoEmailHandlers,
+            templateLoader: new FileBasedTemplateLoader(path.join(__dirname, '../static/email/templates')),
+            globalTemplateVars: {
+                fromAddress: '"MUDAN" <noreply@mudan.invalid>',
+                // The URL of the password reset page of the Vendure Dashboard.
+                adminPasswordResetUrl: `http://127.0.0.1:${serverPort}/dashboard/reset-password`,
+                // The URL of the accept-invite page of the Vendure Dashboard.
+                adminInviteUrl: `http://127.0.0.1:${serverPort}/dashboard/accept-invite`
+            },
+        }),
+        DashboardPlugin.init({
+            route: 'dashboard',
+            appDir: path.join(__dirname, '../dist/dashboard'),
+            // Vendure 3.9 treats any successful HEAD / as Vite. In production
+            // probe our own API (no root route) so an unrelated app on 5173
+            // cannot take over the Dashboard. Keep Vite discovery in dev.
+            viteDevServerPort: process.env.NODE_ENV === 'production' ? serverPort : 5173,
+        }),
+    ],
+};

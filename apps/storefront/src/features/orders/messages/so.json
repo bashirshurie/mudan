@@ -1,0 +1,48 @@
+{
+  "OrderStatus": {
+    "AddingItems": "Alaab ayaa lagu darayaa",
+    "ArrangingPayment": "Lacag bixinta ayaa la diyaarinayaa",
+    "PaymentAuthorized": "Lacagta weli waa la sugayaa",
+    "PaymentSettled": "Lacagta waa la bixiyey",
+    "PartiallyShipped": "Qayb baa la soo diray",
+    "Shipped": "Waa la soo diray",
+    "PartiallyDelivered": "Qayb baa la gaadhsiiyey",
+    "Delivered": "Waa la gaadhsiiyey",
+    "Cancelled": "Waa la joojiyey"
+  },
+  "OrderConfirmation": {
+    "pageTitle": "Xaqiijinta dalabka",
+    "orderConfirmed": "Dalabka waa la xaqiijiyey",
+    "thankYou": "Waad ku mahadsan tahay dalabkaaga. Lambarka dalabkaagu waa",
+    "emailConfirmation": "Faahfaahinta ka eeg sanduuqa tijaabada.",
+    "orderSummary": "Soo koobidda dalabka",
+    "qty": "Tirada {quantity}",
+    "total": "Wadarta",
+    "shippingAddress": "Cinwaanka gaadhsiinta",
+    "continueShopping": "Sii dukaamayso",
+    "viewOrders": "Eeg dalabyada"
+  },
+  "Receipt": {
+    "tracking": "Halka dalabku marayo",
+    "number": "Lambarka raadraaca",
+    "due": "Lacagta bixi markaad la wareegto",
+    "paid": "Lacagta tijaabada ah waa la helay",
+    "cash": "Lacag caddaan ah",
+    "mobile": "Lacagta moobilka ee tijaabada ah",
+    "pickup": "Waxaa laga qaatay Hodan",
+    "preview": "Eeg farriinta WhatsApp",
+    "draft": "Salaan MUDAN, ma ii sheegi kartaan halka uu marayo dalabka {code}?",
+    "copy": "Nuqul ka samee",
+    "copied": "Waa la koobiyeeyey",
+    "local": "Tusaale ku kooban qalabkan. Waxba lama dirayo.",
+    "manual": "Xulo qoraalka si aad nuqul uga samayso.",
+    "denied": "Dalabkan lagama heli karo fadhigan.",
+    "placed": "Dalabka waa la gudbiyey",
+    "pending": "Dalabka waa la diyaarinayaa",
+    "track": "Cusboonaysii xaaladda",
+    "order": "Dalabka {code}",
+    "orderSummary": "Soo koobidda dalabka",
+    "subtotal": "Wadarta alaabta",
+    "total": "Wadarta"
+  }
+}

@@ -1,0 +1,43 @@
+@font-face {
+    font-family: MudanBodoni;
+    src: url('../../../../../storefront/public/fonts/BodoniModa-Regular.woff') format('woff');
+    font-display: swap;
+}
+.mudan-admin-mark {
+    color: var(--primary);
+    font: 400 2.24rem/1 MudanBodoni, Georgia, serif;
+    letter-spacing: .135em;
+    -webkit-text-stroke: .55px;
+}
+.mudan-toolbar-mark {
+    font-size: 1rem;
+    -webkit-text-stroke: .25px;
+    margin-inline: .5rem;
+    white-space: nowrap;
+}
+@media (max-width: 1100px) {
+    .mudan-toolbar-mark { display: none; }
+}
+.mudan-welcome { text-align: center; }
+.mudan-welcome h1 { font-size: 1.5rem; font-weight: 600; line-height: 1.35; letter-spacing: -.025em; }
+.mudan-welcome p, .mudan-daily p { color: var(--muted-foreground); margin-block: .25rem; font-size: .875rem; }
+/* Bound the results to the resizable Insights card and leave its controls in view. */
+.mudan-daily {
+    contain: size;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: auto;
+    padding: .2rem;
+    font-size: .875rem;
+}
+.mudan-daily > ul { overflow: auto; min-height: 3rem; padding-inline-end: .25rem; }
+.mudan-daily > :is(label, p, .mudan-stock-controls) { flex-shrink: 0; }
+.mudan-daily select { color: var(--foreground); background: var(--background); padding: .25rem; border: 1px solid var(--border); border-radius: .3rem; }
+.mudan-daily button { color: var(--primary); text-decoration: underline; cursor: pointer; }
+.mudan-daily a, .mudan-stock-controls { display: flex; flex-wrap: wrap; gap: .375rem; justify-content: space-between; align-items: center; padding-block: .4rem; }
+.mudan-daily a { border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+.mudan-daily a:hover { text-decoration: underline; }
+.mudan-daily strong { font-weight: 500; font-variant-numeric: tabular-nums; }
+.mudan-daily strong[data-empty=true] { color: var(--destructive); }
+.mudan-daily :focus-visible { outline: 2px solid var(--ring); outline-offset: -1px; }

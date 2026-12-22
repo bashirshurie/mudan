@@ -1,0 +1,35 @@
+{
+  "NotFound": {
+    "title": "Page Not Found",
+    "message": "The page you are looking for does not exist, has been moved, or is temporarily unavailable.",
+    "goHome": "Go to Home",
+    "browseProducts": "Browse Products",
+    "popularCollections": "Popular Collections"
+  },
+  "Footer": {
+    "description": "Elegance You Deserve.",
+    "categories": "Categories",
+    "customer": "Customer",
+    "shopAll": "Shop All",
+    "orders": "Orders",
+    "account": "Account",
+    "vendure": "Vendure",
+    "github": "GitHub",
+    "documentation": "Documentation",
+    "sourceCode": "Source Code",
+    "copyright": "MUDAN. All rights reserved.",
+    "poweredBy": "Powered by"
+  },
+  "Care": {
+    "tagline": "Modest wear inspired by Mogadishu.",
+    "notice": "University demo · All orders are simulated.",
+    "shopping": "Shopping",
+    "wishlist": "Favorites",
+    "bag": "Shopping bag",
+    "orders": "My orders",
+    "care": "Customer care",
+    "returns": "Delivery & returns",
+    "privacy": "Privacy",
+    "account": "Account"
+  }
+}

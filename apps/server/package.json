@@ -1,0 +1,39 @@
+{
+  "name": "server",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev:server": "vendure dev server",
+    "dev:worker": "vendure dev worker",
+    "dev:dashboard": "vendure dev dashboard",
+    "dev": "vendure dev all",
+    "build": "vendure build all",
+    "build:server": "vendure build server",
+    "build:worker": "vendure build worker",
+    "build:dashboard": "vendure build dashboard",
+    "start:server": "node ./dist/index.js",
+    "start:worker": "node ./dist/index-worker.js",
+    "start": "vendure start all",
+    "check-types": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@vendure/core": "3.9.0",
+    "@vendure/email-plugin": "3.9.0",
+    "@vendure/asset-server-plugin": "3.9.0",
+    "@vendure/graphiql-plugin": "3.9.0",
+    "@vendure/dashboard": "3.9.0",
+    "dotenv": "17.3.1",
+    "pg": "8.23.1",
+    "typeorm": "0.3.31",
+    "@nestjs/graphql": "14.0.3",
+    "graphql-tag": "2.13.0",
+    "zod": "4.4.3",
+    "@vendure/common": "3.9.0"
+  },
+  "devDependencies": {
+    "@vendure/cli": "3.9.0",
+    "ts-node": "10.9.2",
+    "typescript": "5.8.2",
+    "vite": "^7.3.1"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "mudan",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "smoke": "node scripts/shop-smoke.mjs",
+    "dev": "concurrently -n server,storefront -c blue,magenta \"npm run dev -w server\" \"npm run dev -w storefront\"",
+    "dev:server": "npm run dev -w server",
+    "dev:storefront": "npm run dev -w storefront",
+    "build": "npm run build -w server && npm run build -w storefront",
+    "build:server": "npm run build -w server",
+    "build:storefront": "npm run build -w storefront",
+    "start": "concurrently -n server,storefront -c blue,magenta \"npm run start -w server\" \"npm run start -w storefront\"",
+    "start:server": "npm run start -w server",
+    "start:storefront": "npm run start -w storefront",
+    "catalog:dry": "node scripts/catalog/import.mjs --dry-run",
+    "catalog:apply": "node scripts/catalog/import.mjs --apply",
+    "catalog:test": "node --test scripts/catalog/input.test.mjs",
+    "catalog:verify": "node scripts/catalog/verify.mjs",
+    "catalog:exercise": "node scripts/catalog/exercise.mjs",
+    "catalog:access": "node scripts/catalog/access.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "zod": "4.4.3",
+    "sharp": "0.35.3"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "allowScripts": {
+    "bcrypt": true,
+    "esbuild": true,
+    "sharp": true
+  }
+}
