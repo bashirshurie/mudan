@@ -11,6 +11,12 @@ MUDAN is a local English and Somali storefront with a Vendure backend and a Next
 
 ## Start here
 
+From the provisioned Windows workspace, open PowerShell in the project root and run `.\MUDAN.ps1 start`. Once ready, open the [English storefront](http://127.0.0.1:3001/en), [Somali storefront](http://127.0.0.1:3001/so) or [Dashboard](http://127.0.0.1:3000/dashboard/).
+
+Run `.\MUDAN.ps1 check` to verify the local services and catalog. Use `.\MUDAN.ps1 status` for process details, `.\MUDAN.ps1 restart` to restart the stack and `.\MUDAN.ps1 stop` to shut down. For hot reload, stop the built stack first and run `.\MUDAN.ps1 dev`. See [Local development](docs/local-development.md) for builds, database management, troubleshooting and rollback.
+
+## Fresh checkout and source checks
+
 Use Node.js 24 and npm 11 from the repository root. The baseline toolchain is Node 24.19.0, npm 11.17.0, PostgreSQL 18.7, Vendure 3.9.0 and Next.js 16.3.0.
 
 ```powershell

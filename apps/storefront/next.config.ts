@@ -4,6 +4,8 @@ import createNextIntlPlugin from 'next-intl/plugin';
 const withNextIntl = createNextIntlPlugin('./src/site/i18n/request.ts');
 
 const nextConfig: NextConfig = {
+    // Preserve the storefront's repository-owned AGENTS.md during local development.
+    agentRules: false,
     cacheComponents: true,
     experimental: {cpus: 2},
     images: {

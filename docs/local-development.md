@@ -1,8 +1,25 @@
-# Local development
+# MUDAN local development
 
-## Prerequisites
+Use Windows PowerShell from the root containing `MUDAN.ps1`. On this machine the VS Code shortcut opens `C:\Projects\MUDAN`. The launcher uses Windows PowerShell and the verified Node.js 24 executable at `.local/node/node.exe`. The PostgreSQL runtime is local to the checkout. For dependency installation and builds, use Node.js 24 and npm 11 on PATH. Use the Windows account that owns the private files. Open a fresh shell without database, cookie, channel, service or Node overrides.
 
-Use a separate local PostgreSQL 18.7 instance with a private, populated Phase 04.2 development database and matching Vendure upload files. Use synthetic records. This repository contains no service installer, production configuration or database export. The checkout can be placed anywhere. Use a fresh terminal without inherited database, service, cookie or channel overrides.
+## Daily use
+
+```powershell
+Set-Location -LiteralPath 'C:\Projects\MUDAN'
+.\MUDAN.ps1 start
+.\MUDAN.ps1 check
+```
+
+| Command | Behavior |
+| --- | --- |
+| `.\MUDAN.ps1 start` | Starts the pinned PostgreSQL cluster, compiled Vendure API with Dashboard, worker and built storefront. Safe to repeat. |
+| `.\MUDAN.ps1 status` | Shows managed processes and readiness. |
+| `.\MUDAN.ps1 check` | Checks database availability, Dashboard, worker, both locales and a catalog query. |
+| `.\MUDAN.ps1 restart` | Stops the stack and restarts it in the current mode. |
+| `.\MUDAN.ps1 stop` | Drains managed apps and performs a PostgreSQL fast shutdown. Save work first. Open transactions are rolled back. |
+| `.\MUDAN.ps1 dev` | Starts development servers with Next.js and Vite hot reload. Vendure TypeScript edits restart the API and worker. |
+
+Stop before changing modes. Both modes use the **same development data**. Use a separately provisioned disposable cluster for mutation tests. Wait for startup to finish before opening the store. The first development compilation can take several minutes. The older `scripts/apps.ps1` commands delegate to this launcher, including database shutdown.
 
 ### Development target
 
@@ -16,22 +33,33 @@ Use a separate local PostgreSQL 18.7 instance with a private, populated Phase 04
 
 Use a dedicated login with access only to the development database. The startup check needs permission to read `pg_catalog.pg_control_system()` and the migration and administrator tables. Have the development cluster administrator verify the target independently and supply its system identifier from `pg_controldata` or `SELECT system_identifier FROM pg_catalog.pg_control_system()`. Do not grant superuser access to the application or reuse another database's credentials.
 
-1. Install dependencies from the root using the README. Keep the two application directories as siblings. The Dashboard reads the storefront favicon and uses workspace dependencies.
-2. Create private `apps/server/.env` and `apps/storefront/.env.local` from the adjacent examples. These files must remain ignored. Supply fresh development credentials, an independent cookie secret, development administrator settings, the development cluster ID and a revalidation secret. Use the development channel token. Keep secrets out of client-visible variables.
-3. Have PostgreSQL running independently. Confirm no other application owns the local HTTP ports. Place matching development uploads under `apps/server/static/assets/source` and `preview`, preserving the relative paths referenced in the asset table. Cache files are regenerated.
-4. In Windows PowerShell, run the following from the repository root. Start the API before building the storefront because prerendering needs the Shop API.
+## Local files and recovery
+
+- Keep PostgreSQL 18.7 `bin`, `lib` and `share` under `.local/pgsql/`. The only managed data directory is `.local/private/pgdata`. It listens on IPv4 loopback, uses SCRAM authentication and has data checksums enabled. The cluster administrator credential in `.local/private/pgadmin.dpapi` is protected by the provisioning Windows user account. The application connects with a separate non-superuser role.
+- Keep `.local/private`, `.local/run`, `.local/logs`, `apps/server/.env` and `apps/storefront/.env.local` private. The launcher writes process records and per-run readiness markers under `.local/run`. Service logs go to `.local/logs`. Generated account and order mail in `apps/server/static/email/test-emails` can contain private links. Use the same browser tab for account verification when resuming a save.
+- Keep uploads in `apps/server/static/assets/source` and `preview` at their database-relative paths. Keep database exports and private settings out of Git. A source checkout alone has no working store.
+- For a new installation, use the root lockfile and README dependency commands. Place a trusted Node.js 24 Windows executable at `.local/node/node.exe` and provision empty private run and log directories. Restore a trusted Phase 04.2 logical export into a **new, empty** dedicated cluster with matching uploads. Use PostgreSQL 18.7, UTF-8, locale C, the target names above and a fresh role password. Restore as the database owner using `pg_restore --single-transaction --exit-on-error --no-owner --no-acl`. Verify table digests, sequence values, migration history, validated foreign keys and asset hashes before first startup. Avoid copying a live data directory.
+- Populate both private environment files from their adjacent examples. Set the verified cluster ID, local credentials, existing administrator identifier, default development channel and independent bootstrap, cookie and revalidation secrets. The bootstrap password does not reset a restored account. Use the existing Dashboard login. New cookie secrets may require signing in again.
+
+### Rebuild after changes
+
+The storefront needs the Shop API for prerendering. Run each command only after the previous one succeeds.
 
 ```powershell
+.\MUDAN.ps1 stop
 npm.cmd run build -w server
-.\scripts\apps.ps1 backend
+.\MUDAN.ps1 start -BackendOnly
 npm.cmd run build -w storefront
-.\scripts\apps.ps1 start
-.\scripts\apps.ps1 check
+.\MUDAN.ps1 start
+.\MUDAN.ps1 check
 ```
 
-Wait for each step to succeed. The launcher uses Node on PATH, keeps managed process IDs and logs in `.local/` and leaves PostgreSQL under separate management. Stop only the managed application processes with `.\scripts\apps.ps1 stop` before rebuilding. For development, use `npm.cmd run dev:server` and `npm.cmd run dev:storefront` in separate terminals after provisioning the same isolated settings.
+### Troubleshooting and rollback
 
-`check` includes the original catalog-specific Shop API assertion for a stocked Hodan Merlot M at USD 68. A changed catalog may fail that assertion even if HTTP endpoints respond. Generated mail under `apps/server/static/email/test-emails` may contain account links. Read it only locally and follow a registration link in the same tab if resuming a pending save.
+- For a port conflict, inspect `Get-NetTCPConnection -State Listen` and resolve the conflict with the owner of the other application. The launcher never kills a listener by port. When a start fails, run `status`, inspect the named log and use `stop` before retrying. Never delete `postmaster.pid` or launcher records to bypass a mismatch.
+- On a cluster mismatch, check the data directory and run `.\.local\pgsql\bin\pg_controldata.exe .\.local\private\pgdata`. Compare the system identifier to the independently verified development record before changing settings. Keep synchronization disabled. Never change the guard to accept a different database.
+- A failing `check` can reflect a catalog edit. The smoke test expects an in-stock Hodan Merlot M at USD 68 and the matching search entry. For missing pictures, check both upload trees against the asset table. Rebuild after changing the API URL or public settings.
+- For rollback, stop this stack, confirm the HTTP ports are free and keep this database intact. Start the preserved original installation with its own launcher from its original folder. Use only one application stack at a time. Changes made after the transfer remain in their respective databases. Reconcile them before another cutover. Never point this checkout at the rollback database or downgrade Favorites.
 
 ## Startup and database limitations
 

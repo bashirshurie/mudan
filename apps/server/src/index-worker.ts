@@ -2,7 +2,7 @@ import { bootstrapWorker } from '@vendure/core';
 import { config } from './vendure-config';
 import { verifyLocalDatabase } from './local-database';
 
-verifyLocalDatabase(config)
+export const startup = verifyLocalDatabase(config)
     .then(() => bootstrapWorker(config))
     .then(worker => worker.startJobQueue())
     .catch(err => {

@@ -2,7 +2,7 @@ import { bootstrap, runMigrations } from '@vendure/core';
 import { config } from './vendure-config';
 import { verifyLocalDatabase } from './local-database';
 
-verifyLocalDatabase(config)
+export const startup = verifyLocalDatabase(config)
     .then(() => runMigrations(config))
     .then(() => bootstrap(config))
     .catch(err => {
