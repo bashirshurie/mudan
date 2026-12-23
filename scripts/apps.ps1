@@ -5,3 +5,4 @@ param(
 )
 
 & (Join-Path (Split-Path -Parent $PSScriptRoot) 'MUDAN.ps1') $Action
+exit $LASTEXITCODE

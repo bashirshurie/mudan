@@ -22,6 +22,21 @@ Set-Location -LiteralPath 'C:\Projects\MUDAN'
 
 The root npm commands `start` and `dev` both delegate to the same launcher action. There is no second mode or standalone Dashboard server. For source changes use `.\MUDAN.ps1 stop`, `npm.cmd run build` (the launcher’s build action) and `.\MUDAN.ps1 check`. If a build fails, inspect the output and use `status` and `stop` before retrying. Use Node.js 24 and npm 11 on PATH for builds. Service processes use `.local/node/node.exe`.
 
+### Exit codes and health
+
+The launcher returns 0 when the requested action completes and 1 on a launcher error. `status` reports process state, including stopped components. Use `check` to require a healthy stack. When scripting, read `$LASTEXITCODE` immediately after invoking the launcher.
+
+```powershell
+& .\MUDAN.ps1 restart
+if ($LASTEXITCODE -ne 0) { throw 'MUDAN restart failed.' }
+& .\MUDAN.ps1 check
+if ($LASTEXITCODE -ne 0) { throw 'MUDAN health check failed.' }
+```
+
+If a wrapper uses `Start-Process -PassThru` on Windows PowerShell 5.1, retain the child process handle with `$null = $process.Handle` before `$process.WaitForExit()`. Otherwise `$process.ExitCode` can be null even after a successful restart. A missing exit code means the wrapper could not observe the result. The installed Next.js storefront exits 143 after the launcher's deliberate SIGTERM and readiness cleanup. The worker and API shut down with 0. Unexpected child exits fail the launcher.
+
+Run `.\scripts\launcher.test.ps1` to verify both entry points with a status query and a deliberate launcher lock conflict. This brief test leaves services running.
+
 ## Addresses and private access
 
 - Open the [English](http://127.0.0.1:3001/en) or [Somali](http://127.0.0.1:3001/so) storefront. Use the same hostname throughout to keep cookies and account links consistent.

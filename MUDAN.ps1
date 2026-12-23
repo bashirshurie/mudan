@@ -133,8 +133,13 @@ function Stop-Component([string] $Name) {
     New-Item -ItemType File -Path "$marker.stop" -Force | Out-Null
     if (!$record.Process.WaitForExit(90000)) { throw "$Name is still draining. PostgreSQL left running." }
     if (Test-Path -LiteralPath "$marker.ready") { throw "$Name did not clear readiness. Inspect its log." }
+    $code = $record.Process.ExitCode
     Remove-Item -LiteralPath "$marker.stop",(Join-Path $runDir "$Name.json")
-    Write-Output "Stopped $Name"
+    # The installed Next.js SIGTERM handler exits 143 after draining the storefront.
+    if ($code -ne 0 -and !($Name -eq 'storefront' -and $code -eq 143)) {
+        throw "$Name exited unexpectedly during shutdown (exit $code). Check .local/logs."
+    }
+    Write-Output "Stopped $Name (exit $code)"
 }
 
 function Assert-FreePorts {
@@ -223,10 +228,17 @@ function Invoke-Launcher {
     Start-Component storefront "$shop/en"
 }
 
-if (!(Test-Path -LiteralPath $node -PathType Leaf)) { throw 'Missing .local/node/node.exe. See docs/local-development.md.' }
-foreach ($dir in @($local,(Join-Path $local 'node'),$runDir,$logs,(Join-Path $local 'private'),$data,(Join-Path $local 'pgsql'),$bin)) {
-    if (!(Test-Path -LiteralPath $dir -PathType Container)) { throw 'Local runtime missing. See docs/local-development.md.' }
-    if ((Get-Item -LiteralPath $dir).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Linked runtime directory: $dir" }
+try {
+    if (!(Test-Path -LiteralPath $node -PathType Leaf)) { throw 'Missing .local/node/node.exe. See docs/local-development.md.' }
+    foreach ($dir in @($local,(Join-Path $local 'node'),$runDir,$logs,(Join-Path $local 'private'),$data,(Join-Path $local 'pgsql'),$bin)) {
+        if (!(Test-Path -LiteralPath $dir -PathType Container)) { throw 'Local runtime missing. See docs/local-development.md.' }
+        if ((Get-Item -LiteralPath $dir).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Linked runtime directory: $dir" }
+    }
+    $lock = [IO.File]::Open((Join-Path $runDir 'launcher.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
+    try { Invoke-Launcher } finally { $lock.Dispose() }
+} catch {
+    Write-Error -ErrorRecord $_ -ErrorAction Continue
+    exit 1
 }
-$lock = [IO.File]::Open((Join-Path $runDir 'launcher.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
-try { Invoke-Launcher } finally { $lock.Dispose() }
+# Return the action result explicitly, independent of the last native helper.
+exit 0
