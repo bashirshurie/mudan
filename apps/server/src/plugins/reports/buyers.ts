@@ -9,7 +9,7 @@ const customers = `
 
 // Use channel membership at refresh time. Keep unlinked sales in store
 // figures, but never manufacture identities from names or contact details.
-export const buyers = `
+export const profiles = `
     WITH ${windows}, customers AS (${customers}), placed AS (
         ${placed} AND o."orderPlacedAt" <= $7::timestamptz
     ), ${ledger}, history AS (
@@ -34,7 +34,17 @@ export const buyers = `
                 (latest AT TIME ZONE 'Africa/Mogadishu')::date >= $9::int AS inactive,
             recent, prior, early
         FROM customers c LEFT JOIN lifetime l ON l.buyer = c.id
-    ), stats AS (
+    )`;
+
+export const segmentCondition = `CASE $10::text
+    WHEN 'ALL' THEN true
+    WHEN 'PERIOD' THEN recent > 0 WHEN 'FIRST' THEN recent > 0 AND first >= $3
+    WHEN 'RETURNING' THEN recent > 0 AND first < $3 WHEN 'WITHIN' THEN recent >= 2
+    WHEN 'NONE' THEN orders = 0 WHEN 'ONE' THEN orders = 1 WHEN 'REPEAT' THEN orders >= 2
+    WHEN 'HIGH' THEN high WHEN 'INACTIVE' THEN inactive END`;
+
+export const buyers = `
+    ${profiles}, stats AS (
         SELECT current_period, count(*) FILTER (WHERE n > 0) AS buyers,
             count(*) FILTER (WHERE n > 0 AND first >= starts) AS "firstTime",
             count(*) FILTER (WHERE n > 0 AND first < starts) AS returning,
@@ -60,11 +70,7 @@ export const buyers = `
         FROM profiles WHERE first + interval '2160 hours' <= $7
     ), members AS (
         SELECT id, registered, orders, latest, net::text AS value
-        FROM profiles WHERE CASE $10::text
-            WHEN 'PERIOD' THEN recent > 0 WHEN 'FIRST' THEN recent > 0 AND first >= $3
-            WHEN 'RETURNING' THEN recent > 0 AND first < $3 WHEN 'WITHIN' THEN recent >= 2
-            WHEN 'NONE' THEN orders = 0 WHEN 'ONE' THEN orders = 1 WHEN 'REPEAT' THEN orders >= 2
-            WHEN 'HIGH' THEN high WHEN 'INACTIVE' THEN inactive END
+        FROM profiles WHERE ${segmentCondition}
         ORDER BY net DESC, id LIMIT 11 OFFSET $11
     )
     SELECT (SELECT json_agg(s ORDER BY current_period DESC) FROM stats s) AS totals,

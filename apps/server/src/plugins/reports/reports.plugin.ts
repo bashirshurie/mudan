@@ -38,7 +38,7 @@ function page<T>(rows: T[]) {
 
 // Recheck actual channel grants and the session even if Vendure still has a
 // cached session. No client-supplied channel or staff ID enters the query.
-const staff = `
+export const staff = `
     SELECT a.id FROM administrator a
     JOIN "user" u ON u.id = a."userId" AND u."deletedAt" IS NULL
     JOIN session s ON s."userId" = u.id AND s.id = $2 AND s."apiType" = 'admin'

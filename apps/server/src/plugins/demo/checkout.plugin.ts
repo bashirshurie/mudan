@@ -9,6 +9,7 @@ import {
 import gql from 'graphql-tag';
 import { z } from 'zod';
 import { deliveryFee } from './rates';
+import { freezeLink } from '../campaigns/campaign';
 
 const label = (value: string) => [{ languageCode: LanguageCode.en, value }];
 export const demoRate = new ShippingCalculator({
@@ -168,6 +169,7 @@ class DemoResolver {
                 paid.errorCode === 'PAYMENT_FAILED_ERROR' ? 'error' : 'changed'};
         }
         if (paid.active || !paid.orderPlacedAt) throw new Error('Incomplete demo placement');
+        await repo.query(freezeLink, [ctx.session.id, ctx.channelId, id, ctx.activeUserId ?? null]);
         if (!user) await repo.query('INSERT INTO mudan_receipt ("orderId","sessionId") VALUES ($1,$2)',[id,ctx.session.id]);
         await this.sessions.unsetActiveOrder(ctx,ctx.session);
         return { status:'placed', code: paid.code };

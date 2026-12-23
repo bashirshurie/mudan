@@ -36,7 +36,13 @@ export async function changeBag(action:
         }
         case 'apply': {
             const {data} = await mutate(ApplyPromotionCodeMutation, {couponCode: action.id}, options);
-            if (data.applyCouponCode.__typename !== 'Order') error = t('invalid');
+            const applied = data.applyCouponCode;
+            if (applied.__typename !== 'Order') {
+                error = t(applied.__typename === 'CouponCodeExpiredError' ? 'expired' :
+                    applied.__typename === 'CouponCodeLimitError' ? 'limit' : 'invalid');
+            } else if (!applied.promotions.some(p => p.couponCode?.toLowerCase() === action.id.toLowerCase())) {
+                error = t('ineligible');
+            }
             break;
         }
         case 'clear':

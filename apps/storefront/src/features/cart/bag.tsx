@@ -2,7 +2,7 @@
 import {useTranslations} from 'next-intl';
 
 import {createContext, useContext, useRef, useState, type ReactNode} from 'react';
-import {Link} from '@/platform/i18n/navigation';
+import {Link, useRouter} from '@/platform/i18n/navigation';
 import {Icon, Panel, Photo, Quantity, Retry} from '@/components/ui/mudan';
 import {Price} from '@/features/pricing/price';
 import {groupKey} from '@/features/products/options';
@@ -14,7 +14,7 @@ type BagState = {
     order?: Order;
     busy: boolean;
     error?: string;
-    change: (action: Change) => void;
+    change: (action: Change) => Promise<void>;
     open: () => void;
 };
 const BagContext = createContext<BagState | null>(null);
@@ -60,6 +60,36 @@ export function BagProvider({initial, children}: {initial?: Order; children: Rea
     </BagContext.Provider>;
 }
 
+// Also used inside the checkout form. Enter applies the code without submitting the order.
+export function CouponControls({codes, disabled, checkout = false}: {
+    codes: readonly string[]; disabled?: boolean; checkout?: boolean;
+}) {
+    const {change, busy, error} = useBag();
+    const router = useRouter();
+    const t = useTranslations('Bag');
+    const [value, setValue] = useState('');
+    async function apply(kind: 'apply' | 'clear', id: string) {
+        if (busy || disabled || !id) return;
+        await change({kind, id});
+        if (checkout) router.refresh();
+        setValue('');
+    }
+    return <details open={checkout || codes.length > 0}>
+        <summary>{t('code')}</summary>
+        {codes.map(id => <button type="button" key={id} className="link" disabled={busy || disabled}
+            onClick={() => apply('clear', id)}>{t('remove')} {id}</button>)}
+        <div className="searchline">
+            <input aria-label={t('code')} maxLength={128} value={value} disabled={busy || disabled}
+                onChange={e => setValue(e.target.value)} onKeyDown={e => {
+                    if (e.key === 'Enter') {e.preventDefault(); void apply('apply', value.trim());}
+                }}/>
+            <button type="button" className="primary" disabled={busy || disabled || !value.trim()}
+                onClick={() => apply('apply', value.trim())}>{t('apply')}</button>
+        </div>
+        {checkout && error && <p role="alert" className="error">{error}</p>}
+    </details>;
+}
+
 export function Bag({close, added}: {close?: () => void; added?: boolean}) {
     const t = useTranslations('Bag');
     const {order, busy, error, change} = useBag();
@@ -95,19 +125,7 @@ export function Bag({close, added}: {close?: () => void; added?: boolean}) {
                     </div>
                 </div>;
             })}
-            {!close && <details>
-                <summary>{t('code')}</summary>
-                {order.couponCodes?.map(id => <button key={id} className="link" disabled={busy}
-                    onClick={() => change({kind: 'clear', id})}>{t('remove')} {id}</button>)}
-                <form className="searchline" onSubmit={e => {
-                    e.preventDefault();
-                    const id = String(new FormData(e.currentTarget).get('code') ?? '').trim();
-                    if (id) change({kind: 'apply', id});
-                }}>
-                    <input aria-label={t('code')} name="code" required/>
-                    <button className="primary" disabled={busy}>{t('apply')}</button>
-                </form>
-            </details>}
+            {!close && <CouponControls codes={order.couponCodes}/>}
         </div>
         <div className="bottom">
             {error && <p role="alert" className="error">{error}</p>}

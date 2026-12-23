@@ -7,10 +7,11 @@ const history = [
     'Bilingual1797869900000',
     'Favorites1797970000000',
     'CustomerCare1798000000000',
+    'Campaigns1798010000000',
 ];
 
 // The server and the worker must both refuse an unknown cluster before Vendure starts.
-export async function verifyLocalDatabase(config: VendureConfig): Promise<void> {
+export async function verifyLocalDatabase(config: VendureConfig, beforeMigration = false): Promise<void> {
     const db = config.dbConnectionOptions;
     const expected = process.env.DB_CLUSTER_ID;
     if (db.type !== 'postgres' || db.host !== '127.0.0.1' || db.port !== 55434 ||
@@ -47,13 +48,18 @@ export async function verifyLocalDatabase(config: VendureConfig): Promise<void> 
                 JOIN public.role r ON ur."roleId" = r.id
                 WHERE a."deletedAt" IS NULL AND u."deletedAt" IS NULL
                 AND r.code = '__super_admin_role__' AND u.identifier = $1) AS initialized,
+            to_regclass('public.mudan_campaign') IS NOT NULL AS campaigns,
+            to_regclass('public.mudan_campaign_link') IS NOT NULL AS links,
             to_regclass('public.mudan_favorite') IS NOT NULL AS favorites,
             to_regclass('public.mudan_follow_up') IS NOT NULL AND
             to_regclass('public.mudan_preference_event') IS NOT NULL AND
             EXISTS (SELECT FROM pg_trigger WHERE tgrelid = 'public.customer'::regclass
                 AND tgname = 'mudan_contact_changed' AND tgenabled = 'O') AS care`, [process.env.SUPERADMIN_USERNAME]);
-        if (!state.initialized || !state.favorites || !state.care || state.history !== history.join(',')) {
-            throw new Error('Expected the MUDAN administrator, Favorites, customer care and five migrations.');
+        const ready = state.history === history.join(',') && state.campaigns && state.links;
+        const previous = beforeMigration && !state.campaigns && !state.links &&
+            state.history === history.slice(0,-1).join(',');
+        if (!state.initialized || !state.favorites || !state.care || !(ready || previous)) {
+            throw new Error('Expected the MUDAN administrator, Favorites, customer care and reviewed campaign migration history.');
         }
     } finally {
         await check.destroy();

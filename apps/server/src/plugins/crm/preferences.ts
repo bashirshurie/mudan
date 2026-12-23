@@ -24,7 +24,7 @@ export async function latestChoices(repo: Pick<Repository<Customer>, 'query'>, c
 
 type Choice = { medium: Medium; choice: boolean | null; changedAt: Date | null };
 
-function available(contact: Contact, medium: Medium) {
+export function available(contact: Pick<Contact, 'emailAddress' | 'phoneNumber'>, medium: Medium) {
     if (medium === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.emailAddress);
     return /^\+?[1-9]\d{7,14}$/.test((contact.phoneNumber ?? '').replace(/[\s().-]/g, ''));
 }

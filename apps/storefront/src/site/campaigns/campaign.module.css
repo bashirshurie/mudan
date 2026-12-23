@@ -1,0 +1,68 @@
+.feature {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: clamp(1rem, 4vw, 4rem) auto;
+    max-width: 1180px;
+    background: var(--tint);
+    color: var(--ink);
+}
+.image {
+    width: 46%;
+    height: clamp(460px, 45vw, 650px);
+    object-fit: cover;
+    object-position: center 25%;
+}
+.copy,
+.empty {
+    padding: clamp(1.6rem, 5vw, 5rem);
+    overflow-wrap: anywhere;
+}
+.copy {
+    max-width: 650px;
+}
+.copy h1,
+.empty h1 {
+    font-size: clamp(2.6rem, 4.6vw, 5rem);
+    margin: 1rem 0 1.5rem;
+}
+.copy p:not(:first-child) {
+    line-height: 1.75;
+    font-size: 1.08rem;
+    white-space: pre-line;
+}
+.copy form,
+.coupon {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: 2rem;
+}
+.copy form button {
+    white-space: normal;
+    height: auto;
+    min-height: 48px;
+    gap: 0.6rem;
+}
+.coupon {
+    border-block: 1px solid var(--line);
+    padding: 1rem 0;
+    color: var(--wine);
+    gap: 0.8rem;
+}
+.coupon small {
+    flex-basis: 100%;
+}
+@media (max-width: 720px) {
+    .feature {
+        flex-direction: column;
+    }
+    .image {
+        width: 100%;
+        height: min(47svh, 105vw);
+    }
+    .copy {
+        width: 100%;
+    }
+}

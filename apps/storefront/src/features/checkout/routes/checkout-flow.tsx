@@ -4,7 +4,7 @@ import {useEffect, useRef, useState} from 'react';
 import {useLocale, useTranslations} from 'next-intl';
 import {Link, useRouter} from '@/platform/i18n/navigation';
 import {Price} from '@/features/pricing/price';
-import {useBag} from '@/features/cart/bag';
+import {CouponControls, useBag} from '@/features/cart/bag';
 import {contactIssues} from '../validation';
 import type {CheckoutOrder} from './types';
 import {submitDemo, quoteDelivery} from './actions';
@@ -57,7 +57,7 @@ export default function CheckoutFlow({order, addresses, shippingMethods, payment
     const changed = bag.order !== undefined && (bag.order?.id !== order.id ||
         bag.order?.totalQuantity !== order.totalQuantity || bag.order?.subTotalWithTax !== order.subTotalWithTax);
     async function submit() {
-        if (lock.current) return;
+        if (lock.current || bag.busy) return;
         setError('');
         const first = Object.keys(contactIssues(contact, delivery))[0];
         setAttempted(true);
@@ -185,7 +185,8 @@ export default function CheckoutFlow({order, addresses, shippingMethods, payment
                 {order.discounts.map((item,i) => <div className="row" key={i}>{d('discount')}<Price value={item.amountWithTax}/></div>)}
                 <div className="row">{t('subtotal')}<Price value={order.subTotalWithTax}/></div>
                 <div className="row">{shipping?.name ?? t('shipping')}<Price value={fee}/></div>
-                <div className="row total">{t('total')} (USD)<Price value={total}/></div>
+                <div className="row total" aria-live="polite">{t('total')} ({order.currencyCode})<Price value={total}/></div>
+                {!review && <CouponControls codes={order.couponCodes} disabled={busy} checkout/>}
                 <p className="subtle">{d('policy')}</p>
                 {(error || changed) && <p role="alert" className="error">{d(error || 'changed')}</p>}
                 <button type="submit" disabled={busy || bag.busy || changed || !shipping || !payment} className="primary full">

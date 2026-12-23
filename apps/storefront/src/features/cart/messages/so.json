@@ -43,6 +43,9 @@
     "quantityError": "Dooro tiro dhan oo ka badan eber.",
     "stock": "Waxaad dalban kartaa inta taalla oo keliya. Hubi dambiisha.",
     "invalid": "Koodhka qiimo-dhimistu ma shaqaynayo.",
+    "expired": "Muddadii qiimo-dhimistu way dhammaatay.",
+    "limit": "Koodhkan waa la isticmaalay intii la oggolaa.",
+    "ineligible": "Koodhka waa la kaydiyey. Dalabkani weli ma buuxin shuruudaha qiimo-dhimista.",
     "discount": "Qiimo-dhimista"
   }
 }

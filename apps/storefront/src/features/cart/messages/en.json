@@ -43,6 +43,9 @@
     "quantityError": "Choose a positive whole quantity.",
     "stock": "Only available stock can be added. Check the updated bag.",
     "invalid": "That promotion code is unavailable.",
+    "expired": "This promotion has ended.",
+    "limit": "This code has reached its usage limit.",
+    "ineligible": "Code saved. This order does not currently qualify for the discount.",
     "discount": "Discount"
   }
 }

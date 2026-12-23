@@ -44,7 +44,7 @@ async function run() {
         if (service === 'check') {
             const {config} = load('./dist/vendure-config.js');
             await load('./dist/local-database.js').verifyLocalDatabase(config);
-            console.log('Verified PostgreSQL identity, administrator and five migrations.');
+            console.log('Verified PostgreSQL identity, administrator and six migrations.');
         }
         return;
     }

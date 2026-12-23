@@ -116,6 +116,7 @@ export const ApplyPromotionCodeMutation = graphql(`
                 code
                 totalWithTax
                 couponCodes
+                promotions { couponCode }
                 discounts {
                     description
                     amountWithTax

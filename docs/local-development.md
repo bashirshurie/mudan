@@ -41,6 +41,7 @@ The active database was promoted from a clean, offline Phase 05.2 copy. Its syst
 3. `Bilingual1797869900000` updates the catalog and commerce configuration.
 4. `Favorites1797970000000` adds customer and channel scoped Favorites.
 5. `CustomerCare1798000000000` adds follow-ups, preference events and the contact-change trigger.
+6. `Campaigns1798010000000` adds channel campaigns and their order attribution. Only the API pre-migration check accepts the exact preceding five entries with both new tables absent. After migration the API, worker and launcher check require all six and both tables. See [campaign operations and rollback](campaigns.md).
 
 Only `apps/server/static/assets/source` and `preview` supply the store’s original and preview files. Keep their database-relative paths. The 17 files in `catalog/` are checked by `scripts/catalog/inputs.sha256.json`. The importer expects existing data and can change it. Do not use import, access or exercise commands to initialize or health-check the installation.
 
@@ -66,7 +67,11 @@ In the Dashboard, open **Customers → Customers** and select a record. Customer
 
 Vendure maintains all assignable permissions on SuperAdmin. Ordinary roles receive no new grants. The API checks the active channel, customer membership and staff identity. Non-default channels require existing customer membership. The default channel retains Vendure's normal assignment behavior.
 
-Under **Account → Profile**, a verified customer can choose email and WhatsApp independently. No choice is assumed. The phone field updates Vendure's existing customer contact. Editing a destination clears its recorded choice across channels, even if the old value is restored. Consent records are append-only through the API. There is no messaging provider, campaign or staff opt-in control.
+Under **Account → Profile**, a verified customer can choose email and WhatsApp independently. No choice is assumed. The phone field updates Vendure's existing customer contact. Editing a destination clears its recorded choice across channels, even if the old value is restored. Consent records are append-only through the API. Campaigns use these choices for aggregate previews only. Staff cannot opt customers in.
+
+## Marketing
+
+Use **Marketing → Campaigns** for links, content and results. Manage discounts independently in **Marketing → Promotions**. Follow the [campaign guide](campaigns.md) for permissions, what counts as a sale, coupon examples and how to pause an offer.
 
 ## Business reports
 
@@ -74,14 +79,14 @@ Open **Sales → Business reports** in the [Dashboard](http://127.0.0.1:3000/das
 
 ## Validation
 
-Run from the root with the installation running. The first four commands work without PostgreSQL. The CRM and reporting suites independently check the local cluster and SQL identity, create a schema in an uncommitted transaction, exclude `public` from the search path, and roll back their fixtures. Run them serially. They do not start an application or require another database.
+Run from the root with the installation running. The first four commands work without PostgreSQL. The CRM, reporting and campaign suites independently check the local cluster and SQL identity, create a schema in an uncommitted transaction, exclude `public` from the search path, and roll back their fixtures. Run them serially. They do not start an application or require another database.
 
 ```powershell
 npm.cmd run catalog:test
 node --test --test-concurrency=1 scripts/phase04.test.mjs scripts/phase04-1.test.mjs
 npm.cmd test -w storefront
 npm.cmd run upgrade:validate -w storefront
-node --test --test-concurrency=1 scripts/phase05-1.test.mjs scripts/phase05-2.test.cjs
+node --test --test-concurrency=1 scripts/phase05-1.test.mjs scripts/phase05-2.test.cjs scripts/phase06.test.cjs
 npm.cmd run check-types -w server
 .\apps\server\node_modules\.bin\tsc.cmd --noEmit -p apps/server/tsconfig.dashboard.json
 npm.cmd run check-types -w storefront

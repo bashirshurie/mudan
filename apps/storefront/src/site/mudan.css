@@ -1564,6 +1564,10 @@ html:has(.mudan dialog[open]) {
   border: 1px solid var(--line); background: var(--warm-white); border-radius: 4px;
 }
 .mudan .totals { background: var(--tint) }
+.mudan details .searchline .primary { flex: none; white-space: nowrap; padding-inline: 1.25rem }
+.mudan .totals .searchline { margin: .6rem 0 0; background: var(--warm-white) }
+.mudan .totals .searchline input { border: none; flex: 1; margin: 0 }
+.mudan .totals details .link { margin-right: 1rem }
 .mudan .sheet :is(h2,legend) { font: 400 clamp(1.5rem,2.3vw,2.25rem)/1.15 var(--serif); letter-spacing: -.03em; color: var(--wine) }
 .mudan .sheet fieldset { min-width: 0; margin: 12px 0 0 }
 .mudan .sheet legend { margin-bottom: 12px }

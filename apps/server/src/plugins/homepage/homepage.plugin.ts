@@ -1,9 +1,10 @@
 import { Query, Resolver } from '@nestjs/graphql';
 import {
     Allow, AssetService, Ctx, Permission, PermissionDefinition, PluginCommonModule, ProductService,
-    RequestContext, SettingsStoreScopes, SettingsStoreService, VendurePlugin,
+    RequestContext, SettingsStoreScopes, SettingsStoreService, TransactionalConnection, VendurePlugin,
 } from '@vendure/core';
 import gql from 'graphql-tag';
+import { published } from '../campaigns/campaign';
 import { z } from 'zod';
 
 const manageHomepage = new PermissionDefinition({
@@ -22,7 +23,7 @@ const homepage = z.strictObject({
     title: text, eyebrow: text, tagline: text, alt: text,
     desktopId: id, mobileId: id,
     actionLabel: text,
-    target: z.string().regex(/^\/(?:search|(?:collection|product)\/[a-z0-9]+(?:-[a-z0-9]+)*)$/),
+    target: z.string().regex(/^\/(?:search|(?:collection|product|campaigns)\/[a-z0-9]+(?:-[a-z0-9]+)*)$/),
     featuredHeading: text,
     featuredIds: z.array(id).max(40).refine(ids => new Set(ids).size === ids.length),
     lookLabel: text, lookDescription: text,
@@ -37,6 +38,7 @@ function referencedIds(page: Homepage) {
 @Resolver()
 class HomepageResolver {
     constructor(
+        private db: TransactionalConnection,
         private settings: SettingsStoreService,
         private products: ProductService,
         private assets: AssetService,
@@ -54,7 +56,9 @@ class HomepageResolver {
         const [desktop, mobile] = page.bannerVisible ? await Promise.all(
             [page.desktopId, page.mobileId].map(assetId => this.assets.findOne(ctx, assetId))
         ) : [];
-        const banner = desktop && mobile ? { ...page, desktop, mobile } : null;
+        const target = page.target.startsWith('/campaigns/') &&
+            !await published(this.db, ctx, page.target.split('/')[2]) ? '/search' : page.target;
+        const banner = desktop && mobile ? { ...page, target, desktop, mobile } : null;
         return {
             banner,
             featuredHeading: page.featuredHeading,
@@ -81,6 +85,10 @@ class HomepageResolver {
                 const parsed = homepage.safeParse(value);
                 if (!parsed.success) return 'Check required fields, unique featured items and the internal link.';
                 const page = parsed.data;
+                if (page.target.startsWith('/campaigns/') &&
+                    !await published(injector.get(TransactionalConnection),ctx,page.target.split('/')[2])) {
+                    return 'Choose an active campaign in this channel or use /search.';
+                }
                 const ids = referencedIds(page);
                 const products = ids.length ? await injector.get(ProductService).findByIds(ctx, ids) : [];
                 if (products.length !== ids.length) return 'Choose products in the current channel.';

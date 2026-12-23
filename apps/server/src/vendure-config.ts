@@ -4,6 +4,7 @@ import { HomepagePlugin } from './plugins/homepage/homepage.plugin';
 import { FavoritesPlugin } from './plugins/favorites/favorites.plugin';
 import { CustomerCarePlugin } from './plugins/crm/crm.plugin';
 import { BusinessReportsPlugin } from './plugins/reports/reports.plugin';
+import { CampaignsPlugin } from './plugins/campaigns/campaigns.plugin';
 import { DEFAULT_CHANNEL_CODE } from '@vendure/common/lib/shared-constants';
 import {
     dummyPaymentHandler,
@@ -86,6 +87,7 @@ export const config: VendureConfig = {
     },
     plugins: [
         HomepagePlugin, DemoCheckoutPlugin, FavoritesPlugin, CustomerCarePlugin, BusinessReportsPlugin,
+        CampaignsPlugin,
         GraphiqlPlugin.init(),
         AssetServerPlugin.init({
             route: 'assets',

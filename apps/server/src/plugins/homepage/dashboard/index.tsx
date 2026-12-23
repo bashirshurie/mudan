@@ -125,7 +125,7 @@ function HomepageEditor() {
             <div className="grid gap-4 md:grid-cols-2">
                 {input('eyebrow','Eyebrow')}{input('title','Banner title')}{input('tagline','Tagline')}{input('alt','Image alt text')}
                 {imageSelect('desktopId','Desktop image')}{imageSelect('mobileId','Mobile image')}
-                {input('actionLabel','Button label')}{input('target','Internal link (/search, /product/slug or /collection/slug)')}
+                {input('actionLabel','Button label')}{input('target','Internal link (/search, /product/slug, /collection/slug or /campaigns/slug)')}
             </div>
             <h2 className="text-lg font-semibold">Shop the look</h2>
             {input('lookLabel','Link heading')}{input('lookDescription','Look description')}{picker('look')}

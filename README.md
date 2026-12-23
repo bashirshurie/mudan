@@ -1,6 +1,12 @@
-# MUDAN | Phase 05.2
+# MUDAN | Phase 06
 
 MUDAN is a local English and Somali storefront with a Vendure backend and a Next.js frontend. The Dashboard manages products and the homepage. Payments are simulated and development mail is delivered to files. No deployment is configured.
+
+## Digital marketing and campaigns
+
+Open [Marketing → Campaigns](http://127.0.0.1:3000/dashboard/campaigns) to edit bilingual creative, preview an audience and check attributed orders. Use [Marketing → Promotions](http://127.0.0.1:3000/dashboard/promotions) for all discounts. Both the bag and checkout accept Vendure coupons.
+
+The local **Demo · The Hodan Edit** has [English](http://127.0.0.1:3001/en/campaigns/hodan-edit) and [Somali](http://127.0.0.1:3001/so/campaigns/hodan-edit) pages. This example advertises a product without offering a discount. See the [classroom walkthrough, access rules and metrics](docs/campaigns.md). No marketing messages or advertisements are sent.
 
 ## What this baseline preserves
 
@@ -14,7 +20,7 @@ MUDAN is a local English and Somali storefront with a Vendure backend and a Next
 
 ## One local installation
 
-Use Windows PowerShell under the account that owns the project. The root launcher starts the populated Phase 05.2 store. All changes persist locally, including classroom orders, stock movements, saved products, customer care and preferences.
+Use Windows PowerShell under the account that owns the project. The root launcher starts the consolidated store. All changes persist locally, including classroom orders, stock movements, saved products, customer care and preferences.
 
 ```powershell
 Set-Location -LiteralPath 'C:\Projects\MUDAN'
@@ -42,7 +48,7 @@ npm.cmd run build
 .\MUDAN.ps1 check
 ```
 
-For a checkout without dependencies, use `npm.cmd ci --ignore-scripts --no-audit --no-fund` from the root first. A source checkout omits the populated cluster, private environment files, native runtime and uploads. Keep these local. The five schema migrations cannot recreate the store's data. Preserve the nested storefront lockfile and upgrade metadata for upstream compatibility.
+For a checkout without dependencies, use `npm.cmd ci --ignore-scripts --no-audit --no-fund` from the root first. A source checkout omits the populated cluster, private environment files, native runtime and uploads. Keep these local. The six schema migrations cannot recreate the store's data. Preserve the nested storefront lockfile and upgrade metadata for upstream compatibility.
 
 Run [the regression and type checks](docs/local-development.md#validation) on the installed system. All mail goes to local files, and the payment methods simulate transactions without contacting a provider.
 
@@ -50,7 +56,7 @@ Run [the regression and type checks](docs/local-development.md#validation) on th
 
 | Path | Purpose |
 | --- | --- |
-| `apps/server/src` | API, worker, database guards, five migrations, checkout, Homepage, Favorites and customer care plugins |
+| `apps/server/src` | API, worker, database guards, six migrations, checkout, Homepage, Favorites, customer care, reports and campaigns |
 | `apps/server/static/email/templates` | Development message templates |
 | `apps/storefront/src` | Locale routes, features, GraphQL client and bilingual UI |
 | `apps/storefront/public` | Fonts, notices, favicon and SVGs |
