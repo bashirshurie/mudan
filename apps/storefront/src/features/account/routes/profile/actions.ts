@@ -45,6 +45,8 @@ export async function updateCustomerAction(prevState: { error?: string; success?
     const t = await getTranslations('Errors');
     const firstName = formData.get('firstName') as string;
     const lastName = formData.get('lastName') as string;
+    const phoneNumber = String(formData.get('phoneNumber') ?? '').trim();
+    if (phoneNumber.length > 40) return {error: t('failedUpdateCustomer')};
 
     if (!firstName || !lastName) {
         return {error: t('firstLastNameRequired')};
@@ -55,6 +57,7 @@ export async function updateCustomerAction(prevState: { error?: string; success?
             input: {
                 firstName,
                 lastName,
+                phoneNumber,
             },
         }, {useAuthToken: true});
 

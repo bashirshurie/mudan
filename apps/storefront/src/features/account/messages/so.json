@@ -1,5 +1,26 @@
 {
   "Account": {
+    "profilePhone": "Lambarka telefoonka oo leh summadda waddanka (ikhtiyaari)",
+    "preferences": {
+      "title": "Fariimaha aad rabto",
+      "notice": "Doorashooyinkan waad beddeli kartaa wakhti kasta. Ma xaqiijiyaan lambarkaaga, dalabyadaadana waxba kama beddelaan.",
+      "email": "Iimayl iigu soo dir wararka qiimo-dhimista.",
+      "whatsapp": "WhatsApp iigu soo dir wararka qiimo-dhimista.",
+      "none": "Weli waxba ma aadan dooran",
+      "in": "Waad oggolaatay",
+      "out": "Waad diidday",
+      "yes": "Haa, waan rabaa",
+      "no": "Maya, mahadsanid",
+      "needEmail": "Hoos ka beddel iimaylkaaga oo marka hore xaqiiji.",
+      "needPhone": "Qaybta xogta shakhsiga ah ee kore ku dar lambarkaaga iyo summadda waddanka.",
+      "loading": "Doorashooyinka ayaa soo baxaya…",
+      "save": "Kaydi doorashooyinka",
+      "saving": "Waa la kaydinayaa…",
+      "saved": "Doorashooyinkaaga waa la kaydiyey.",
+      "unavailable": "Doorashooyinka lama heli karo. Hubi inaad ku soo gashay akoon la xaqiijiyey.",
+      "error": "Isbeddelka lama xaqiijin. Mar kale soo geli doorashooyinkaaga oo isku day.",
+      "retry": "Dib u soo geli doorashooyinka"
+    },
     "pageTitle": "Akoonka",
     "ordersPageTitle": "Dalabyadayda",
     "addressesPageTitle": "Cinwaannada",

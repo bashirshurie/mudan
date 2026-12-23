@@ -1,5 +1,26 @@
 {
   "Account": {
+    "profilePhone": "Phone number with country code (optional)",
+    "preferences": {
+      "title": "Communication preferences",
+      "notice": "You can change these choices at any time. They do not verify your number or affect your orders.",
+      "email": "Email me about discounts",
+      "whatsapp": "Tell me about discounts on WhatsApp",
+      "none": "No choice recorded",
+      "in": "Opted in",
+      "out": "Opted out",
+      "yes": "Yes, please",
+      "no": "No, thanks",
+      "needEmail": "Update your email address below and verify it first.",
+      "needPhone": "Add a phone number with your country code in Personal Information above.",
+      "loading": "Loading choices…",
+      "save": "Save preferences",
+      "saving": "Saving…",
+      "saved": "Preferences saved.",
+      "unavailable": "Preferences unavailable. Check that you are signed in with a verified account.",
+      "error": "Could not confirm your changes. Reload your choices before trying again.",
+      "retry": "Reload choices"
+    },
     "pageTitle": "Account",
     "ordersPageTitle": "My Orders",
     "addressesPageTitle": "Addresses",

@@ -1,0 +1,31 @@
+.mudan-care .care-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+    gap: .6rem;
+}
+.mudan-care :is(small, strong) { display: block; }
+.mudan-care small { color: var(--muted-foreground); font-size: .78rem; }
+.mudan-care strong { font-size: 1rem; }
+.mudan-care :is(a, summary) { color: var(--primary); font-weight: 500; cursor: pointer; }
+.mudan-care a { text-decoration: underline; text-underline-offset: .2em; }
+.mudan-care .care-task {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .75rem 0;
+    overflow-wrap: anywhere;
+}
+.mudan-care .care-task + .care-task { border-top: 1px solid var(--border); }
+.mudan-care :is(input, textarea) {
+    display: block;
+    background: var(--background);
+    border: 1px solid var(--input);
+    border-radius: .4rem;
+    padding: .35rem .5rem;
+    color-scheme: light;
+}
+.dark .mudan-care input { color-scheme: dark; }
+.mudan-care label :is(input, textarea) { width: 100%; margin-top: .25rem; }
+.mudan-care :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }

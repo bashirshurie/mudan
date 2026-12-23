@@ -1,4 +1,4 @@
-# MUDAN | Phase 04.2
+# MUDAN | Phase 05.1
 
 MUDAN is a local English and Somali storefront with a Vendure backend and a Next.js frontend. The Dashboard manages products and the homepage. Payments are simulated and development mail is delivered to files. No deployment is configured.
 
@@ -8,6 +8,8 @@ MUDAN is a local English and Somali storefront with a Vendure backend and a Next
 - A product heart requests sign-in from guests. A valid, explicit save can resume after authentication. Opening the header heart does not itself save a product. Cancelling sign-in leaves the bag intact.
 - Favorites belong to the verified customer and active channel. Each customer may save up to 100 products per channel with an optional variant. Saving reserves no inventory. Adding to the bag keeps the favorite.
 - Phase 04.1 Dashboard branding, bilingual checkout validation and mobile purchase controls.
+- Native Dashboard customer records with private service notes, a channel-specific follow-up queue and simulated payment totals.
+- Optional email and WhatsApp discount preferences on the English and Somali profile pages. No marketing is sent.
 
 ## Start here
 
@@ -29,13 +31,13 @@ npm.cmd run upgrade:validate -w storefront
 
 These source checks use no running store. Upgrade tests create temporary Git fixtures. Use the root workspace lockfile for installation. Keep the nested storefront lockfile and upgrade metadata for upstream compatibility.
 
-**A fresh clone does not contain a store database, private settings or Vendure uploads.** Read [Local development](docs/local-development.md) before building or starting the application. The guarded startup requires an independently provisioned Phase 04.2 development database. Never point the checkout at a live store.
+**A fresh clone does not contain a store database, private settings or Vendure uploads.** Read [Local development](docs/local-development.md) before building or starting the application. The guarded startup requires an independently provisioned Phase 05.1 development database. Never point the checkout at a live store.
 
 ## Project map
 
 | Path | Purpose |
 | --- | --- |
-| `apps/server/src` | API, worker, database guards, four migrations, checkout, Homepage and Favorites plugins |
+| `apps/server/src` | API, worker, database guards, five migrations, checkout, Homepage, Favorites and customer care plugins |
 | `apps/server/static/email/templates` | Development message templates |
 | `apps/storefront/src` | Locale routes, features, GraphQL client and bilingual UI |
 | `apps/storefront/public` | Fonts, notices, favicon and SVGs |

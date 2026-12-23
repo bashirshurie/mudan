@@ -2,6 +2,12 @@
 import type {ReactNode} from 'react';
 export function useChannel(): {activeChannel?: {id:string}};
 export function defineDashboardExtension(extension: {
+    pageBlocks?: {
+        id: string; title?: string; requiresPermission?: string;
+        location: {pageId: string; column: 'main' | 'side'; position: {blockId: string; order: 'before' | 'after' | 'replace'}};
+        shouldRender?: (context: {entity?: {id: string}}) => boolean;
+        component: (props: {context: {entity: {id: string; createdAt: string; updatedAt: string; user?: {verified: boolean}}}}) => ReactNode;
+    }[];
     routes?: {path:string; component:()=>ReactNode; navMenuItem:{
         sectionId:string; id:string; title:string; requiresPermission:string;
     }}[];

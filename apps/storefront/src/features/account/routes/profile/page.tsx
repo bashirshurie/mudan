@@ -4,6 +4,7 @@ import {getActiveCustomer} from '@/features/account/customer';
 import { ChangePasswordForm } from './change-password-form';
 import { EditProfileForm } from './edit-profile-form';
 import { EditEmailForm } from './edit-email-form';
+import {CommunicationForm} from './communication-form';
 import {getRouteLocale} from '@/platform/i18n/server';
 import {getTranslations} from 'next-intl/server';
 
@@ -30,7 +31,9 @@ export default async function ProfilePage() {
                 </p>
             </div>
 
-            <EditProfileForm customer={customer} />
+            <EditProfileForm key={customer.id} customer={customer} />
+
+            <CommunicationForm key={JSON.stringify([customer.id, customer.phoneNumber, customer.emailAddress])} />
 
             <EditEmailForm currentEmail={customer?.emailAddress || ''} />
 

@@ -38,7 +38,7 @@ Use a dedicated login with access only to the development database. The startup 
 - Keep PostgreSQL 18.7 `bin`, `lib` and `share` under `.local/pgsql/`. The only managed data directory is `.local/private/pgdata`. It listens on IPv4 loopback, uses SCRAM authentication and has data checksums enabled. The cluster administrator credential in `.local/private/pgadmin.dpapi` is protected by the provisioning Windows user account. The application connects with a separate non-superuser role.
 - Keep `.local/private`, `.local/run`, `.local/logs`, `apps/server/.env` and `apps/storefront/.env.local` private. The launcher writes process records and per-run readiness markers under `.local/run`. Service logs go to `.local/logs`. Generated account and order mail in `apps/server/static/email/test-emails` can contain private links. Use the same browser tab for account verification when resuming a save.
 - Keep uploads in `apps/server/static/assets/source` and `preview` at their database-relative paths. Keep database exports and private settings out of Git. A source checkout alone has no working store.
-- For a new installation, use the root lockfile and README dependency commands. Place a trusted Node.js 24 Windows executable at `.local/node/node.exe` and provision empty private run and log directories. Restore a trusted Phase 04.2 logical export into a **new, empty** dedicated cluster with matching uploads. Use PostgreSQL 18.7, UTF-8, locale C, the target names above and a fresh role password. Restore as the database owner using `pg_restore --single-transaction --exit-on-error --no-owner --no-acl`. Verify table digests, sequence values, migration history, validated foreign keys and asset hashes before first startup. Avoid copying a live data directory.
+- For a new installation, use the root lockfile and README dependency commands. Place a trusted Node.js 24 Windows executable at `.local/node/node.exe` and provision empty private run and log directories. Restore a trusted Phase 05.1 logical export into a **new, empty** dedicated cluster with matching uploads. Use PostgreSQL 18.7, UTF-8, locale C, the target names above and a fresh role password. Restore as the database owner using `pg_restore --single-transaction --exit-on-error --no-owner --no-acl`. Verify table digests, sequence values, migration history, validated foreign keys and asset hashes before first startup. Avoid copying a live data directory.
 - Populate both private environment files from their adjacent examples. Set the verified cluster ID, local credentials, existing administrator identifier, default development channel and independent bootstrap, cookie and revalidation secrets. The bootstrap password does not reset a restored account. Use the existing Dashboard login. New cookie secrets may require signing in again.
 
 ### Rebuild after changes
@@ -69,10 +69,29 @@ The configuration limits Vendure to the dedicated development endpoint, database
 2. `Catalog1797854759868` adds product fields and swatches.
 3. `Bilingual1797869900000` applies translations to existing catalog records and configures commerce methods.
 4. `Favorites1797970000000` adds customer and channel scoped Favorites.
+5. `CustomerCare1798000000000` adds follow-ups, preference events and a customer contact-change trigger. Startup checks for all three. The PowerShell launcher requires exactly one matching PostgreSQL system identifier field.
 
 Ordinary startup intentionally refuses a blank or partially migrated database. The repository has no end-to-end seed procedure for an empty cluster. Migrations alone do not recreate the imported catalog, merchandising edits, inventory, staff or asset relationships. The historical catalog importer assumes pre-existing product and variant identities, tax and channel settings, plus matching local import state. Even its dry run logs in to the API. Do not use it as a bootstrap script. Access and exercise commands create or modify development data.
 
 The 17 files in `catalog/` are checked byte-for-byte by `scripts/catalog/inputs.sha256.json`. Keep additional files outside that folder. The live Vendure catalog is database-backed. Source images alone cannot replace a database-matched asset directory.
+
+## Customer care
+
+In the Dashboard, open **Customers → Customers** and select a record. Customer overview follows the native contact form. A guest has no linked user. The existing Registered badge indicates an unverified account. Use **Private service note** to record a staff-only note in Customer history. Use **Schedule follow-up** or open **Customers → Follow-ups**. Due dates use the Mogadishu calendar. An identical open subject and date for the same customer and channel represent one task.
+
+| Operation | Required permissions in the current channel |
+| --- | --- |
+| Open customer and view native history | ReadCustomer |
+| Add private service note | ReadCustomer and UpdateCustomer |
+| See order details and simulated net payments here | ReadCustomer and ReadOrder |
+| Read the queue, next task and marketing choices | ReadCustomer and ReadCustomerCare |
+| Create, reschedule, complete or reopen a task | ReadCustomer, ReadCustomerCare and ManageCustomerCare |
+
+Vendure maintains all assignable permissions on SuperAdmin. Ordinary roles receive no new grants. The API checks the active channel, customer membership and staff identity. Non-default channels require existing customer membership. The default channel retains Vendure's normal assignment behavior.
+
+Under **Account → Profile**, a verified customer can choose email and WhatsApp independently. No choice is assumed. The phone field updates Vendure's existing customer contact. Editing a destination clears its recorded choice across channels, even if the old value is restored. Consent records are append-only through the API. There is no messaging provider, campaign or staff opt-in control.
+
+The migration has no destructive downgrade. When upgrading a four-migration installation, stop both applications, verify the pinned cluster, migration history, schema and business data, test the single new migration on a separate PostgreSQL instance and run that reviewed migration in a transaction before normal startup. Keep the same database and migration history on application rollback. Older startup guards expect four entries and need a reviewed compatibility build with the five-entry guard.
 
 ## Validation
 
@@ -85,3 +104,5 @@ npm.cmd run lint -w storefront
 ```
 
 Run the source tests in the root README as well. Test purchases, registration, sign-in cancellation, cross-account isolation, session expiry and persistence only with separate synthetic accounts and a disposable database. Check both languages. Avoid real payments, messages and customer data.
+
+For the eight database regression tests, use a disposable PostgreSQL 18.7 database named `mudan_test_051` on `127.0.0.1:55451`. Its isolated `lab_owner` login needs permission to create a schema and read `pg_control_system()`. Supply its password and independently verified system identifier in the test process as `MUDAN_TEST_DB_PASSWORD` and `MUDAN_TEST_CLUSTER_ID`. Run `node --test --test-concurrency=1 scripts/phase05-1.test.mjs`. The suite creates a fresh fixture schema inside a transaction, exercises the actual migration and sales query, then rolls back that transaction.

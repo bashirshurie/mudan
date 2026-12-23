@@ -12,6 +12,7 @@ interface EditProfileFormProps {
     customer: {
         firstName: string;
         lastName: string;
+        phoneNumber?: string | null;
     } | null;
 }
 
@@ -59,6 +60,11 @@ export function EditProfileForm({ customer }: EditProfileFormProps) {
                             required
                             disabled={isPending}
                         />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="phoneNumber">{t('profilePhone')}</Label>
+                        <Input id="phoneNumber" name="phoneNumber" type="tel" autoComplete="tel"
+                               maxLength={40} defaultValue={customer?.phoneNumber ?? ''} disabled={isPending} />
                     </div>
                     {state?.error && (
                         <div className="text-sm text-destructive">

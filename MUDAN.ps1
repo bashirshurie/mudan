@@ -31,7 +31,11 @@ function Assert-Cluster {
     }
     $expected = $Matches[1]
     $info = & (Join-Path $bin 'pg_controldata.exe') $data
-    if ($LASTEXITCODE -or !($info -match ":\s+$expected\s*$")) { throw 'Unexpected local PostgreSQL cluster.' }
+    $identifiers = @($info -cmatch '^Database system identifier:\s+[0-9]+\s*$')
+    if ($LASTEXITCODE -or $identifiers.Count -ne 1 -or
+        $identifiers[0] -cnotmatch "^Database system identifier:\s+$expected\s*$") {
+        throw 'Unexpected local PostgreSQL cluster.'
+    }
 }
 
 function Get-DatabaseProcess {
