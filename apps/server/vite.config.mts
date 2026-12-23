@@ -8,7 +8,7 @@ import { defineConfig } from 'vite';
 const branded = (process.env.MUDAN_ADMIN_BRANDING ?? 'on') === 'on';
 const favicon = resolve(__dirname, '../storefront/public/favicon.svg');
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
     define: { __MUDAN_ADMIN_BRANDING__: JSON.stringify(branded) },
     base: '/dashboard',
     server: { host: '127.0.0.1', port: 5173, strictPort: true },
@@ -35,7 +35,8 @@ export default defineConfig({
             // to introspect the GraphQL schema based on any API extensions
             // and custom fields that are configured.
             vendureConfigPath: pathToFileURL('./src/vendure-config.ts'),
-            api: { host: 'http://127.0.0.1', port: 3000 },
+            // Built Dashboard and API share a port, including on isolated installations.
+            api: { host: 'http://127.0.0.1', port: command === 'build' ? 'auto' : 3000 },
             // When you start the Vite server, your Admin API schema will
             // be introspected and the types will be generated in this location.
             // These types can be used in your dashboard extensions to provide
@@ -50,4 +51,4 @@ export default defineConfig({
             '@/gql': resolve(__dirname, './src/gql/graphql.ts'),
         },
     },
-});
+}));

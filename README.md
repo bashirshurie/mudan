@@ -1,4 +1,4 @@
-# MUDAN | Phase 05.1
+# MUDAN | Phase 05.2
 
 MUDAN is a local English and Somali storefront with a Vendure backend and a Next.js frontend. The Dashboard manages products and the homepage. Payments are simulated and development mail is delivered to files. No deployment is configured.
 
@@ -10,6 +10,7 @@ MUDAN is a local English and Somali storefront with a Vendure backend and a Next
 - Phase 04.1 Dashboard branding, bilingual checkout validation and mobile purchase controls.
 - Native Dashboard customer records with private service notes, a channel-specific follow-up queue and simulated payment totals.
 - Optional email and WhatsApp discount preferences on the English and Somali profile pages. No marketing is sent.
+- [Sales → Business reports](docs/business-reports.md) for simulated collections, full-period product rankings, buyer cohorts and current channel snapshots.
 
 ## Start here
 

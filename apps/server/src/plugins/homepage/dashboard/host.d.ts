@@ -1,6 +1,11 @@
 // Small type surface for the Vendure 3.9 host. Vite provides its virtual modules.
 import type {ReactNode} from 'react';
-export function useChannel(): {activeChannel?: {id:string}};
+export function useChannel(): {
+    activeChannel?: {id:string; code:string; defaultCurrencyCode:string; availableCurrencyCodes:string[]};
+    refreshChannels:()=>void;
+};
+export function useAuth(): {user?: {id:string}; isAuthenticated:boolean; status:string};
+export function useLocalFormat(): {formatCurrency:(minor:number, currency:string)=>string};
 export function defineDashboardExtension(extension: {
     pageBlocks?: {
         id: string; title?: string; requiresPermission?: string;
@@ -9,7 +14,8 @@ export function defineDashboardExtension(extension: {
         component: (props: {context: {entity: {id: string; createdAt: string; updatedAt: string; user?: {verified: boolean}}}}) => ReactNode;
     }[];
     routes?: {path:string; component:()=>ReactNode; navMenuItem:{
-        sectionId:string; id:string; title:string; requiresPermission:string;
+        sectionId:string; id:string; title:string; requiresPermission:string|string[];
+        isVisible?:(context:{hasPermissions:(keys:string[])=>boolean})=>boolean;
     }}[];
     login?: {logo:{component:()=>ReactNode};beforeForm:{component:()=>ReactNode}};
     toolbarItems?: {id:string;component:()=>ReactNode;position:{itemId:string;order:'before'|'after'}}[];

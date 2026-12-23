@@ -93,6 +93,10 @@ Under **Account → Profile**, a verified customer can choose email and WhatsApp
 
 The migration has no destructive downgrade. When upgrading a four-migration installation, stop both applications, verify the pinned cluster, migration history, schema and business data, test the single new migration on a separate PostgreSQL instance and run that reviewed migration in a transaction before normal startup. Keep the same database and migration history on application rollback. Older startup guards expect four entries and need a reviewed compatibility build with the five-entry guard.
 
+## Business reports
+
+Open **Sales → Business reports** in the Dashboard. See the [metric definitions, permissions, two-minute demonstration and isolated checks](business-reports.md). The five-migration guard is unchanged. The built Dashboard uses its own loopback port for Admin requests. Vite development still uses the API on 3000.
+
 ## Validation
 
 ```powershell

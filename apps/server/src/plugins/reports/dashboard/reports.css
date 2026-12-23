@@ -1,0 +1,51 @@
+.mudan-reports {
+    --br-teal: #08756c;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding: clamp(1rem, 2.2vw, 2rem);
+    max-width: 82rem;
+    margin: auto;
+    font-size: .875rem;
+    font-variant-numeric: tabular-nums;
+}
+.dark .mudan-reports { --br-teal: #67d9c7; }
+.mudan-reports h1 { font-size: 1.55rem; font-weight: 650; letter-spacing: -.035em; }
+.mudan-reports h2 { font-size: 1.05rem; font-weight: 600; }
+.mudan-reports section, .mudan-reports > details {
+    display: grid; grid-template-columns: minmax(0,1fr); gap: .7rem;
+    background: var(--card); border: 1px solid var(--border); border-radius: .8rem; padding: 1rem;
+}
+.mudan-reports p, .br-meta { color: var(--muted-foreground); font-size: .82rem; line-height: 1.55; }
+.br-line, .br-actions, .br-key { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.br-line { justify-content: space-between; }
+.br-pages { scroll-margin-top: 7rem; }
+.mudan-reports form { align-items: end; }
+.mudan-reports label { display: grid; font-size: .78rem; gap: .25rem; font-weight: 500; }
+.mudan-reports :is(input,select,button) {
+    height: 2.15rem; font-size: .84rem; padding: 0 .75rem;
+    background: var(--background); border: 1px solid var(--border); border-radius: .45rem;
+}
+.mudan-reports input[type=number] { width: 9rem; }
+.mudan-reports :is(button,summary,select) { cursor: pointer; font-weight: 500; }
+.mudan-reports button:hover { background: var(--muted); }
+.mudan-reports button:disabled { opacity: .55; cursor: default; }
+.mudan-reports button:is([aria-pressed=true],.br-primary) {
+    background: var(--primary); color: var(--primary-foreground); border-color: var(--primary);
+}
+.mudan-reports a, .mudan-reports summary { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.mudan-reports :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.br-scroll { overflow: auto; max-height: 32rem; }
+.br-scroll table { width: 100%; white-space: nowrap; text-align: right; }
+.br-scroll :is(th,td) { padding: .5rem .65rem; border-bottom: 1px solid var(--border); }
+.br-scroll th { font-weight: 500; }
+.br-scroll th:first-child { text-align: left; }
+.br-scroll thead { font-size: .78rem; color: var(--muted-foreground); }
+.br-scroll thead th { background: var(--muted); position: sticky; top: 0; }
+.br-scroll tr:last-child > * { border: 0; }
+.br-emphasis, .br-emphasis th { color: var(--primary); font-weight: 650; }
+.br-key { font-size: .8rem; gap: 1rem; }
+.br-key span::before { content: ''; display: inline-block; width: 1.5rem; margin: 0 .4rem .2rem 0; border-top: 3px solid var(--primary); }
+.br-key span + span::before { border-top: 2px dashed var(--br-teal); }
+.mudan-reports .recharts-wrapper { font-size: .75rem; }
+.mudan-reports .recharts-cartesian-axis-tick-value { fill: var(--muted-foreground); }
