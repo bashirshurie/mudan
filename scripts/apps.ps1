@@ -1,12 +1,7 @@
-# Compatibility entry point. The project launcher owns both the apps and PostgreSQL.
+# Legacy commands delegate to the only launcher.
 param(
-    [Parameter(Mandatory)][ValidateSet('start','stop','restart','check','backend')]
+    [Parameter(Mandatory)][ValidateSet('start','stop','restart','status','check')]
     [string] $Action
 )
 
-$launcher = Join-Path (Split-Path -Parent $PSScriptRoot) 'MUDAN.ps1'
-if ($Action -eq 'backend') {
-    & $launcher start -BackendOnly
-} else {
-    & $launcher $Action
-}
+& (Join-Path (Split-Path -Parent $PSScriptRoot) 'MUDAN.ps1') $Action

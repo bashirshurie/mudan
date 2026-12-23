@@ -3,12 +3,11 @@ import { EmailEventListener, adminInviteHandler, adminPasswordResetHandler } fro
 
 function copy(ctx: RequestContext, path: string, en: string, so: string) {
     const somali = ctx.languageCode === 'so';
-    const port = process.env.MUDAN_LAB === '1' ? 3011 : 3001;
     return {
         title: somali ? so : en,
         notice: somali ? 'Tijaabo jaamacadeed oo keliya. Lacag dhab ah lama bixinayo.' :
             'University simulation only. No real payment.',
-        url: 'http://127.0.0.1:' + port + (somali ? '/so/' : '/en/') + path,
+        url: 'http://127.0.0.1:3001' + (somali ? '/so/' : '/en/') + path,
     };
 }
 

@@ -12,27 +12,39 @@ MUDAN is a local English and Somali storefront with a Vendure backend and a Next
 - Optional email and WhatsApp discount preferences on the English and Somali profile pages. No marketing is sent.
 - [Sales → Business reports](docs/business-reports.md) for simulated collections, full-period product rankings, buyer cohorts and current channel snapshots.
 
-## Start here
+## One local installation
 
-From the provisioned Windows workspace, open PowerShell in the project root and run `.\MUDAN.ps1 start`. Once ready, open the [English storefront](http://127.0.0.1:3001/en), [Somali storefront](http://127.0.0.1:3001/so) or [Dashboard](http://127.0.0.1:3000/dashboard/).
-
-Run `.\MUDAN.ps1 check` to verify the local services and catalog. Use `.\MUDAN.ps1 status` for process details, `.\MUDAN.ps1 restart` to restart the stack and `.\MUDAN.ps1 stop` to shut down. For hot reload, stop the built stack first and run `.\MUDAN.ps1 dev`. See [Local development](docs/local-development.md) for builds, database management, troubleshooting and rollback.
-
-## Fresh checkout and source checks
-
-Use Node.js 24 and npm 11 from the repository root. The baseline toolchain is Node 24.19.0, npm 11.17.0, PostgreSQL 18.7, Vendure 3.9.0 and Next.js 16.3.0.
+Use Windows PowerShell under the account that owns the project. The root launcher starts the populated Phase 05.2 store. All changes persist locally, including classroom orders, stock movements, saved products, customer care and preferences.
 
 ```powershell
-npm.cmd ci --ignore-scripts --no-audit --no-fund
-npm.cmd run catalog:test
-node --test --test-concurrency=1 scripts/phase04.test.mjs scripts/phase04-1.test.mjs
-npm.cmd test -w storefront
-npm.cmd run upgrade:validate -w storefront
+Set-Location -LiteralPath 'C:\Projects\MUDAN'
+.\MUDAN.ps1 start
+.\MUDAN.ps1 check
 ```
 
-These source checks use no running store. Upgrade tests create temporary Git fixtures. Use the root workspace lockfile for installation. Keep the nested storefront lockfile and upgrade metadata for upstream compatibility.
+| Service | Address |
+| --- | --- |
+| Next.js | [English](http://127.0.0.1:3001/en) · [Somali](http://127.0.0.1:3001/so) |
+| Vendure and its queue worker | [Shop API](http://127.0.0.1:3000/shop-api) · [Admin API](http://127.0.0.1:3000/admin-api) |
+| Dashboard served by Vendure | [Sign in](http://127.0.0.1:3000/dashboard/) · [Business reports](http://127.0.0.1:3000/dashboard/business-reports) |
+| Native PostgreSQL 18.7 | `127.0.0.1:55434` · `mudan` · `public` |
+| Uploads | `apps/server/static/assets` served at `http://127.0.0.1:3000/assets/` |
 
-**A fresh clone does not contain a store database, private settings or Vendure uploads.** Read [Local development](docs/local-development.md) before building or starting the application. The guarded startup requires an independently provisioned Phase 05.1 development database. Never point the checkout at a live store.
+Use `.\MUDAN.ps1 status`, `.\MUDAN.ps1 restart` and `.\MUDAN.ps1 stop` for the whole system. The Dashboard uses the same port as the backend. See [local development](docs/local-development.md) for private administrator access, rebuilds, troubleshooting and offline recovery files.
+
+## Working with the source
+
+Use the root lockfile, Node.js 24 and npm 11. After changing code, stop the running installation and rebuild it. The launcher starts the API before Next.js prerenders the storefront, then leaves the complete system running.
+
+```powershell
+.\MUDAN.ps1 stop
+npm.cmd run build
+.\MUDAN.ps1 check
+```
+
+For a checkout without dependencies, use `npm.cmd ci --ignore-scripts --no-audit --no-fund` from the root first. A source checkout omits the populated cluster, private environment files, native runtime and uploads. Keep these local. The five schema migrations cannot recreate the store's data. Preserve the nested storefront lockfile and upgrade metadata for upstream compatibility.
+
+Run [the regression and type checks](docs/local-development.md#validation) on the installed system. All mail goes to local files, and the payment methods simulate transactions without contacting a provider.
 
 ## Project map
 

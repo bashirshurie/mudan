@@ -6,9 +6,8 @@ This project was generated with `@vendure/create`.
 
 - Vendure backend: `apps/server`
 - Next.js storefront: `apps/storefront`
-- Start both apps: `npm run dev`
-- Start only the server: `npm run dev:server`
-- Start only the storefront: `npm run dev:storefront`
+- Start the installed stack with `.\MUDAN.ps1 start` from Windows PowerShell.
+- The Dashboard runs in Vendure. Use the root launcher for all service management.
 - Backend custom code belongs in `apps/server/src/plugins`
 - Backend runtime configuration is in `apps/server/src/vendure-config.ts`
 - Backend static assets and email templates live in `apps/server/static`
@@ -25,8 +24,8 @@ This project was generated with `@vendure/create`.
 
 ## Commands
 
-- Start development: `npm run dev`
-- Build: `npm run build`
+- Check the stack with `.\MUDAN.ps1 check`
+- Stop with `.\MUDAN.ps1 stop` before `npm run build`. A successful build starts the complete stack.
 
 ## Quality Checks
 

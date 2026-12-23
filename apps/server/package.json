@@ -3,17 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev:server": "vendure dev server",
-    "dev:worker": "vendure dev worker",
-    "dev:dashboard": "vendure dev dashboard",
-    "dev": "vendure dev all",
     "build": "vendure build all",
     "build:server": "vendure build server",
     "build:worker": "vendure build worker",
     "build:dashboard": "vendure build dashboard",
-    "start:server": "node ./dist/index.js",
-    "start:worker": "node ./dist/index-worker.js",
-    "start": "vendure start all",
     "check-types": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {

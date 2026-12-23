@@ -1,28 +1,17 @@
-// Run against a dedicated loopback PostgreSQL 18.7 lab only. The transaction
-// rolls back the entire fixture schema, including the trigger function.
+// The fixture schema and migration roll back in full.
 import assert from 'node:assert/strict';
 import {before, after, test} from 'node:test';
-import {createRequire} from 'node:module';
+import openFixture from './fixture-db.cjs';
 import {salesSummary} from '../apps/server/src/plugins/crm/sales.ts';
 import {CustomerCare1798000000000} from '../apps/server/src/migrations/1798000000000-customer-care.ts';
 
-const {Client} = createRequire(new URL('../apps/server/package.json', import.meta.url))('pg');
-const client = new Client({
-    host: '127.0.0.1', port: 55451, database: 'mudan_test_051', user: 'lab_owner',
-    password: process.env.MUDAN_TEST_DB_PASSWORD,
-});
+let client;
 const rows = async (sql, args) => (await client.query(sql, args)).rows;
 const summary = async id => (await rows(salesSummary, [id, 1]))[0];
 
 before(async () => {
-    await client.connect();
-    const [db] = await rows(`SELECT current_database() AS name, inet_server_port() AS port,
-        system_identifier::text AS pin, current_setting('server_version_num') AS version
-        FROM pg_catalog.pg_control_system()`);
-    assert.deepEqual(db, {name: 'mudan_test_051', port: 55451, pin: process.env.MUDAN_TEST_CLUSTER_ID, version: '180007'});
-    await client.query(`BEGIN;
-        CREATE SCHEMA care_fixture;
-        SET LOCAL search_path = care_fixture, pg_catalog;
+    client = await openFixture();
+    await client.query(`
         CREATE TABLE customer (id int PRIMARY KEY, "emailAddress" text, "phoneNumber" text);
         CREATE TABLE administrator (id int PRIMARY KEY);
         CREATE TABLE "user" (id int PRIMARY KEY);
@@ -59,7 +48,7 @@ before(async () => {
 });
 
 after(async () => {
-    try { await client.query('ROLLBACK'); } finally { await client.end(); }
+    try { await client?.query('ROLLBACK'); } finally { await client?.end(); }
 });
 
 test('no purchases, drafts and active bags have no sales or receipts', async () => {

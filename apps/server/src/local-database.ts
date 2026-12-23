@@ -14,10 +14,10 @@ export async function verifyLocalDatabase(config: VendureConfig): Promise<void> 
     const db = config.dbConnectionOptions;
     const expected = process.env.DB_CLUSTER_ID;
     if (db.type !== 'postgres' || db.host !== '127.0.0.1' || db.port !== 55434 ||
-        db.database !== 'mudan_dev' || db.username !== 'mudan_dev_owner' ||
+        db.database !== 'mudan' || db.username !== 'mudan_app' ||
         db.schema !== 'public' || db.synchronize !== false ||
         !expected || !/^[0-9]{1,20}$/.test(expected) || !db.password) {
-        throw new Error('Configure the dedicated development database and cluster ID before startup.');
+        throw new Error('Configure the local MUDAN database and cluster ID before startup.');
     }
 
     // Do not load entities or run migrations during identification.
@@ -32,22 +32,28 @@ export async function verifyLocalDatabase(config: VendureConfig): Promise<void> 
             system_identifier::text AS id,
             host(inet_server_addr()) AS host, inet_server_port() AS port,
             current_database() AS db, current_user AS role,
-            current_setting('server_version_num') AS version
+            current_setting('server_version_num') AS version,
+            current_setting('is_superuser') AS privileged
             FROM pg_catalog.pg_control_system()`);
         if (row.id !== expected || row.host !== db.host || row.port !== db.port ||
-            row.db !== db.database || row.role !== db.username || row.version !== '180007') {
+            row.db !== db.database || row.role !== db.username || row.version !== '180007' || row.privileged !== 'off') {
             throw new Error('Refusing an unexpected local PostgreSQL instance.');
         }
         const [state] = await check.query(`SELECT
             (SELECT string_agg(name, ',' ORDER BY id) FROM public.migrations) AS history,
-            EXISTS (SELECT FROM public.administrator) AS initialized,
+            EXISTS (SELECT FROM public.administrator a
+                JOIN public."user" u ON u.id = a."userId"
+                JOIN public.user_roles_role ur ON ur."userId" = u.id
+                JOIN public.role r ON ur."roleId" = r.id
+                WHERE a."deletedAt" IS NULL AND u."deletedAt" IS NULL
+                AND r.code = '__super_admin_role__' AND u.identifier = $1) AS initialized,
             to_regclass('public.mudan_favorite') IS NOT NULL AS favorites,
             to_regclass('public.mudan_follow_up') IS NOT NULL AND
             to_regclass('public.mudan_preference_event') IS NOT NULL AND
             EXISTS (SELECT FROM pg_trigger WHERE tgrelid = 'public.customer'::regclass
-                AND tgname = 'mudan_contact_changed' AND tgenabled = 'O') AS care`);
+                AND tgname = 'mudan_contact_changed' AND tgenabled = 'O') AS care`, [process.env.SUPERADMIN_USERNAME]);
         if (!state.initialized || !state.favorites || !state.care || state.history !== history.join(',')) {
-            throw new Error('Expected the populated Phase 05.1 development database with five migrations.');
+            throw new Error('Expected the MUDAN administrator, Favorites, customer care and five migrations.');
         }
     } finally {
         await check.destroy();

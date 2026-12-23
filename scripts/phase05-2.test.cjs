@@ -5,14 +5,13 @@ const path = require('node:path');
 const load = require('node:module').createRequire(path.resolve(__dirname, '../apps/server/package.json'));
 process.env.TS_NODE_PROJECT = load.resolve('./tsconfig.json');
 load('ts-node/register/transpile-only');
-const { Client } = load('pg');
+const openFixture = require('./fixture-db.cjs');
 const { period, bounded, threshold } = load('./src/plugins/reports/period.ts');
 const { sales, products, bags } = load('./src/plugins/reports/commerce.ts');
 const { buyers, favorites, preferences } = load('./src/plugins/reports/buyers.ts');
 const { comparison, rate } = load('./src/plugins/reports/dashboard/model.ts');
 const { salesSummary } = load('./src/plugins/crm/sales.ts');
-const db = new Client({ host: '127.0.0.1', port: 55451, database: 'mudan_test_052',
-    user: 'lab_owner', password: process.env.MUDAN_TEST_DB_PASSWORD });
+let db;
 const query = async (sql, params) => (await db.query(sql, params)).rows;
 const row = async (...args) => (await query(...args))[0];
 const now = new Date('2026-12-23T09:00:00Z');
@@ -24,14 +23,8 @@ const people = (segment = 'PERIOD', range = dates, skip = 0) =>
 const ranked = (id = null, skip = 0) => query(products, [...params.slice(0,4), id, skip]);
 
 before(async () => {
-    await db.connect();
-    assert.deepEqual(await row(`SELECT current_database() db, current_user AS role, inet_server_port() port,
-        host(inet_server_addr()) host, system_identifier::text pin, current_setting('server_version_num') version
-        FROM pg_catalog.pg_control_system()`), { db: 'mudan_test_052', role: 'lab_owner', port: 55451,
-        host: '127.0.0.1', pin: process.env.MUDAN_TEST_CLUSTER_ID, version: '180007' });
-    await query(`BEGIN;
-        CREATE SCHEMA reports_fixture;
-        SET LOCAL search_path = reports_fixture, pg_catalog;
+    db = await openFixture();
+    await db.query(`
         SET LOCAL TIME ZONE 'Africa/Nairobi';
         CREATE TABLE "order" (id int PRIMARY KEY, "customerId" int, "orderPlacedAt" timestamp,
             "subTotalWithTax" int DEFAULT 100, "shippingWithTax" int DEFAULT 0, code text,

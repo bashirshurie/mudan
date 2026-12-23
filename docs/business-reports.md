@@ -43,15 +43,15 @@ The Admin query checks the authenticated staff session, live role grants and act
 
 ## Two-minute classroom walkthrough
 
-Use the isolated demonstration or the local review gallery under `.local/phase05-2/evidence/review.html`. Keep example orders and demonstration accounts out of development.
+Use the default channel on the local installation. The figures below describe the original Phase 05.2 sample. New activity can change the results.
 
-1. **0:00–0:30** · Open Sales for 19 December 2026. Compare the before and after collection screens. Two orders total $140 with a $70 average. The $72 delivery order includes $4 shipping and has a $12 refund. Collecting the $68 pickup changes net receipts from $60 to $128.
+1. **0:00–0:30** · Open Sales for 19 December 2026. Inspect the two orders and their recorded payments. Two orders total $140 with a $70 average. The $72 delivery order includes $4 shipping and has a $12 refund. The settled $68 pickup brings net receipts to $128.
 2. **0:30–0:50** · Select 3 October 2026 under Products. The earliest order has 200 units. The latest 100 omit it. Open Variants and follow the SKU link.
 3. **0:50–1:25** · In Buyers select 19–23 December 2026. One new and one returning buyer give two distinct customers. One orders twice, so repeat is 50%. Open High value, adjust the threshold and reset. Select November 2026 to see one retained out of two eligible and one waiting at the recorded refresh.
 4. **1:25–2:00** · Compare the realized mean with the 90-day illustration. Open Active bags, Favorites and Preferences. Explain the inactivity proxy, three-saver rule and the difference between withdrawal and no choice. No customer contact or grouping is required.
 
-The screenshots preserve the demonstration clock. Waiting and inactivity counts change as time passes. For repeatable boundary cases use the fixed-clock tests.
+Waiting and inactivity counts change as time passes. For repeatable boundary cases use the fixed-clock tests.
 
-## Isolated checks
+## Regression checks
 
-Run `node --test --test-concurrency=1 scripts/phase05-2.test.cjs` from the repository root. It requires the dedicated native PostgreSQL 18.7 test cluster at `127.0.0.1:55451` with database `mudan_test_052` and login `lab_owner`. Set `MUDAN_TEST_DB_PASSWORD` and `MUDAN_TEST_CLUSTER_ID` only for the test process after independently checking the cluster. The suite verifies the endpoint, identity and version, creates an isolated schema, and rolls back all of its fixtures. The existing CRM suite uses a different database on the same lab cluster.
+Run the [CRM and analytics transaction tests](local-development.md#validation) on the local installation. Both suites roll back their fixture schemas.

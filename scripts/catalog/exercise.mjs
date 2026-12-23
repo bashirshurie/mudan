@@ -8,6 +8,23 @@ import {original,hodan} from './input.mjs';
 const settings=parseEnv(readFileSync(root+'.local/phase02-access.env','utf8'));
 const manager=await login(settings.MANAGER_EMAIL,settings.MANAGER_PASSWORD);
 const editor=await login(settings.EDITOR_EMAIL,settings.EDITOR_PASSWORD);
+// The original role-denial exercise needs the optional Phase 02 staff fixtures.
+const published=await readHome(await login());
+for (const api of [editor, manager]) {
+    for(const q of ['{administrators{totalItems}}','{roles{totalItems}}','mutation{updateGlobalSettings(input:{}){__typename}}'])
+        await assert.rejects(api(q),/not currently authorized/);
+    if(api===editor) {
+        await assert.rejects(api('{promotions{totalItems}}'),/not currently authorized/);
+        assert.equal(await readHome(api),null);
+        await assert.rejects(setHome(api,published));
+    } else {
+        assert.deepEqual(await readHome(api),published);
+        const promos=await list(api,'promotions','couponCode enabled');
+        assert.equal(promos.find(p=>p.couponCode==='MUDAN10')?.enabled,false);
+    }
+}
+console.log('Role denials verified. Demo promotion disabled.');
+
 const shop=session();
 const promo=(await list(manager,'promotions','id name couponCode enabled actions{code args{name value}}')).find(p=>p.couponCode==='MUDAN10');
 assert.ok(promo && !promo.enabled && promo.name==='MUDAN classroom 10%');

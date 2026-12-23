@@ -21,11 +21,11 @@ import 'dotenv/config';
 import path from 'path';
 
 const serverPort = Number(process.env.VENDURE_SERVER_PORT);
-const localOrigins = ['http://127.0.0.1:3000', 'http://127.0.0.1:3001', 'http://127.0.0.1:5173'];
+const localOrigins = ['http://127.0.0.1:3000', 'http://127.0.0.1:3001'];
 const origins = process.env.CORS_ORIGINS?.split(',').map(origin => origin.trim()) ?? [];
-if (serverPort !== 3000 || origins.some(origin => !localOrigins.includes(origin)) ||
+if (serverPort !== 3000 || origins.length !== localOrigins.length || !localOrigins.every(origin => origins.includes(origin)) ||
     process.env.DB_HOST !== '127.0.0.1' || Number(process.env.DB_PORT) !== 55434 ||
-    process.env.DB_NAME !== 'mudan_dev' || process.env.DB_USERNAME !== 'mudan_dev_owner' || process.env.DB_SCHEMA !== 'public') {
+    process.env.DB_NAME !== 'mudan' || process.env.DB_USERNAME !== 'mudan_app' || process.env.DB_SCHEMA !== 'public') {
     throw new Error('Expected the local MUDAN server and database. Check apps/server/.env.');
 }
 
@@ -54,8 +54,6 @@ export const config: VendureConfig = {
     },
     dbConnectionOptions: {
         type: 'postgres',
-        // See the README.md "Migrations" section for an explanation of
-        // the `synchronize` and `migrations` options.
         synchronize: false,
         migrations: [path.join(__dirname, './migrations/*.+(js|ts)')],
         logging: false,
@@ -71,8 +69,6 @@ export const config: VendureConfig = {
     paymentOptions: {
         paymentMethodHandlers: [dummyPaymentHandler, mobile, cash],
     },
-    // When adding or altering custom field definitions, the database will
-    // need to be updated. See the "Migrations" section in README.md.
     customFields: {
         Product: [
             { name: 'localFabric', type: 'localeString', nullable: true },
@@ -102,7 +98,7 @@ export const config: VendureConfig = {
         EmailPlugin.init({
             transport: {
                 type: 'file',
-                outputPath: path.join(__dirname, process.env.MUDAN_LAB === '1' ? '../../../.local/phase04/mail' : '../static/email/test-emails'),
+                outputPath: path.join(__dirname, '../static/email/test-emails'),
             },
             handlers: demoEmailHandlers,
             templateLoader: new FileBasedTemplateLoader(path.join(__dirname, '../static/email/templates')),
@@ -117,10 +113,8 @@ export const config: VendureConfig = {
         DashboardPlugin.init({
             route: 'dashboard',
             appDir: path.join(__dirname, '../dist/dashboard'),
-            // Vendure 3.9 treats any successful HEAD / as Vite. In production
-            // probe our own API (no root route) so an unrelated app on 5173
-            // cannot take over the Dashboard. Keep Vite discovery in dev.
-            viteDevServerPort: process.env.NODE_ENV === 'production' ? serverPort : 5173,
+            // Vendure probes HEAD / for Vite. Only probe our own API, which has no root route.
+            viteDevServerPort: serverPort,
         }),
     ],
 };

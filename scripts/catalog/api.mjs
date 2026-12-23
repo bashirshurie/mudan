@@ -7,7 +7,7 @@ export const root = fileURLToPath(new URL('../../', import.meta.url));
 const env = file => parseEnv(readFileSync(root + file, 'utf8'));
 const server = env('apps/server/.env');
 const storefront = env('apps/storefront/.env.local');
-assert.ok(server.DB_NAME === 'mudan_dev' && server.DB_HOST === '127.0.0.1' && server.DB_USERNAME === 'mudan_dev_owner' &&
+assert.ok(server.DB_NAME === 'mudan' && server.DB_HOST === '127.0.0.1' && server.DB_USERNAME === 'mudan_app' &&
     server.DB_PORT === '55434' && server.DB_SCHEMA === 'public' && storefront.VENDURE_CHANNEL_TOKEN === '__default_channel__' &&
     storefront.VENDURE_SHOP_API_URL === 'http://127.0.0.1:3000/shop-api', 'Unexpected local settings');
 

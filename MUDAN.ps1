@@ -1,9 +1,8 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory, Position=0)]
-    [ValidateSet('start','stop','restart','status','check','dev')]
-    [string] $Action,
-    [switch] $BackendOnly
+    [ValidateSet('start','stop','restart','status','check','build')]
+    [string] $Action
 )
 
 $ErrorActionPreference = 'Stop'
@@ -11,13 +10,12 @@ $root = $PSScriptRoot
 $local = Join-Path $root '.local'
 $runDir = Join-Path $local 'run'
 $logs = Join-Path $local 'logs'
-$data = Join-Path $local 'private\pgdata'
+$data = Join-Path $local 'private\primary'
 $bin = Join-Path $local 'pgsql\bin'
 $control = Join-Path $bin 'pg_ctl.exe'
 $node = Join-Path $local 'node\node.exe'
 $runner = Join-Path $root 'scripts\local-service.cjs'
-$services = @('storefront','worker','server','dashboard')
-$mode = if ($Action -eq 'dev') { 'dev' } else { 'built' }
+$services = @('storefront','worker','server')
 
 function Test-Port([int] $Port) {
     return [Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners().Port -contains $Port
@@ -42,6 +40,9 @@ function Get-DatabaseProcess {
     $file = Join-Path $data 'postmaster.pid'
     if (!(Test-Path -LiteralPath $file)) { return }
     $meta = Get-Content -LiteralPath $file -TotalCount 4
+    if ($meta.Count -ne 4 -or $meta[0] -notmatch '^\d+$' -or $meta[2] -notmatch '^\d+$') {
+        throw 'Invalid postmaster.pid. Inspect the primary cluster and log.'
+    }
     $process = Get-Process -Id ([int]$meta[0]) -ErrorAction SilentlyContinue
     if (!$process -or $process.Path -ne (Join-Path $bin 'postgres.exe') -or
         [IO.Path]::GetFullPath($meta[1]) -ne $data -or $meta[3] -ne '55434' -or
@@ -53,15 +54,15 @@ function Get-DatabaseProcess {
 
 function Test-Database {
     if (!(Get-DatabaseProcess)) { return $false }
-    & (Join-Path $bin 'pg_isready.exe') -q -h 127.0.0.1 -p 55434 -U mudan_dev_owner -d mudan_dev
+    & (Join-Path $bin 'pg_isready.exe') -q -h 127.0.0.1 -p 55434 -U mudan_app -d mudan
     return $LASTEXITCODE -eq 0
 }
 
 function Start-Database {
     if (!(Get-DatabaseProcess)) {
         if (Test-Port 55434) { throw 'Port 55434 is in use by another service.' }
-        & $control -D $data -l (Join-Path $logs 'postgres.log') -w -t 90 start
-        if ($LASTEXITCODE) { throw 'PostgreSQL startup failed. Check .local/logs/postgres.log.' }
+        & $control -D $data -l (Join-Path $logs 'primary.log') -w -t 90 start
+        if ($LASTEXITCODE) { throw 'PostgreSQL startup failed. Check .local/logs/primary.log.' }
     }
     if (!(Test-Database)) { throw 'PostgreSQL is unavailable.' }
 }
@@ -72,10 +73,14 @@ function Get-ServiceRecord([string] $Name) {
     $record = Get-Content -Raw -LiteralPath $path | ConvertFrom-Json
     if ($record.key -notmatch '^[a-f0-9]{32}$') { throw "Invalid $Name state." }
     $process = Get-Process -Id $record.id -ErrorAction SilentlyContinue
-    if ($process -and $process.Path -eq $node -and
-        $process.StartTime.ToUniversalTime().Ticks.ToString() -eq $record.started -and $record.root -eq $root) {
-        return $record
+    if (!$process) { return }
+    if ($process.Path -ne $node -or $process.StartTime.ToUniversalTime().Ticks.ToString() -ne $record.started -or
+        $record.root -ne $root -or $record.mode -ne 'built') {
+        throw "Unexpected $Name process. Inspect .local/run and the process owner."
     }
+    # Keep this verified process handle through shutdown. Windows may release Path before the PID disappears.
+    $record | Add-Member -NotePropertyName Process -NotePropertyValue $process
+    return $record
 }
 
 function Test-Ready($Record) {
@@ -89,10 +94,10 @@ function Start-Component([string] $Name, [string] $Url = '') {
     if (!$record) {
         $key = [Guid]::NewGuid().ToString('N')
         $process = Start-Process -FilePath $node -WorkingDirectory $root -WindowStyle Hidden -PassThru `
-            -ArgumentList ('"{0}" {1} {2} {3}' -f $runner,$Name,$mode,$key) `
+            -ArgumentList ('"{0}" {1} {2}' -f $runner,$Name,$key) `
             -RedirectStandardOutput (Join-Path $logs "$Name.log") -RedirectStandardError (Join-Path $logs "$Name.err.log")
         $record = @{id=$process.Id; started=$process.StartTime.ToUniversalTime().Ticks.ToString()
-                    key=$key; mode=$mode; root=$root}
+                    key=$key; mode='built'; root=$root}
         $record | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $runDir "$Name.json") -Encoding UTF8
     }
     Wait-Component $Name $Url
@@ -123,26 +128,43 @@ function Stop-Component([string] $Name) {
     $record = Get-ServiceRecord $Name
     if (!$record) { return }
     $marker = Join-Path $runDir $record.key
+    # Open the handle while the service is still running, before it receives the stop signal.
+    $null = $record.Process.Handle
     New-Item -ItemType File -Path "$marker.stop" -Force | Out-Null
-    $until = [DateTime]::UtcNow.AddSeconds(90)
-    while (Get-ServiceRecord $Name) {
-        if ([DateTime]::UtcNow -gt $until) { throw "$Name is still draining. PostgreSQL left running." }
-        Start-Sleep -Milliseconds 300
-    }
+    if (!$record.Process.WaitForExit(90000)) { throw "$Name is still draining. PostgreSQL left running." }
+    if (Test-Path -LiteralPath "$marker.ready") { throw "$Name did not clear readiness. Inspect its log." }
     Remove-Item -LiteralPath "$marker.stop",(Join-Path $runDir "$Name.json")
     Write-Output "Stopped $Name"
 }
 
 function Assert-FreePorts {
-    $web = @{server=3000; storefront=3001; dashboard=5173}
+    $web = @{server=3000; storefront=3001}
+    $managed = @()
     foreach ($name in $services) {
         $record = Get-ServiceRecord $name
-        if ($record -and $record.mode -ne $mode) { throw 'Run .\MUDAN.ps1 stop before switching modes.' }
-        if ($name -eq 'dashboard' -and $mode -ne 'dev') { continue }
+        if ($record) {
+            if ($Action -eq 'build') { throw 'Stop the stack before rebuilding.' }
+            $managed += $record.id
+        } elseif (Test-Path -LiteralPath (Join-Path $runDir "$name.json")) {
+            throw "Unverified $name record in .local/run. Inspect before starting."
+        }
         if (!$record -and $web[$name] -and (Test-Port $web[$name])) {
             throw "Port $($web[$name]) is occupied. No unrelated process was stopped."
         }
     }
+    foreach ($process in (Get-Process -Name node -ErrorAction SilentlyContinue)) {
+        if ($process.Path -eq $node -and $process.Id -notin $managed) {
+            throw "Unmanaged MUDAN Node process $($process.Id). Check its owner before starting."
+        }
+    }
+}
+
+function Invoke-Build([string] $Workspace) {
+    Push-Location -LiteralPath $root
+    try {
+        & npm.cmd run build -w $Workspace
+        if ($LASTEXITCODE) { throw "$Workspace build failed. Inspect the build output." }
+    } finally { Pop-Location }
 }
 
 function Invoke-Launcher {
@@ -156,13 +178,12 @@ function Invoke-Launcher {
         foreach ($name in $services) {
             $record = Get-ServiceRecord $name
             if ($record) { Write-Output "$name $($record.mode) PID $($record.id) ready=$(Test-Ready $record)" }
-            elseif ($name -eq 'dashboard' -and $server.mode -eq 'built') { Write-Output 'Dashboard served by Vendure on 3000' }
             else { Write-Output "$name stopped" }
         }
+        if ($server) { Write-Output 'Dashboard served by Vendure on 3000' }
         return
     }
     if ($Action -in 'stop','restart') {
-        if ($server) { $mode = $server.mode }
         foreach ($name in $services) { Stop-Component $name }
         if (Get-DatabaseProcess) {
             & $control -D $data -m fast -w -t 90 stop
@@ -174,7 +195,8 @@ function Invoke-Launcher {
     $shop = 'http://127.0.0.1:3001'
     if ($Action -eq 'check') {
         if (!(Test-Database)) { throw 'Local PostgreSQL is stopped.' }
-        if ($server.mode -eq 'dev') { Wait-Component dashboard 'http://127.0.0.1:5173/dashboard/' }
+        & $node $runner check
+        if ($LASTEXITCODE) { throw 'Local configuration or database check failed.' }
         Wait-Component server $dashboard
         Wait-Component worker
         Wait-Component storefront "$shop/en"
@@ -189,11 +211,16 @@ function Invoke-Launcher {
         'VENDURE_SHOP_API_URL','VENDURE_CHANNEL_TOKEN','NEXT_PUBLIC_SITE_URL','REVALIDATION_SECRET','MUDAN_LAB')) {
         if (Test-Path -LiteralPath "Env:\$key") { throw "Remove the inherited $key override or use a fresh shell." }
     }
+    $env:VENDURE_DISABLE_TELEMETRY = 'true'
+    $env:NEXT_TELEMETRY_DISABLED = '1'
+    & $node $runner settings
+    if ($LASTEXITCODE) { throw 'Local configuration check failed.' }
+    if ($Action -eq 'build') { Invoke-Build server }
     Start-Database
-    if ($mode -eq 'dev') { Start-Component dashboard 'http://127.0.0.1:5173/dashboard/' }
     Start-Component server $dashboard
     Start-Component worker
-    if (!$BackendOnly) { Start-Component storefront "$shop/en" }
+    if ($Action -eq 'build') { Invoke-Build storefront }
+    Start-Component storefront "$shop/en"
 }
 
 if (!(Test-Path -LiteralPath $node -PathType Leaf)) { throw 'Missing .local/node/node.exe. See docs/local-development.md.' }
