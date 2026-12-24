@@ -1,4 +1,28 @@
 {
+  "Assistant": {
+    "title": "Kaaliyaha dukaanka",
+    "open": "Weydii MUDAN",
+    "stock": "Waa la heli karaa",
+    "shown": "Midabka sawirka ku jira waa {color}",
+    "matches": "Natiijooyinka raadinta",
+    "out": "Wuu dhammaaday",
+    "ask": "Weydii dhar ama cabbir",
+    "send": "Dir su’aasha",
+    "reset": "Dib u bilow",
+    "loading": "Alaabta ayaa la hubinayaa…",
+    "local": "Gudaha oo keliya · Alaabta MUDAN",
+    "live": "Gemini ayaa fasiray dookhaaga · Alaabta MUDAN",
+    "notice": "Ha qorin xogtaada gaarka ah ama tan lacag-bixinta.",
+    "consent": "Gemini ha adeegsado dookhaaga dharka. Google xogtan ayuu ku horumarin karaa adeegyadiisa. Haddii aadan saxin, xogtu waxay ku ekaanaysaa dukaanka.",
+    "private": "Waxay ku ekaatay dukaanka · Qor codsi kooban.",
+    "limit": "Gemini waa hakad · Natiijooyinku waa kuwa dukaanka.",
+    "fallback": "Gemini lama heli karo · Natiijooyinku waa kuwa dukaanka.",
+    "error": "Dukaanku hadda kama jawaabi karo. Mar kale isku day ama eeg alaabta.",
+    "disabled": "Adeeggan wuu xiran yahay. Adeegso raadinta dukaanka.",
+    "smart": "Raadin caqli leh",
+    "example": "Cabaayad madow cabbir M oo ka yar $70",
+    "another": "Jaakado ka yar $60"
+  },
   "Sort": {
     "nameAsc": "Magaca A ilaa Z",
     "nameDesc": "Magaca Z ilaa A",

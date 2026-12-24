@@ -8,7 +8,6 @@ import {getRouteLocale} from "@/platform/i18n/server";
 import {Toaster} from "@/components/ui/sonner";
 import {Suspense} from 'react';
 import {Store} from '@/site/store';
-import {Navbar} from '@/site/navigation/navbar';
 import {Footer} from "@/site/footer";
 import {ThemeProvider} from "@/site/providers/theme-provider";
 import {SITE_NAME, SITE_URL} from "@/config/metadata";
@@ -59,7 +58,6 @@ export default async function LocaleLayout({children, detail}: LayoutProps<'/[lo
                     <ThemeProvider>
                         <Suspense fallback={<p className="p-6" role="status">{locale === 'so' ? 'Waa la soo rarayaa…' : 'Loading MUDAN…'}</p>}>
                             <Store>
-                                <Navbar/>
                                 <div id="content" tabIndex={-1}>{children}</div>
                                 <Footer/>
                                 {detail}

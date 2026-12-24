@@ -1,0 +1,117 @@
+.mudan-ai {
+    max-width: 1150px;
+    margin: auto;
+    padding: clamp(14px, 2vw, 32px);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+.mudan-ai header,
+.mudan-ai .ai-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.mudan-ai header {
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+.mudan-ai h1 {
+    font-size: 26px;
+    letter-spacing: -0.03em;
+    font-weight: 600;
+}
+.mudan-ai h2 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+.mudan-ai h3 {
+    font-weight: 600;
+    margin: 14px 0 6px;
+}
+.mudan-ai p,
+.mudan-ai small {
+    color: var(--muted-foreground);
+    margin: 6px 0 12px;
+    font-size: 13px;
+}
+.mudan-ai header small {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+}
+.mudan-ai section {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+    padding: 18px;
+    margin-bottom: 16px;
+}
+.mudan-ai .ai-columns,
+.mudan-ai .ai-numbers {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    gap: 16px;
+}
+.mudan-ai .ai-numbers {
+    grid-template-columns: repeat(5, 1fr);
+}
+.mudan-ai strong {
+    display: block;
+    font-size: 21px;
+    font-weight: 600;
+}
+.mudan-ai :is(input:not([type='checkbox']), textarea, select, button) {
+    background: var(--background);
+    color: inherit;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 10px;
+    min-width: 0;
+    margin: 4px 0;
+}
+.mudan-ai :is(input:not([type='checkbox']), textarea) {
+    width: 100%;
+    display: block;
+}
+.mudan-ai input[type='checkbox'] {
+    width: 18px;
+    height: 18px;
+    accent-color: #813547;
+}
+.mudan-ai .ai-flex {
+    margin-bottom: 6px;
+    min-height: 32px;
+}
+.mudan-ai button {
+    cursor: pointer;
+    font-weight: 500;
+}
+.mudan-ai button.ai-save {
+    background: #692139;
+    color: white;
+    padding: 9px 18px;
+}
+.mudan-ai button:hover {
+    border-color: var(--foreground);
+}
+.mudan-ai :disabled {
+    cursor: default;
+    opacity: 0.65;
+}
+.mudan-ai fieldset {
+    min-width: 0;
+}
+.mudan-ai [role='status'] {
+    margin-left: auto;
+    max-width: 48%;
+}
+@media (max-width: 900px) {
+    .mudan-ai .ai-columns {
+        display: block;
+    }
+    .mudan-ai .ai-numbers {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

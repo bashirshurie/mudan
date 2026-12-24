@@ -21,6 +21,7 @@ import { GraphiqlPlugin } from '@vendure/graphiql-plugin';
 import 'dotenv/config';
 import path from 'path';
 import { SeoPlugin } from './plugins/seo/seo.plugin';
+import { AiSearchPlugin } from './plugins/ai-search/ai-search.plugin';
 
 const serverPort = Number(process.env.VENDURE_SERVER_PORT);
 const localOrigins = ['http://127.0.0.1:3000', 'http://127.0.0.1:3001'];
@@ -91,6 +92,13 @@ export const config: VendureConfig = {
         HomepagePlugin, DemoCheckoutPlugin, FavoritesPlugin, CustomerCarePlugin, BusinessReportsPlugin,
         CampaignsPlugin,
         SeoPlugin.init({ assetUrlPrefix, storefront: localOrigins[1] }),
+        AiSearchPlugin.init({
+            assetPrefix: assetUrlPrefix,
+            key: process.env.GEMINI_API_KEY,
+            model: process.env.GEMINI_MODEL,
+            enabled: process.env.GEMINI_ENABLED === 'true',
+            verified: process.env.GEMINI_FREE_TIER_CONFIRMED === 'true',
+        }),
         GraphiqlPlugin.init(),
         AssetServerPlugin.init({
             route: 'assets',

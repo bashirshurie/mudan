@@ -6,14 +6,15 @@ import {usePathname, useRouter} from '@/platform/i18n/navigation';
 import {Icon, Panel} from '@/components/ui/mudan';
 import {choices, matching, prices, type Facet, type Item, type Params} from './search-helpers';
 import {sizeOrder} from '@/features/products/options';
+import type {Part} from './shopping-data';
 
 
 type Props = {
     children: ReactNode; facets: Facet[]; params: Params; collection?: string;
-    preview: Item[]; page: number; pages: number; count: number; curated: boolean;
+    preview: Item[]; page: number; pages: number; count: number; curated: boolean; parts?: Part[];
 };
 
-export function FacetFilters({children, facets, params, collection, preview, count, page, pages, curated}: Props) {
+export function FacetFilters({children, facets, params, collection, preview, count, page, pages, curated, parts}: Props) {
     const t = useTranslations('Browse');
     const sorts = [
         ['newest', t('newest'), t('sort')],
@@ -113,6 +114,10 @@ export function FacetFilters({children, facets, params, collection, preview, cou
             </div>
         </Panel>}
         <div id="applied">
+            {parts?.filter(part => part.key !== 'sort' || !sort).map(part => <button key={part.key} className="tag guide-tag" disabled={pending}
+                aria-label={t('remove', {name: part.label})} onClick={() => navigate(active, sort, 1,
+                    parts.filter(p => p !== part).map(p => p.query).join(' '))}>
+                {part.label}<Icon name="close"/></button>)}
             {active.map(f => <button key={f.id} className="tag" disabled={pending} aria-label={t('remove', {name:label(f)})}
                 onClick={() => navigate(active.filter(x => x.id !== f.id))}>{label(f)}<Icon name="close"/></button>)}
             {!!changed && <button className="link" disabled={pending} onClick={() => navigate([], '', 1, '')}>{t('clear')}</button>}

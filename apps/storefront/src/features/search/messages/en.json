@@ -1,4 +1,28 @@
 {
+  "Assistant": {
+    "title": "Shopping assistant",
+    "open": "Ask MUDAN",
+    "stock": "In stock",
+    "shown": "Photo shows {color}",
+    "matches": "Search results",
+    "out": "Out of stock",
+    "ask": "Ask about a style or size",
+    "send": "Send question",
+    "reset": "Reset",
+    "loading": "Checking the catalog…",
+    "local": "Local only · MUDAN catalog",
+    "live": "Gemini interpreted your preference · MUDAN catalog",
+    "notice": "Keep personal and payment details out of chat.",
+    "consent": "Use Gemini for shopping preferences. Google may use these signals to improve its services. Leave unchecked for local only.",
+    "private": "Kept local · Try a short shopping request.",
+    "limit": "Gemini paused · Using local results.",
+    "fallback": "Gemini unavailable · Using local results.",
+    "error": "The store could not answer. Try again or browse the catalog.",
+    "disabled": "This tool is off. Use the store search.",
+    "smart": "Smart search",
+    "example": "Black abaya under $70 in size M",
+    "another": "Available jackets under $60"
+  },
   "Sort": {
     "nameAsc": "Name: A to Z",
     "nameDesc": "Name: Z to A",

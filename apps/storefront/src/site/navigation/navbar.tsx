@@ -65,10 +65,17 @@ export function Navigation({children, collections}: {children: ReactNode; collec
                 {drawer === 'search' && <form className="searchline" role="search" onSubmit={e => {
                     e.preventDefault();
                     const term = String(new FormData(e.currentTarget).get('q') ?? '').trim();
+                    if (/@|https?:|www\.|\d(?:[\s()+-]*\d){6,}|\b(password|token|secret|api[_ -]?key|order number)\b/i.test(term)) {
+                        const field = e.currentTarget.querySelector('input');
+                        field?.setCustomValidity(t('shoppingOnly'));
+                        field?.reportValidity();
+                        return;
+                    }
                     close();
                     router.push(term ? '/search?q=' + encodeURIComponent(term) : '/search');
                 }}>
-                    <input type="search" name="q" ref={node => {node?.focus();}} placeholder={t('placeholder')} aria-label={t('products')}/>
+                    <input type="search" name="q" maxLength={240} autoComplete="off" onInput={e => e.currentTarget.setCustomValidity('')}
+                        ref={node => {node?.focus();}} placeholder={t('placeholder')} aria-label={t('products')}/>
                     <button className="iconbtn" aria-label={t('search')}><Icon name="search"/></button>
                 </form>}
                 {drawer === 'account' && <Account signedIn={signedIn}/>}

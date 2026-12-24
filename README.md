@@ -1,6 +1,14 @@
-# MUDAN | Phase 07
+# MUDAN | Phase 08
 
 MUDAN is a local English and Somali storefront with a Vendure backend and a Next.js frontend. The Dashboard manages products and the homepage. Payments are simulated and development mail is delivered to files. No deployment is configured.
+
+## Shopping assistant and intelligent search
+
+Choose **Ask MUDAN** on the [English](http://127.0.0.1:3001/en) or [Somali](http://127.0.0.1:3001/so) storefront. Try [a black abaya in M under $70](http://127.0.0.1:3001/en/search?q=black+abaya+size+M+under+%2470), then remove a filter. The assistant checks live variants and public policies locally. Use [Marketing → AI & Search](http://127.0.0.1:3000/dashboard/ai-search) for bilingual messages, synonyms, feature switches and usage.
+
+The consolidated installation offers **Gemini 3.5 Flash-Lite** on the Free Tier. Shoppers can opt in to preference interpretation in chat or smart search. The checkbox starts unchecked. Vendure selects variants and calculates prices locally, including when the provider is offline or limited. The shared caps are 5 attempts per minute and 40 per rolling 24 hours.
+
+New installations start with Gemini disabled. Keep the key in the private server environment and use only a verified project with no linked billing account. See the [AI and search guide](docs/ai-search.md) and [Phase 08 verification report](docs/phase08-verification.md).
 
 ## Search and sharing
 
@@ -60,7 +68,7 @@ Run [the regression and type checks](docs/local-development.md#validation) on th
 
 | Path | Purpose |
 | --- | --- |
-| `apps/server/src` | API, worker, database guards, six migrations, checkout, Homepage, Favorites, customer care, reports, campaigns and SEO |
+| `apps/server/src` | API, worker, database guards, six migrations, checkout, Homepage, Favorites, customer care, reports, campaigns, SEO and shopping assistance |
 | `apps/server/static/email/templates` | Development message templates |
 | `apps/storefront/src` | Locale routes, features, GraphQL client and bilingual UI |
 | `apps/storefront/public` | Fonts, notices, favicon and SVGs |
