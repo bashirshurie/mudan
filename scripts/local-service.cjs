@@ -36,7 +36,8 @@ async function startService() {
 async function run() {
     if (service === 'settings' || service === 'check') {
         const shop = parseEnv(fs.readFileSync(path.join(root, 'apps/storefront/.env.local'), 'utf8'));
-        if (shop.VENDURE_SHOP_API_URL !== 'http://127.0.0.1:3000/shop-api' ||
+        if ((shop.MUDAN_SITE_MODE ?? 'local') !== 'local' || process.env.MUDAN_SITE_MODE && process.env.MUDAN_SITE_MODE !== 'local' ||
+            shop.VENDURE_SHOP_API_URL !== 'http://127.0.0.1:3000/shop-api' ||
             shop.NEXT_PUBLIC_SITE_URL !== 'http://127.0.0.1:3001' ||
             shop.VENDURE_CHANNEL_TOKEN !== '__default_channel__' || !shop.REVALIDATION_SECRET) {
             throw new Error('Check the permanent storefront settings in apps/storefront/.env.local');

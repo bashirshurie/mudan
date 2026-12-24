@@ -1,1 +1,1 @@
-export {default} from '@/site/campaigns/page';
+export {default, generateMetadata} from '@/site/campaigns/page';

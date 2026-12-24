@@ -1,6 +1,10 @@
-# MUDAN | Phase 06
+# MUDAN | Phase 07
 
 MUDAN is a local English and Somali storefront with a Vendure backend and a Next.js frontend. The Dashboard manages products and the homepage. Payments are simulated and development mail is delivered to files. No deployment is configured.
+
+## Search and sharing
+
+Open [Marketing → SEO management](http://127.0.0.1:3000/dashboard/seo) to review English and Somali titles, descriptions, images and page eligibility. See the [SEO walkthrough](docs/seo.md) for previews, permissions and verification. The local demonstration blocks indexing.
 
 ## Digital marketing and campaigns
 
@@ -56,7 +60,7 @@ Run [the regression and type checks](docs/local-development.md#validation) on th
 
 | Path | Purpose |
 | --- | --- |
-| `apps/server/src` | API, worker, database guards, six migrations, checkout, Homepage, Favorites, customer care, reports and campaigns |
+| `apps/server/src` | API, worker, database guards, six migrations, checkout, Homepage, Favorites, customer care, reports, campaigns and SEO |
 | `apps/server/static/email/templates` | Development message templates |
 | `apps/storefront/src` | Locale routes, features, GraphQL client and bilingual UI |
 | `apps/storefront/public` | Fonts, notices, favicon and SVGs |

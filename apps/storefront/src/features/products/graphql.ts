@@ -19,6 +19,7 @@ export const GetProductDetailQuery = graphql(`
                 name
                 sku
                 priceWithTax
+                currencyCode
                 stockLevel
                 featuredAsset { id preview }
                 options {

@@ -17,6 +17,7 @@
   },
   "include": [
     "src/plugins/**/dashboard/*",
+    "src/plugins/seo/types.d.ts",
     "src/gql/**/*.ts",
     "vite.*.*ts"
   ]

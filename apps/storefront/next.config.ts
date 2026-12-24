@@ -7,6 +7,14 @@ const nextConfig: NextConfig = {
     // Preserve the storefront's repository-owned AGENTS.md during local development.
     agentRules: false,
     cacheComponents: true,
+    // Keep the local course demonstration inspectable in raw HTML, even without JavaScript.
+    htmlLimitedBots: /.*/,
+    async headers() {
+        return [{
+            source: '/:path*',
+            headers: [{key: 'X-Robots-Tag', value: 'noindex, nofollow'}],
+        }];
+    },
     experimental: {cpus: 2},
     images: {
         // This is necessary to display images from your local Vendure instance

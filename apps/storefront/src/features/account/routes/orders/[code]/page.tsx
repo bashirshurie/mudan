@@ -6,12 +6,11 @@ import {OrderDetail} from './order-detail';
 
 type OrderDetailPageProps = PageProps<'/[locale]/account/orders/[code]'>;
 
-export async function generateMetadata({params}: OrderDetailPageProps): Promise<Metadata> {
-    const {code} = await params;
+export async function generateMetadata(): Promise<Metadata> {
     const locale = await getRouteLocale();
     const t = await getTranslations({locale, namespace: 'Account'});
     return {
-        title: t('order', {code}),
+        title: t('ordersPageTitle'),
     };
 }
 

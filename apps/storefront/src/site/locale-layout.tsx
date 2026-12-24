@@ -4,7 +4,6 @@ import {hasLocale, NextIntlClientProvider} from "next-intl";
 import {getMessages, getTranslations, setRequestLocale} from "next-intl/server";
 import {notFound} from "next/navigation";
 import {routing} from "@/platform/i18n/routing";
-import {toOgLocale} from "@/platform/i18n/locale-utils";
 import {getRouteLocale} from "@/platform/i18n/server";
 import {Toaster} from "@/components/ui/sonner";
 import {Suspense} from 'react';
@@ -20,7 +19,6 @@ export function generateStaticParams() {
 
 export async function generateMetadata(): Promise<Metadata> {
     const locale = await getRouteLocale();
-    const ogLocale = toOgLocale(locale);
     const t = await getTranslations({locale, namespace: 'Common'});
 
     return {
@@ -30,21 +28,8 @@ export async function generateMetadata(): Promise<Metadata> {
             template: `%s | ${SITE_NAME}`,
         },
         description: t('siteDescription', {siteName: SITE_NAME}),
-        openGraph: {
-            type: "website",
-            siteName: SITE_NAME,
-            locale: ogLocale,
-        },
-        twitter: {
-            card: "summary_large_image",
-        },
         icons: {icon: '/favicon.svg'},
         robots: {index: false, follow: false},
-        alternates: {
-            languages: Object.fromEntries(
-                routing.locales.map((l) => [l, `/${l}`])
-            ),
-        },
     };
 }
 

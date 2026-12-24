@@ -13,7 +13,7 @@ const manageHomepage = new PermissionDefinition({
 });
 const text = z.string().trim().min(1).max(250);
 const id = z.string().regex(/^[1-9]\d*$/);
-const homepage = z.strictObject({
+export const homepage = z.strictObject({
     so: z.strictObject({
         title: text, eyebrow: text, tagline: text, alt: text, actionLabel: text,
         featuredHeading: text, lookLabel: text, lookDescription: text,

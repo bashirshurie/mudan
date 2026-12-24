@@ -86,6 +86,8 @@ Under **Account → Profile**, a verified customer can choose email and WhatsApp
 
 ## Marketing
 
+Use [SEO management](seo.md) for localized metadata, search and sharing previews, the page audit and the local sitemap. Leave `MUDAN_SITE_MODE` unset or set it to `local`.
+
 Use **Marketing → Campaigns** for links, content and results. Manage discounts independently in **Marketing → Promotions**. Follow the [campaign guide](campaigns.md) for permissions, what counts as a sale, coupon examples and how to pause an offer.
 
 ## Business reports
@@ -94,14 +96,14 @@ Open **Sales → Business reports** in the [Dashboard](http://127.0.0.1:3000/das
 
 ## Validation
 
-Run from the root with the installation running. The first four commands work without PostgreSQL. The CRM, reporting and campaign suites independently check the local cluster and SQL identity, create a schema in an uncommitted transaction, exclude `public` from the search path, and roll back their fixtures. Run them serially. They do not start an application or require another database.
+Run from the root with the installation running. The first four commands work without PostgreSQL. The CRM, reporting, campaign and SEO suites independently check the local cluster and SQL identity, create a schema in an uncommitted transaction, exclude `public` from the search path, and roll back their fixtures. Run them serially. They do not start an application or require another database.
 
 ```powershell
 npm.cmd run catalog:test
 node --test --test-concurrency=1 scripts/phase04.test.mjs scripts/phase04-1.test.mjs
 npm.cmd test -w storefront
 npm.cmd run upgrade:validate -w storefront
-node --test --test-concurrency=1 scripts/phase05-1.test.mjs scripts/phase05-2.test.cjs scripts/phase06.test.cjs
+node --test --test-concurrency=1 scripts/phase05-1.test.mjs scripts/phase05-2.test.cjs scripts/phase06.test.cjs scripts/phase07.test.cjs
 npm.cmd run check-types -w server
 .\apps\server\node_modules\.bin\tsc.cmd --noEmit -p apps/server/tsconfig.dashboard.json
 npm.cmd run check-types -w storefront

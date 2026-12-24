@@ -1,0 +1,184 @@
+.mudan-seo {
+    max-width: 1120px;
+    margin: auto;
+    padding: clamp(12px, 3vw, 36px);
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    --seo-line: var(--border, #ddd);
+    --seo-accent: #813547;
+}
+.dark .mudan-seo {
+    --seo-accent: #ebbf95;
+}
+.mudan-seo.seo-inline {
+    padding: 0;
+}
+.mudan-seo :is(h1, h2, h3, summary, label) {
+    font-weight: 600;
+}
+.mudan-seo h1 {
+    font-size: 26px;
+    letter-spacing: -0.025em;
+    margin-right: auto;
+}
+.mudan-seo h2 {
+    font-size: 18px;
+    margin-right: auto;
+}
+.mudan-seo :is(p, small) {
+    color: var(--muted-foreground);
+    margin: 6px 0 12px;
+}
+.mudan-seo small {
+    font-size: 12px;
+}
+.mudan-seo :is(.seo-panel, details, .seo-stats) {
+    margin: 16px 0;
+    border: 1px solid var(--seo-line);
+    border-radius: 12px;
+    background: var(--card);
+    padding: 18px;
+    scroll-margin: 90px;
+}
+.mudan-seo summary {
+    cursor: pointer;
+}
+.mudan-seo .seo-flex {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.mudan-seo .seo-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
+}
+.mudan-seo .seo-stats b {
+    display: block;
+    font-size: 26px;
+    font-variant-numeric: tabular-nums;
+}
+.mudan-seo .seo-stats > div {
+    padding-inline: 12px;
+    border-inline-start: 3px solid var(--seo-line);
+}
+.mudan-seo .seo-stats > div:last-child {
+    border-color: var(--seo-accent);
+}
+.mudan-seo .seo-current:focus-visible {
+    outline: 2px solid var(--seo-accent);
+    outline-offset: 2px;
+}
+.mudan-seo .seo-private {
+    background: #f9ecdb;
+    color: #704420;
+    border-radius: 24px;
+    padding: 5px 12px;
+}
+.mudan-seo :is(input:not([type='checkbox']), select, textarea, button) {
+    background: var(--background);
+    border: 1px solid var(--seo-line);
+    padding: 8px 12px;
+    border-radius: 7px;
+    font: inherit;
+}
+.mudan-seo :is(input:not([type='checkbox']), textarea, select) {
+    display: block;
+    width: 100%;
+    margin: 4px 0 10px;
+    font-weight: 400;
+}
+.mudan-seo textarea {
+    min-height: 84px;
+}
+.mudan-seo button {
+    cursor: pointer;
+}
+.mudan-seo :is(.seo-save, button[aria-pressed='true']) {
+    background: var(--primary);
+    color: var(--primary-foreground);
+}
+.mudan-seo :disabled {
+    opacity: 0.68;
+    cursor: default;
+}
+.mudan-seo :is(button:hover, a) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.mudan-seo a {
+    color: var(--seo-accent);
+}
+.mudan-seo article {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr auto;
+    gap: 18px;
+    align-items: center;
+    border-top: 1px solid var(--seo-line);
+    padding: 14px 0;
+}
+.mudan-seo button.seo-title {
+    display: block;
+    color: var(--seo-accent);
+    text-align: left;
+    background: none;
+    font-weight: 600;
+    border: 0;
+    padding: 2px 0;
+}
+.mudan-seo .seo-edit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 22px;
+    margin-top: 14px;
+    min-width: 0;
+}
+.mudan-seo .seo-edit > * {
+    min-width: 0;
+}
+.mudan-seo :is(.seo-snippet, .seo-social) {
+    border-radius: 8px;
+    border: 1px solid var(--seo-line);
+    margin-top: 8px;
+    padding: 12px;
+}
+.mudan-seo .seo-snippet strong {
+    display: block;
+    color: #254db1;
+    font-size: 18px;
+    font-weight: 500;
+}
+.dark .mudan-seo .seo-snippet strong {
+    color: #acc6ff;
+}
+.mudan-seo .seo-social {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.mudan-seo .seo-social > div {
+    min-width: 0;
+}
+.mudan-seo .seo-social img {
+    flex-shrink: 0;
+}
+.mudan-seo :is(.seo-social img, .seo-thumb) {
+    width: 88px;
+    height: 104px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+@media (max-width: 700px) {
+    .mudan-seo article {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+    .mudan-seo .seo-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+    .mudan-seo .seo-panel {
+        padding: 12px;
+    }
+}

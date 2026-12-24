@@ -20,9 +20,11 @@ import { DashboardPlugin } from '@vendure/dashboard/plugin';
 import { GraphiqlPlugin } from '@vendure/graphiql-plugin';
 import 'dotenv/config';
 import path from 'path';
+import { SeoPlugin } from './plugins/seo/seo.plugin';
 
 const serverPort = Number(process.env.VENDURE_SERVER_PORT);
 const localOrigins = ['http://127.0.0.1:3000', 'http://127.0.0.1:3001'];
+const assetUrlPrefix = localOrigins[0] + '/assets/';
 const origins = process.env.CORS_ORIGINS?.split(',').map(origin => origin.trim()) ?? [];
 if (serverPort !== 3000 || origins.length !== localOrigins.length || !localOrigins.every(origin => origins.includes(origin)) ||
     process.env.DB_HOST !== '127.0.0.1' || Number(process.env.DB_PORT) !== 55434 ||
@@ -88,11 +90,12 @@ export const config: VendureConfig = {
     plugins: [
         HomepagePlugin, DemoCheckoutPlugin, FavoritesPlugin, CustomerCarePlugin, BusinessReportsPlugin,
         CampaignsPlugin,
+        SeoPlugin.init({ assetUrlPrefix, storefront: localOrigins[1] }),
         GraphiqlPlugin.init(),
         AssetServerPlugin.init({
             route: 'assets',
             assetUploadDir: path.join(__dirname, '../static/assets'),
-            assetUrlPrefix: 'http://127.0.0.1:3000/assets/',
+            assetUrlPrefix,
         }),
         DefaultSchedulerPlugin.init(),
         DefaultJobQueuePlugin.init({ useDatabaseForBuffer: true }),

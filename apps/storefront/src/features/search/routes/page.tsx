@@ -4,23 +4,12 @@ import {getRouteLocale} from '@/platform/i18n/server';
 import {Catalog} from "../catalog";
 import {SITE_NAME, noIndexRobots} from '@/config/metadata';
 
-export async function generateMetadata({
-    searchParams,
-}: PageProps<'/[locale]/search'>): Promise<Metadata> {
-    const resolvedParams = await searchParams;
+export async function generateMetadata(): Promise<Metadata> {
     const locale = await getRouteLocale();
     const t = await getTranslations({locale, namespace: 'Search'});
-    const searchQuery = typeof resolvedParams.q === 'string' ? resolvedParams.q : '';
-
-    const title = searchQuery
-        ? t('resultsTitle', {query: searchQuery})
-        : t('pageTitle');
-
     return {
-        title,
-        description: searchQuery
-            ? t('metaDescription', {query: searchQuery, siteName: SITE_NAME})
-            : t('metaCatalogDescription', {siteName: SITE_NAME}),
+        title: t('pageTitle'),
+        description: t('metaCatalogDescription', {siteName: SITE_NAME}),
         robots: noIndexRobots(),
     };
 }

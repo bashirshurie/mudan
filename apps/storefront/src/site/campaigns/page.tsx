@@ -5,6 +5,8 @@ import { mutate, query } from '@/platform/vendure/api';
 import { graphql } from '@/platform/vendure/graphql';
 import { setAuthToken } from '@/platform/vendure/auth-token';
 import { Photo, Retry } from '@/components/ui/mudan';
+import {metadataFor} from '@/platform/seo/pages';
+import {StructuredData} from '@/platform/seo/structured-data';
 import { Coupon } from './coupon';
 import styles from './campaign.module.css';
 
@@ -37,6 +39,10 @@ async function follow(slug: string) {
     return redirect({ locale, href: '/search' });
 }
 
+export async function generateMetadata({params}: PageProps<'/[locale]/campaigns/[slug]'>) {
+    return metadataFor('/campaigns/' + (await params).slug);
+}
+
 export default async function CampaignPage({ params }: PageProps<'/[locale]/campaigns/[slug]'>) {
     const { slug } = await params;
     const locale = await getRouteLocale();
@@ -62,6 +68,7 @@ export default async function CampaignPage({ params }: PageProps<'/[locale]/camp
         );
     return (
         <main className="mudan wrap">
+            <StructuredData route={'/campaigns/' + slug}/>
             <article className={styles.feature}>
                 {page.preview && (
                     <Photo src={'http://127.0.0.1:3000/assets/' + page.preview} alt="" className={styles.image} />
