@@ -37,6 +37,8 @@ If a wrapper uses `Start-Process -PassThru` on Windows PowerShell 5.1, retain th
 
 Run `.\scripts\launcher.test.ps1` to verify both entry points with a status query and a deliberate launcher lock conflict. This brief test leaves services running.
 
+Run `.\scripts\launcher-state.test.ps1` to exercise stale records, PID reuse, conflicting listeners and identity checks. It uses temporary text files and simulated Windows and PostgreSQL observations. It never starts a database or changes the installed runtime.
+
 ## Addresses and private access
 
 - Open the [English](http://127.0.0.1:3001/en) or [Somali](http://127.0.0.1:3001/so) storefront. Use the same hostname throughout to keep cookies and account links consistent.
@@ -61,6 +63,12 @@ The active database was promoted from a clean, offline Phase 05.2 copy. Its syst
 Only `apps/server/static/assets/source` and `preview` supply the store’s original and preview files. Keep their database-relative paths. The 17 files in `catalog/` are checked by `scripts/catalog/inputs.sha256.json`. The importer expects existing data and can change it. Do not use import, access or exercise commands to initialize or health-check the installation.
 
 ### Troubleshooting and recovery
+
+After a Windows restart or interrupted shutdown, run `.\MUDAN.ps1 start` and then `.\MUDAN.ps1 check`. Before a planned shutdown, save your work and use `.\MUDAN.ps1 stop` when convenient.
+
+- `status` reports stale records without clearing them. `check` fails while required services are stopped. Neither action starts services.
+- The launcher verifies the recorded workspace, service identity, creation time, process command, markers and listener ownership. A missing process or a demonstrably newer holder of its PID can indicate a stale record. After conflict checks, `start`, `restart`, `stop` and `build` move only stale application records and their matching markers to `.local/run/stale-<id>/`. A reused PID never receives a stop request.
+- For a stale primary PID, the pinned cluster, recorded data directory and port must match. Port 55434 must be free, no managed PostgreSQL process may remain and `pg_ctl status` must confirm the server is stopped. The launcher leaves `postmaster.pid` in place. PostgreSQL may warn that another server might be running before it checks the lock and performs crash recovery. Wait for startup and verify `check`. Never remove the lock by hand.
 
 - Inspect `.local/logs/primary.log`, service logs and `.local/run` under the owning account. The launcher refuses unidentified processes or conflicting listeners. Check `Get-NetTCPConnection -State Listen` and the reported process owner. Never stop a process solely by port or PID.
 - On a database mismatch, compare `.\.local\pgsql\bin\pg_controldata.exe .\.local\private\primary` with the independently verified system identifier. Check `pg_ctl status` with that same data directory, the PID file’s recorded path, port and start time, Windows boot time, running executables and the log. Do not delete process files or change a pin to suppress a failure.
