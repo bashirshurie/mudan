@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { skipToken, useQuery } from '@tanstack/react-query';
 import { api, defineDashboardExtension, EditorContext, Link, useAuth, useChannel, useLocalFormat } from './host.js';
 import { Gallery } from './gallery';
 
@@ -29,9 +29,9 @@ function OrderQueues() {
         }`),
     });
     const queue = useQuery({
-        queryKey: ['mudan-order-queue', ...scope, selected, skip], enabled: enabled && selected != null,
+        queryKey: ['mudan-order-queue', ...scope, selected, skip], enabled,
         staleTime: 0, refetchInterval: 60000,
-        queryFn: async () => (await api.query<{orders:Records}>(`query OrderQueue($options:OrderListOptions!) {
+        queryFn: selected == null ? skipToken : async () => (await api.query<{orders:Records}>(`query OrderQueue($options:OrderListOptions!) {
             orders(options:$options){totalItems items{id code state currencyCode totalWithTax}}
         }`, {options:{skip, take:size, sort:{updatedAt:'DESC'}, filter:{state:{in:queues[selected][1]}}}})).orders,
     });
@@ -64,7 +64,7 @@ function OrderQueues() {
 
 function OrderSummary({ context: {entity} }: { context: EditorContext }) {
     const { formatCurrency } = useLocalFormat();
-    if (!entity?.state) return null;
+    if (!entity?.state || entity.totalWithTax == null || !entity.currencyCode) return null;
     const cashDue = entity.payments?.some(p => p.method === 'mudan-cash' && p.state === 'Authorized');
     return <div className="mudan-note">
         <strong>{stateLabel(entity.state)} · {formatCurrency(entity.totalWithTax,entity.currencyCode)} including tax</strong>
@@ -102,7 +102,7 @@ export function registerOperations() {
     }, {
         id:'mudan-product-gallery', title:'Product images',
         location:{pageId:'product-detail', column:'side', position:{blockId:'assets',order:'replace'}},
-        component:({context}) => <Gallery key={context.entity?.id ?? 'new'} context={context} />,
+        component:({context: {entity, form}}) => form ? <Gallery key={entity?.id ?? 'new'} entity={entity} form={form} /> : null,
     }, {
         id:'mudan-variant', location:{pageId:'product-variant-detail', column:'main', position:{blockId:'main-form',order:'before'}},
         component:() => <div className="mudan-note">

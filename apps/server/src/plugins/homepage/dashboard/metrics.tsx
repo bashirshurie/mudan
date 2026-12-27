@@ -34,9 +34,10 @@ export function Metrics({ id }: { id: string }) {
     const values = { OrderTotal: total, OrderCount: orders, AverageOrderValue: orders && total != null ? total / orders : null };
     const currency = activeChannel?.defaultCurrencyCode;
     const format = (key: Metric, n?: number | null) => n == null ? '—' :
-        key === 'OrderCount' ? String(n) : formatCurrency(n, currency);
+        key === 'OrderCount' ? String(n) : currency ? formatCurrency(n, currency) : '—';
     const rows = series(metric)?.map(e => ({ ...e, day: formatDate(e.label, { month: 'short', day: 'numeric' }) }));
-    return <DashboardBaseWidget id={id} title="Sales overview" description={currency + ' · Simulated orders'}>
+    const description = currency ? currency + ' · Simulated orders' : 'Simulated orders';
+    return <DashboardBaseWidget id={id} title="Sales overview" description={description}>
         <div className="mudan-metrics">
             {isError ? <p role="alert">Metrics unavailable. <button type="button" onClick={() => refetch()}>Retry</button></p>
                 : !data ? <p role="status">Loading metrics…</p> : <>

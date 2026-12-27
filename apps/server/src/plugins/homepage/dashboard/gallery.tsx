@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useWatch } from 'react-hook-form';
 import { AssetPickerDialog, EditorContext, Photo, usePermissions } from './host.js';
 
-export function Gallery({ context: { entity, form } }: { context: EditorContext }) {
+export function Gallery({ entity, form }: { entity?: EditorContext['entity']; form: NonNullable<EditorContext['form']> }) {
     const [picking, setPicking] = useState(false);
     const [added, setAdded] = useState<Photo[]>([]);
     const [notice, setNotice] = useState('');
@@ -10,7 +10,7 @@ export function Gallery({ context: { entity, form } }: { context: EditorContext 
     const editable = hasPermissions(entity?.id ? ['UpdateCatalog','UpdateProduct'] : ['CreateCatalog','CreateProduct']);
     const [ids, featured] = useWatch({ control: form.control, name: ['assetIds', 'featuredAssetId'] });
     const photos = new Map([...added, ...(entity?.assets ?? []), entity?.featuredAsset]
-        .filter(Boolean).map(photo => [photo.id, photo]));
+        .filter(photo => photo != null).map(photo => [photo.id, photo]));
     const order = Array.from(new Set<string>(ids ?? entity?.assets?.map(a => a.id) ?? []));
     const cover = featured === undefined ? entity?.featuredAsset?.id : featured;
     const flags = { shouldDirty: true, shouldValidate: true };

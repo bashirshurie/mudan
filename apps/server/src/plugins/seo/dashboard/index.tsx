@@ -420,6 +420,6 @@ defineDashboardExtension({
         requiresPermission: 'ReadSeo',
         location: { pageId: kind + '-detail', column: 'main', position: { blockId: kind === 'product' ? 'custom-fields' : 'main-form', order: 'after' } },
         shouldRender: (ctx) => !!ctx.entity?.id,
-        component: ({ context }) => <Seo record={kind + ':' + context.entity.id} />,
+        component: ({ context }) => context.entity?.id ? <Seo record={kind + ':' + context.entity.id} /> : null,
     })),
 });

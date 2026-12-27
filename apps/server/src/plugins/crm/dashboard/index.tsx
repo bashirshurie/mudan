@@ -217,7 +217,8 @@ defineDashboardExtension({
         shouldRender: context => !!context.entity?.id,
         component: ({ context }) => {
             const { activeChannel } = useChannel();
-            return activeChannel && <CustomerOverview key={activeChannel.id + ':' + context.entity.id} entity={context.entity} />;
+            if (!activeChannel || !context.entity?.id) return null;
+            return <CustomerOverview key={activeChannel.id + ':' + context.entity.id} entity={context.entity} />;
         },
     }, {
         id: 'mudan-restricted-orders',

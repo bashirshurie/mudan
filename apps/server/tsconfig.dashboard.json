@@ -1,6 +1,9 @@
 {
   "compilerOptions": {
     "composite": true,
+    "strict": true,
+    "noUncheckedSideEffectImports": true,
+    "types": ["vite/client"],
     "module": "ESNext",
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
