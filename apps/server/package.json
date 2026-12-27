@@ -20,7 +20,7 @@
     "typeorm": "0.3.31",
     "@nestjs/graphql": "14.0.3",
     "graphql-tag": "2.13.0",
-    "zod": "4.4.3",
+    "zod": "4.6.7",
     "@vendure/common": "3.9.0"
   },
   "devDependencies": {
