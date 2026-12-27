@@ -2,6 +2,7 @@
 
 import {useTranslations} from 'next-intl';
 import {Link} from '@/platform/i18n/navigation';
+import {StoreLoading} from '@/components/ui/store-loading';
 import {Icon, Photo} from '@/components/ui/mudan';
 import {Price} from '@/features/pricing/price';
 import {useBag} from '@/features/cart/bag';
@@ -59,15 +60,15 @@ export default function FavoritesPage() {
     const t = useTranslations('Save');
     const bag = useBag();
     return <main className="mudan wrap commerce favorites">
-        <p className="overline"><Link href="/search">{t('shop')}</Link></p>
+        <p className="overline"><Link prefetch={false} href="/search">{t('shop')}</Link></p>
         <h1>{t('full')}{state.status === 'ready' && ' (' + state.rows.length + ')'}</h1>
-        {(state.status === 'loading' || (state.status === 'ready' && !state.details)) && <p role="status">{t('loading')}</p>}
+        {(state.status === 'loading' || (state.status === 'ready' && !state.details)) && <StoreLoading layout="favorites"/>}
         {state.status === 'error' && <div role="alert"><p>{t('failed')}</p>
             <button className="link" onClick={retry}>{t('tryAgain')}</button></div>}
         {state.status === 'guest' && <AuthLinks/>}
         {state.status === 'ready' && state.details && (!state.rows.length ?
             <div className="empty"><Icon name="heart"/><h2>{t('empty')}</h2>
-                <p>{t('heart')}</p><Link className="primary" href="/search">{t('all')}</Link></div> :
+                <p>{t('heart')}</p><Link className="primary" prefetch={false} href="/search">{t('all')}</Link></div> :
             <>
                 <p className="subtle">{t('reserve')}</p>
                 {bag.error && <p role="alert" className="error">{bag.error}</p>}

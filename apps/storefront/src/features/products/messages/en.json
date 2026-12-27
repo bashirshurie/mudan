@@ -72,6 +72,8 @@
     "out": "Out of stock",
     "care": "Fabric & care",
     "delivery": "Delivery & returns",
-    "neutral": "A flowing crepe abaya with a relaxed silhouette."
+    "neutral": "A flowing crepe abaya with a relaxed silhouette.",
+    "zoom": "Zoom image",
+    "view": "{name}, image {number} of {total}"
   }
 }

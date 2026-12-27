@@ -1,6 +1,8 @@
 import {useEffect, useState} from 'react';
 import {api, DashboardBaseWidget, defineDashboardExtension, Link, useChannel, usePermissions, useWidgetConfig} from './host.js';
 import {saleable, type InventorySettings, type StockVariant} from './availability';
+import { Metrics } from './metrics';
+import { registerOperations } from './operations';
 import './mudan-admin.css';
 
 const stockId = 'low-stock-widget';
@@ -112,12 +114,23 @@ function Logo() {
 }
 function Welcome() {
     return <div className="mudan-welcome">
-        <h1>Welcome to MUDAN</h1>
-        <p>Sign in to manage your store.</p>
+        <h1>Store administration</h1>
+        <p>Sign in to manage your catalog and orders.</p>
     </div>;
 }
 
 export function registerMudanAdmin() {
+    // Vendure 3.9 updates this suffix on each route. Keep the native breadcrumb.
+    const title = document.head.querySelector('title');
+    if (title) {
+        const brandTitle = () => {
+            const branded = document.title.replace(/(^| • )Vendure$/, '$1MUDAN');
+            if (document.title !== branded) document.title = branded;
+        };
+        new MutationObserver(brandTitle).observe(title, {childList: true, subtree: true, characterData: true});
+        brandTitle();
+    }
+    registerOperations();
     defineDashboardExtension({
         login: {logo: {component: Logo}, beforeForm: {component: Welcome}},
         toolbarItems: [{
@@ -125,6 +138,10 @@ export function registerMudanAdmin() {
             component: () => <span className="mudan-admin-mark mudan-toolbar-mark">MUDAN</span>,
         }],
         insights: {widgets: [{
+            id: 'metrics-widget', name: 'Sales overview', component: Metrics,
+            defaultSize: {w: 12, h: 6, x: 0, y: 0}, minSize: {w: 6, h: 4},
+            requiresPermissions: ['ReadOrder'], defaultConfig: {dataType: 'OrderTotal'}, allowMultipleInstances: false,
+        }, {
             id: stockId, name: 'Low stock / Quick actions', component: DailyWork,
             defaultSize: {w: 4, h: 6, x: 4, y: 13}, minSize: {w: 3, h: 4},
             requiresPermissions: ['ReadCatalog', 'ReadProduct'],

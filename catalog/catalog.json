@@ -66,7 +66,7 @@
   "products": [
     {
       "slug": "hodan-crepe-abaya",
-      "name": "Hodan Crepe Abaya",
+      "name": "Classic Crepe Abaya",
       "collection": "abayas",
       "description": "Soft gathers at the shoulders open into loose sleeves and a sweeping skirt. A closed front keeps the drape uninterrupted.",
       "fabric": "Matte crepe",
@@ -75,7 +75,7 @@
       "displayOrder": 1,
       "featuredAsset": {
         "path": "images/hodan-crepe-abaya.webp",
-        "alt": "Hodan Crepe Abaya in Merlot",
+        "alt": "Classic Crepe Abaya in Merlot",
         "shownColor": "Merlot"
       },
       "options": {
@@ -224,7 +224,7 @@
     },
     {
       "slug": "imaan-tailored-jacket",
-      "name": "Imaan Tailored Jacket",
+      "name": "Tailored Jacket",
       "collection": "jackets",
       "description": "A relaxed, hip-length cut with notched lapels and dark buttons. The roomy shoulders leave space for a fine knit underneath.",
       "fabric": "Lined cotton twill",
@@ -233,7 +233,7 @@
       "displayOrder": 2,
       "featuredAsset": {
         "path": "images/imaan-tailored-jacket.webp",
-        "alt": "Imaan Tailored Jacket in Ivory",
+        "alt": "Tailored Jacket in Ivory",
         "shownColor": "Ivory"
       },
       "options": {
@@ -382,7 +382,7 @@
     },
     {
       "slug": "ruun-chiffon-garbasaar",
-      "name": "Ruun Chiffon Garbasaar",
+      "name": "Chiffon Garbasaar",
       "collection": "garbasaar",
       "description": "A light scarf with a softly textured finish and a narrow rolled hem. Fold it twice for extra coverage.",
       "fabric": "Airy chiffon",
@@ -391,7 +391,7 @@
       "displayOrder": 3,
       "featuredAsset": {
         "path": "images/ruun-chiffon-garbasaar.webp",
-        "alt": "Ruun Chiffon Garbasaar in Rose",
+        "alt": "Chiffon Garbasaar in Rose",
         "shownColor": "Rose"
       },
       "options": {
@@ -430,7 +430,7 @@
     },
     {
       "slug": "layla-embroidered-abaya",
-      "name": "Layla Embroidered Abaya",
+      "name": "Floral Embroidered Abaya",
       "collection": "abayas",
       "description": "Fine floral embroidery traces each cuff. Wide sleeves fall softly against a straight, full-length cut.",
       "fabric": "Nida crepe",
@@ -439,7 +439,7 @@
       "displayOrder": 4,
       "featuredAsset": {
         "path": "images/layla-embroidered-abaya.webp",
-        "alt": "Layla Embroidered Abaya in Black",
+        "alt": "Floral Embroidered Abaya in Black",
         "shownColor": "Black"
       },
       "options": {
@@ -588,7 +588,7 @@
     },
     {
       "slug": "ayan-modal-garbasaar",
-      "name": "Ayan Modal Garbasaar",
+      "name": "Fringed Modal Garbasaar",
       "collection": "garbasaar",
       "description": "Fine fringe finishes a generously cut rectangle of breathable modal. Its lightly textured weave holds a loose wrap.",
       "fabric": "Woven modal",
@@ -597,7 +597,7 @@
       "displayOrder": 5,
       "featuredAsset": {
         "path": "images/ayan-modal-garbasaar.webp",
-        "alt": "Ayan Modal Garbasaar in Almond",
+        "alt": "Fringed Modal Garbasaar in Almond",
         "shownColor": "Almond"
       },
       "options": {
@@ -636,7 +636,7 @@
     },
     {
       "slug": "idil-wrap-abaya",
-      "name": "Idil Wrap Abaya",
+      "name": "Wrap Abaya",
       "collection": "abayas",
       "description": "A matching sash draws in the waist of this wrap-front abaya. Wear it open over a dress or tie it at the side.",
       "fabric": "Washed crepe",
@@ -645,7 +645,7 @@
       "displayOrder": 6,
       "featuredAsset": {
         "path": "images/idil-wrap-abaya.webp",
-        "alt": "Idil Wrap Abaya in Olive",
+        "alt": "Wrap Abaya in Olive",
         "shownColor": "Olive"
       },
       "options": {
@@ -794,7 +794,7 @@
     },
     {
       "slug": "sagal-suede-jacket",
-      "name": "Sagal Suede Jacket",
+      "name": "Brushed Jacket",
       "collection": "jackets",
       "description": "A brushed jacket with a pointed collar, patch pockets and an easy drop shoulder. Cut for layering over a long dress.",
       "fabric": "Faux suede",
@@ -803,7 +803,7 @@
       "displayOrder": 7,
       "featuredAsset": {
         "path": "images/sagal-suede-jacket.webp",
-        "alt": "Sagal Suede Jacket in Espresso",
+        "alt": "Brushed Jacket in Espresso",
         "shownColor": "Espresso"
       },
       "options": {
@@ -952,16 +952,16 @@
     },
     {
       "slug": "safa-chiffon-garbasaar",
-      "name": "Safa Chiffon Garbasaar",
+      "name": "Long Chiffon Garbasaar",
       "collection": "garbasaar",
-      "description": "A sheer, finely hemmed scarf with extra length for a flowing wrap. Pair it with the Hodan abaya for a tonal look.",
+      "description": "A sheer, finely hemmed scarf with extra length for a flowing wrap. Pair it with the classic crepe abaya for a tonal look.",
       "fabric": "Fine chiffon",
       "care": "Hand wash separately and hang to dry.",
       "dimensions": "200 × 80 cm",
       "displayOrder": 8,
       "featuredAsset": {
         "path": "images/safa-chiffon-garbasaar.webp",
-        "alt": "Safa Chiffon Garbasaar in Merlot",
+        "alt": "Long Chiffon Garbasaar in Merlot",
         "shownColor": "Merlot"
       },
       "options": {
@@ -1000,7 +1000,7 @@
     },
     {
       "slug": "najax-longline-jacket",
-      "name": "Najax Longline Jacket",
+      "name": "Longline Jacket",
       "collection": "jackets",
       "description": "A double-breasted jacket with gold-tone buttons, defined lapels and a long, straight cut.",
       "fabric": "Lined woven suiting",
@@ -1009,7 +1009,7 @@
       "displayOrder": 9,
       "featuredAsset": {
         "path": "images/najax-longline-jacket.webp",
-        "alt": "Najax Longline Jacket in Navy",
+        "alt": "Longline Jacket in Navy",
         "shownColor": "Navy"
       },
       "options": {
@@ -1158,7 +1158,7 @@
     },
     {
       "slug": "nasra-satin-garbasaar",
-      "name": "Nasra Satin Garbasaar",
+      "name": "Satin Garbasaar",
       "collection": "garbasaar",
       "description": "A smooth scarf with a quiet sheen. The bias-cut ends fall softly over the shoulder.",
       "fabric": "Satin weave",
@@ -1167,7 +1167,7 @@
       "displayOrder": 10,
       "featuredAsset": {
         "path": "images/nasra-satin-garbasaar.webp",
-        "alt": "Nasra Satin Garbasaar in Mist",
+        "alt": "Satin Garbasaar in Mist",
         "shownColor": "Mist"
       },
       "options": {
@@ -1206,7 +1206,7 @@
     },
     {
       "slug": "amal-drape-abaya",
-      "name": "Amal Drape Abaya",
+      "name": "Draped Abaya",
       "collection": "abayas",
       "description": "Layered sleeves and a generous kaftan cut let the fabric fall in long folds from shoulder to hem.",
       "fabric": "Fluid crepe",
@@ -1215,7 +1215,7 @@
       "displayOrder": 11,
       "featuredAsset": {
         "path": "images/amal-drape-abaya.webp",
-        "alt": "Amal Drape Abaya in Mocha",
+        "alt": "Draped Abaya in Mocha",
         "shownColor": "Mocha"
       },
       "options": {
@@ -1364,7 +1364,7 @@
     },
     {
       "slug": "hani-trench-jacket",
-      "name": "Hani Trench Jacket",
+      "name": "Short Trench Jacket",
       "collection": "jackets",
       "description": "A short take on a classic trench, with wide lapels and an adjustable waist tie.",
       "fabric": "Cotton gabardine",
@@ -1373,7 +1373,7 @@
       "displayOrder": 12,
       "featuredAsset": {
         "path": "images/hani-trench-jacket.webp",
-        "alt": "Hani Trench Jacket in Camel",
+        "alt": "Short Trench Jacket in Camel",
         "shownColor": "Camel"
       },
       "options": {

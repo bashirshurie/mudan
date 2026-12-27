@@ -15,7 +15,7 @@
     "emailAddressLabel": "Iimaylka",
     "firstNameLabel": "Magaca",
     "lastNameLabel": "Magaca qoyska",
-    "phoneNumberLabel": "Telefoon tijaabo ah (ikhtiyaari)",
+    "phoneNumberLabel": "Lambarka telefoonka (ikhtiyaari)",
     "passwordLabel": "Erayga sirta ah",
     "confirmPasswordLabel": "Ku celi erayga sirta ah",
     "passwordMinLength": "Erayga sirta ahi ha ka koobnaado ugu yaraan 8 xaraf",
@@ -51,7 +51,11 @@
     "resettingPassword": "Waa la beddelayaa…",
     "saveNotice": "Si aad alaabta u kaydsato, soo gal ama akoonkaaga halkan ku xaqiiji toban daqiiqo gudahood.",
     "tryAgain": "Mar kale isku day.",
-    "saveAgain": "Markaad soo gasho, mar kale taabo wadnaha si aad alaabtan u kaydsato."
+    "saveAgain": "Markaad soo gasho, mar kale taabo wadnaha si aad alaabtan u kaydsato.",
+    "phoneInvalid": "Geli tirooyin keliya (0–9), ugu badnaan 40.",
+    "nameRequired": "Geli magac aan ka badnayn 60 xaraf.",
+    "passwordMaxLength": "Isticmaal ugu badnaan 128 xaraf.",
+    "emailUnavailable": "Iimaylkan akoon kuma samayn karin. Isku day inaad gasho ama isticmaal iimayl kale."
   },
   "Verify": {
     "invalidLink": "Xidhiidhka xaqiijintu waa khaldan yahay",

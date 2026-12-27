@@ -25,7 +25,7 @@ const response = await fetch(url, {
                 name
                 variants { sku currencyCode priceWithTax stockLevel options { name } }
             }
-            search(input: { term: "Hodan", collectionSlug: "abayas", take: 100, groupByProduct: false }) {
+            search(input: { term: "Crepe", collectionSlug: "abayas", take: 100, groupByProduct: false }) {
                 items {
                     sku currencyCode
                     priceWithTax {
@@ -43,7 +43,7 @@ assert.ok(!errors?.length, 'Shop API returned GraphQL errors. Check the query an
 assert.equal(data.activeChannel.code, '__default_channel__');
 assert.equal(data.activeChannel.defaultCurrencyCode, 'USD');
 assert.ok(data.activeChannel.availableCurrencyCodes.includes('USD'));
-assert.equal(data.product?.name, 'Hodan Crepe Abaya');
+assert.equal(data.product?.name, 'Classic Crepe Abaya');
 const matches = data.product.variants.filter(item => item.sku === sku);
 assert.equal(matches.length, 1, 'Expected one matching variant');
 const [variant] = matches;

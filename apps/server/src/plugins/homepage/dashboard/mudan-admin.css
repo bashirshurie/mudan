@@ -16,7 +16,7 @@
     white-space: nowrap;
 }
 @media (max-width: 1100px) {
-    .mudan-toolbar-mark { display: none; }
+    .mudan-toolbar-mark { font-size: .87rem; }
 }
 .mudan-welcome { text-align: center; }
 .mudan-welcome h1 { font-size: 1.5rem; font-weight: 600; line-height: 1.35; letter-spacing: -.025em; }
@@ -41,3 +41,129 @@
 .mudan-daily strong { font-weight: 500; font-variant-numeric: tabular-nums; }
 .mudan-daily strong[data-empty=true] { color: var(--destructive); }
 .mudan-daily :focus-visible { outline: 2px solid var(--ring); outline-offset: -1px; }
+
+/* Keep the native sidebar, theme switch, and account menu. */
+:root:has(.mudan-toolbar-mark, .mudan-welcome) {
+    --color-brand: var(--primary);
+    --sidebar-primary: var(--primary);
+    --sidebar-accent: color-mix(in srgb, var(--primary) 9%, var(--card));
+    --sidebar-accent-foreground: var(--primary);
+}
+:root:not(.dark):has(.mudan-toolbar-mark, .mudan-welcome) {
+    --background: #faf8f6;
+    --sidebar: #fffefd;
+    --foreground: #2f2226;
+    --border: #e6deda;
+    --muted-foreground: #706268;
+}
+[data-sidebar] [data-active=true] { color: var(--primary); }
+[data-slot=card]:has(.mudan-welcome) {
+    border-top: 4px solid var(--primary);
+    border-radius: 1rem;
+    box-shadow: 0 1.5rem 4rem #5214270e;
+    padding: 2rem .5rem;
+}
+.mudan-welcome h1 { color: var(--primary); }
+.mudan-admin-mark:not(.mudan-toolbar-mark) { font-size: 2.7rem; }
+.mudan-toolbar-mark { border-inline-end: 1px solid var(--border); padding-inline-end: 1rem; }
+:is(.mudan-home,.mudan-metrics,.mudan-queues,.mudan-gallery) button { cursor: pointer; }
+:is(.mudan-home,.mudan-metrics,.mudan-queues,.mudan-gallery) button:disabled { cursor: default; opacity: .5; }
+:is(.mudan-home,.mudan-metrics,.mudan-queues,.mudan-gallery) :focus-visible {
+    outline: 2px solid var(--primary); outline-offset: 2px;
+}
+.mudan-metrics {
+    display: flex; height: 100%; flex-direction: column; gap: 1rem;
+    contain: size; container-type: inline-size; overflow: auto; font-variant-numeric: tabular-nums;
+    padding: .25rem;
+}
+.mudan-metric-tabs, .mudan-steps, .mudan-queue-tabs {
+    display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .85rem;
+}
+.mudan-metric-tabs button, .mudan-queue-tabs button, .mudan-steps > div {
+    border: 1px solid var(--border); border-radius: .8rem; padding: 1rem 1.15rem;
+    font-weight: 500; font-size: .87rem; background: var(--card); text-align: start;
+}
+.mudan-metric-tabs strong, .mudan-queue-tabs strong {
+    display: block; margin-top: .3rem; font-size: clamp(1.25rem, 3cqi, 2rem);
+    line-height: 1.25; letter-spacing: -.035em; color: var(--primary); overflow-wrap: anywhere;
+}
+:is(.mudan-metric-tabs,.mudan-queue-tabs) button:hover { border-color: var(--primary); }
+:is(.mudan-metric-tabs,.mudan-queue-tabs,.mudan-preview-head) button[aria-pressed=true] {
+    color: var(--primary-foreground); background: var(--primary); border-color: var(--primary);
+}
+button[aria-pressed=true] strong { color: inherit; }
+.mudan-trend { flex: 1; min-height: 10rem; font-size: .78rem; }
+.mudan-trend .recharts-cartesian-axis-tick-value { fill: var(--muted-foreground); }
+.mudan-metrics details { font-size: .8rem; line-height: 1.8; }
+.mudan-metrics summary { cursor: pointer; color: var(--primary); font-weight: 500; }
+@container (max-width: 520px) {
+    .mudan-metric-tabs { grid-template-columns: 1fr; gap: .4rem; }
+    .mudan-metric-tabs button { display: flex; justify-content: space-between; align-items: center; padding: .6rem; }
+    .mudan-metric-tabs strong { font-size: 1rem; margin: 0; }
+}
+.mudan-steps strong, .mudan-note strong, .mudan-overline, .mudan-gallery strong {
+    font-weight: 600; color: var(--primary);
+}
+.mudan-steps p, .mudan-note p, .mudan-gallery p, .mudan-queues p, .mudan-home p {
+    font-size: .82rem; color: var(--muted-foreground); line-height: 1.5; font-weight: 400; margin-top: .22rem;
+}
+.mudan-steps > div { border-top: 3px solid var(--primary); }
+.mudan-note { padding-inline-start: 1rem; border-inline-start: 3px solid var(--primary); font-size: .925rem; }
+.mudan-queues { container-type: inline-size; font-variant-numeric: tabular-nums; }
+.mudan-queue-tabs { grid-template-columns: repeat(4,minmax(0,1fr)); margin-top: .85rem; }
+.mudan-queue-tabs strong { font-size: 1.5rem; }
+.mudan-queue-list { margin-top: .5rem; font-size: .875rem; }
+.mudan-queue-list :is(a,nav) { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; padding: .75rem; }
+.mudan-queue-list a { background: var(--card); border-bottom: 1px solid var(--border); }
+.mudan-queue-list :is(b,button) { color: var(--primary); text-decoration: underline; }
+.mudan-gallery { font-size: .8125rem; }
+.mudan-gallery li { display: flex; align-items: center; gap: .75rem; margin-block: .8rem; flex-wrap: wrap; }
+.mudan-gallery img { height: 6.2rem; width: 4.6rem; object-fit: contain; background: var(--muted); border-radius: .45rem; }
+.mudan-gallery button { display: block; color: var(--primary); padding: .3rem 0; font-weight: 500; }
+.mudan-gallery-buttons { display: flex; align-items: center; gap: .35rem; margin-top: .25rem; }
+.mudan-gallery-buttons button { border: 1px solid var(--border); border-radius: .4rem; padding: .3rem .45rem; }
+.mudan-gallery .mudan-add { width: 100%; border-radius: .5rem; color: var(--primary-foreground); background: var(--primary); padding: .6rem; }
+.mudan-gallery button:hover { text-decoration: underline; }
+.mudan-gallery [role=status] { display: block; margin-top: .35rem; }
+.mudan-home {
+    display: grid; gap: 1.2rem; max-width: 72rem; margin: auto;
+    padding: clamp(.85rem,2vw,2rem); grid-template-columns: minmax(0,1fr);
+}
+.mudan-home :is(section,fieldset,label,select,input) { min-width: 0; }
+.mudan-home :is(header,.mudan-publish,.mudan-preview-head) {
+    display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+}
+.mudan-home header { position: sticky; top: 0; z-index: 2; background: var(--background); padding-block: .7rem; }
+.mudan-home header > div { margin-inline-end: auto; }
+.mudan-home header span { color: var(--primary); font-size: .82rem; }
+.mudan-publish { font-size: .9rem; accent-color: var(--primary); }
+.mudan-publish p { margin: 0 0 0 auto; }
+.mudan-home section {
+    display: grid; grid-template-columns: minmax(0,1fr); gap: 1rem;
+    padding: clamp(.9rem,2vw,1.5rem); border-radius: .85rem; background: var(--card); border: 1px solid var(--border);
+}
+.mudan-home h2 { font-size: 1.08rem; font-weight: 600; }
+.mudan-preview-head { justify-content: space-between; }
+.mudan-home section button { border: 1px solid var(--border); padding: .4rem .65rem; border-radius: .45rem; font-size: .84rem; }
+.mudan-home section button + button { margin-inline-start: .25rem; }
+.mudan-previews { display: grid; grid-template-columns: minmax(0,3.75fr) minmax(12rem,1fr); gap: 1rem; }
+.mudan-art { display: grid; align-content: start; gap: .6rem; font-weight: 500; font-size: .87rem; }
+.mudan-frame {
+    position: relative; aspect-ratio: 3; background: #fdf7ee; color: #511526; container-type: inline-size;
+    overflow: hidden; border-radius: .55rem; text-align: center; font-size: .78rem;
+}
+.mudan-frame img { height: 100%; width: 100%; object-fit: contain; }
+.mudan-frame div { position: absolute; inset: 0 54% 0 2%; display: grid; align-content: center; justify-items: center; gap: 1cqi; font-size: 1.55cqi; overflow-wrap: anywhere; }
+.mudan-frame b { font: 400 4.1cqi/1.1 MudanBodoni,Georgia,serif; }
+.mudan-frame small { letter-spacing: .12em; text-transform: uppercase; }
+.mudan-frame em { color: white; background: #511526; padding: .7em 1.5em; font-style: normal; font-size: .85em; }
+.mudan-frame[data-mobile=true] { aspect-ratio: 4/5; }
+.mudan-frame[data-mobile=true] div { inset: 59.6% 4% 0; font-size: 3.75cqi; gap: 2.3cqi; }
+.mudan-frame[data-mobile=true] b { font-size: 8.2cqi; }
+@media(max-width: 920px) {
+    .mudan-steps, .mudan-previews { grid-template-columns: minmax(0,1fr); gap: .5rem; }
+    .mudan-steps > div { padding: .65rem; border-top-width: 1px; }
+    .mudan-queue-tabs { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; }
+    .mudan-home header { position: static; }
+    .mudan-art:nth-child(2) { width: min(100%,18rem); margin-inline: auto; }
+}

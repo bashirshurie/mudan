@@ -9,11 +9,7 @@ const guide = graphql(`
         shoppingGuide
     }
 `);
-const matches = graphql(`
-    query ShoppingMatches($text: String!) {
-        shoppingMatches(text: $text)
-    }
-`);
+
 const ask = graphql(`
     mutation ShoppingRequest($input: JSON!) {
         askShop(input: $input)
@@ -39,7 +35,6 @@ export type Reply = {
         available: boolean;
     }[];
 };
-type Matches = {ids: string[]; parts: Part[]; sort?: string};
 async function options() {
     return {
         languageCode: await getLocale(),
@@ -49,9 +44,6 @@ async function options() {
 }
 export async function guideData() {
     return (await query(guide, undefined, await options())).data.shoppingGuide as Guide;
-}
-export async function matchData(text: string) {
-    return (await query(matches, {text}, await options())).data.shoppingMatches as Matches | null;
 }
 export async function submitShopping(input: Record<string, unknown>) {
     return (await mutate(ask, {input}, {...(await options()), useAuthToken: true})).data.askShop as Reply;

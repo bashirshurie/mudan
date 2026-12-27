@@ -17,11 +17,16 @@ export default defineConfig({
     plugins: [
         branded && {
             name: 'mudan-store-icon',
-            transformIndexHtml() {
+            transformIndexHtml(html) {
                 const svg = readFileSync(favicon).toString('base64');
-                return [{ tag: 'link', attrs: {
+                return {
+                    html: html.replace(/<link rel="icon"[^>]*>/g, '')
+                        .replace('Vendure Admin Dashboard', 'MUDAN store administration')
+                        .replace('<head>', '<head><title>MUDAN</title>'),
+                    tags: [{ tag: 'link', attrs: {
                     rel: 'icon', type: 'image/svg+xml', sizes: 'any', href: 'data:image/svg+xml;base64,' + svg,
-                }, injectTo: 'head' as const }];
+                }, injectTo: 'head' as const }],
+                };
             },
         },
         vendureDashboardPlugin({

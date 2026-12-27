@@ -36,7 +36,7 @@ function Links() {
     const path = usePathname();
     const {collections, open} = useNavigation();
     return <>
-        <Link href="/search" aria-current={path === '/' || path === '/search' ? 'page' : undefined}>{t('all')}</Link>
+        <Link prefetch={false} href="/search" aria-current={path === '/' || path === '/search' ? 'page' : undefined}>{t('all')}</Link>
         {collections.map(c => <Link key={c.id} href={'/collection/' + c.slug}
             aria-current={path === '/collection/' + c.slug ? 'page' : undefined}>{c.name}</Link>)}
         <button onClick={() => open('story')}>{t('story')}</button>
@@ -72,9 +72,14 @@ export function Navigation({children, collections}: {children: ReactNode; collec
                         return;
                     }
                     close();
-                    router.push(term ? '/search?q=' + encodeURIComponent(term) : '/search');
+                    const current = new URL(location.href);
+                    const next = current.pathname.endsWith('/search') ? current.searchParams : new URLSearchParams();
+                    next.delete('page');
+                    if (term) next.set('q', term);
+                    else next.delete('q');
+                    router.push(next.size ? '/search?' + next : '/search');
                 }}>
-                    <input type="search" name="q" maxLength={240} autoComplete="off" onInput={e => e.currentTarget.setCustomValidity('')}
+                    <input type="search" name="q" defaultValue={new URLSearchParams(window.location.search).get('q') ?? ''} maxLength={240} autoComplete="off" onInput={e => e.currentTarget.setCustomValidity('')}
                         ref={node => {node?.focus();}} placeholder={t('placeholder')} aria-label={t('products')}/>
                     <button className="iconbtn" aria-label={t('search')}><Icon name="search"/></button>
                 </form>}
@@ -83,7 +88,7 @@ export function Navigation({children, collections}: {children: ReactNode; collec
                     <p className="overline">MUDAN</p>
                     <p>{t('about')}</p>
                     <p>{t('project')}</p>
-                    <Link className="primary" href="/search">{t('all')}</Link>
+                    <Link className="primary" prefetch={false} href="/search">{t('all')}</Link>
                 </>}
                 {drawer === 'privacy' && <>
                     <p>{t('storage')}</p>

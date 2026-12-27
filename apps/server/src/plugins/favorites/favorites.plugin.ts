@@ -1,3 +1,4 @@
+import { isPrivateSession } from '../demo/registration.plugin';
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import {
     Allow, Ctx, Customer, ForbiddenError, ID, Permission, PluginCommonModule, ProductService,
@@ -24,8 +25,8 @@ class FavoritesResolver {
     private async owner(ctx: RequestContext, lock = false): Promise<ID> {
         if (!ctx.activeUserId || ctx.apiType !== 'shop' || ctx.session?.apiType !== 'shop') throw new ForbiddenError();
         const query = this.db.getRepository(ctx, Customer).createQueryBuilder('customer')
-            .innerJoin('customer.user', 'shopper', 'shopper.id = :id AND shopper.verified = true',
-                { id: ctx.activeUserId })
+            .innerJoin('customer.user', 'shopper', 'shopper.id = :id AND (shopper.verified = true OR :local)',
+                { id: ctx.activeUserId, local: isPrivateSession(ctx) })
             .innerJoin('customer.channels', 'channel', 'channel.id = :channel', { channel: ctx.channelId })
             .where('customer.deletedAt IS NULL AND shopper.deletedAt IS NULL')
             .select('customer.id');

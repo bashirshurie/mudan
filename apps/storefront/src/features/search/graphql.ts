@@ -8,11 +8,8 @@ export const FacetsQuery = graphql(`
     }
 `);
 
-export const VariantSearch = graphql(`
-    query CatalogSearch($input: SearchInput!) {
-        search(input: $input) {
-            totalItems
-            items { productVariantId productId facetValueIds }
-        }
+export const CatalogQuery = graphql(`
+    query CatalogPage($input: JSON!) {
+        catalogPage(input: $input)
     }
 `);

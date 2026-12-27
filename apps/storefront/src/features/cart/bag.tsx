@@ -96,7 +96,7 @@ export function Bag({close, added}: {close?: () => void; added?: boolean}) {
     if (order === undefined) return <Retry message={t('missing')}/>;
     if (!order?.lines.length) return <div className="empty">
         <Icon name="bag"/><h3>{t('empty')}</h3><p>{t('explore')}</p>
-        <Link className="primary" href="/search" onClick={close}>{t('shop')}</Link>
+        <Link className="primary" prefetch={false} href="/search" onClick={close}>{t('shop')}</Link>
     </div>;
     const price = (value: number) => <Price value={value} currencyCode={order.currencyCode}/>;
     return <>
@@ -113,7 +113,7 @@ export function Bag({close, added}: {close?: () => void; added?: boolean}) {
                     </Link>
                     <div className="line-info">
                         <div className="row"><strong>{product.name}</strong><span>{price(line.linePriceWithTax)}</span></div>
-                        <small>{ordered.map(o => o.name).join(' · ')} · {price(line.unitPriceWithTax)} {t(t('each'))}</small>
+                        <small>{ordered.map(o => o.name).join(' · ')} · {price(line.unitPriceWithTax)} {t('each')}</small>
                         <small>{variant.sku}</small>
                         {!variant.featuredAsset && product.customFields?.shownColor && <small>{t('shown',{color:
                             product.optionGroups.flatMap(g => g.options).find(o => o.code === product.customFields?.shownColor?.toLowerCase())?.name ?? product.customFields.shownColor})}</small>}

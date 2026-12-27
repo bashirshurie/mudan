@@ -24,6 +24,36 @@ export function Sales({ data, money, currency }: { data: Report['sales']; money:
         paid: 'Settled payments', refunded: 'Settled refunds', net: 'Net collected' };
     const rows = data.trend.map(t => ({ day: t.day, placed: Number(t.value), net: Number(t.net) }));
     return <>
+        <div className="mudan-kpis" aria-label="Sales summary">
+            {(['orders','value','average','net'] as const).map(k => <div key={k}>
+                <span>{k === 'net' ? 'Simulated net collected' : labels[k]}</span>
+                <strong>{k === 'orders' ? current[k] : money(current[k])}</strong>
+                <small>Previous · {k === 'orders' ? previous[k] : money(previous[k])}</small>
+            </div>)}
+        </div>
+        <section>
+            <div className="br-line"><h2>Value by placement date</h2>
+                <div className="br-key"><span>Placed value</span><span>Net collected</span></div></div>
+            <div role="img" aria-label={`Daily placed value and net collected in ${currency}. Values in the table below.`}>
+                <ResponsiveContainer width="100%" height={265}>
+                    <LineChart data={rows} margin={{ top: 14, right: 26, bottom: 22, left: 14 }}>
+                        <CartesianGrid vertical={false} strokeDasharray="3 4" stroke="var(--border)" />
+                        <XAxis dataKey="day" minTickGap={32} tickMargin={7} tickFormatter={v => v.slice(5)}
+                            label={{ value: 'Placement date (MM-DD)', position: 'bottom', fill: 'currentColor' }} />
+                        <YAxis width={88} axisLine={false} tickLine={false} tickFormatter={money}
+                            label={{ value: currency, angle: -90, position: 'insideLeft', fill: 'currentColor' }} />
+                        <Tooltip formatter={v => money(Number(v))} contentStyle={{ background: 'var(--card)', borderColor: 'var(--border)' }} />
+                        <Line dataKey="placed" name="Placed value" stroke="var(--primary)" dot={rows.length <= 10} strokeWidth={3} isAnimationActive={false} />
+                        <Line dataKey="net" name="Net collected" stroke="var(--br-teal)" strokeDasharray="6 4" dot={rows.length <= 10} strokeWidth={2} isAnimationActive={false} />
+                    </LineChart>
+                </ResponsiveContainer>
+            </div>
+            <details><summary>Daily values</summary>
+                <Table title="Daily sales" headings={['Placement date', 'Placed value', 'Net collected']}>
+                    {rows.map(t => <tr key={t.day}><th scope="row">{t.day}</th><td>{money(t.placed)}</td><td>{money(t.net)}</td></tr>)}
+                </Table>
+            </details>
+        </section>
         <section>
             <h2>Orders placed in this period · payment status now</h2>
             {!current.orders && !Number(current.paid) && !Number(current.refunded) &&
@@ -37,29 +67,6 @@ export function Sales({ data, money, currency }: { data: Report['sales']; money:
                 })}
             </Table>
             <p>Later collections and refunds can revise this period. Cancelled orders retain their payment balance.</p>
-        </section>
-        <section>
-            <div className="br-line"><h2>Value by placement date</h2>
-                <div className="br-key"><span>Placed value</span><span>Net collected</span></div></div>
-            <div role="img" aria-label={`Daily placed value and net collected in ${currency}. Values in the table below.`}>
-                <ResponsiveContainer width="100%" height={240}>
-                    <LineChart data={rows} margin={{ top: 14, right: 26, bottom: 22, left: 14 }}>
-                        <CartesianGrid vertical={false} stroke="var(--border)" />
-                        <XAxis dataKey="day" minTickGap={22} tickFormatter={v => v.slice(5)}
-                            label={{ value: 'Placement date (MM-DD)', position: 'bottom', fill: 'currentColor' }} />
-                        <YAxis width={94} tickFormatter={money}
-                            label={{ value: currency, angle: -90, position: 'insideLeft', fill: 'currentColor' }} />
-                        <Tooltip formatter={v => money(Number(v))} contentStyle={{ background: 'var(--card)', borderColor: 'var(--border)' }} />
-                        <Line dataKey="placed" name="Placed value" stroke="var(--primary)" dot={rows.length < 10} strokeWidth={3} isAnimationActive={false} />
-                        <Line dataKey="net" name="Net collected" stroke="var(--br-teal)" strokeDasharray="6 4" dot={rows.length < 10} strokeWidth={2} isAnimationActive={false} />
-                    </LineChart>
-                </ResponsiveContainer>
-            </div>
-            <details><summary>Daily values</summary>
-                <Table title="Daily sales" headings={['Placement date', 'Placed value', 'Net collected']}>
-                    {rows.map(t => <tr key={t.day}><th scope="row">{t.day}</th><td>{money(t.placed)}</td><td>{money(t.net)}</td></tr>)}
-                </Table>
-            </details>
         </section>
         <details><summary>How to read sales</summary>
             <p>Each inactive, placed Regular or Aggregate order counts once. Drafts, seller children and cancelled orders are excluded.

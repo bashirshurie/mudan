@@ -1,0 +1,22 @@
+name: Private checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  source:
+    if: github.event.repository.private
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run catalog:test
+      - run: npm run check-types -w server
+      - run: npx --no-install tsc --noEmit -p apps/server/tsconfig.dashboard.json
+      - run: npm run check-types -w storefront
+      - run: npm run lint -w storefront
+      - run: npm audit --omit=dev --audit-level=high

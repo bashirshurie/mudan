@@ -62,11 +62,11 @@ export function Panel({title, children, close, detail = false}: {
     </div>;
 }
 
-export function Photo({src, alt, className}: {src?: string | null; alt: string; className?: string}) {
+export function Photo({src, alt, className, eager}: {eager?: boolean; src?: string | null; alt: string; className?: string}) {
     const t = useTranslations('Controls');
     const [broken, setBroken] = useState('');
     if (!src || broken === src) return <span className="missing" role="img" aria-label={alt}>{t('missing')}</span>;
-    return <Image src={src} unoptimized width={557} height={697} alt={alt} className={className}
+    return <Image src={src} loading={eager ? 'eager' : 'lazy'} unoptimized width={557} height={697} alt={alt} className={className}
         onError={() => setBroken(src)}/>;
 }
 

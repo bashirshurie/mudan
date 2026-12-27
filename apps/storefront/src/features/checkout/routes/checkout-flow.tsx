@@ -108,7 +108,7 @@ export default function CheckoutFlow({order, addresses, shippingMethods, payment
         const id = 'checkout-' + key;
         return <div key={key} className="checkout-field">
             <label htmlFor={id}>{label}</label>
-            <input id={id} name={key} aria-invalid={issue ? true : undefined}
+            <input id={id} name={key} placeholder={{firstName: 'Ali', lastName: 'Ahmed', email: 'ali@example.com', street: locale === 'so' ? 'Wadada Maka Al-Mukarama, Muqdisho' : 'Maka Al-Mukarama Road, Mogadishu'}[key]} aria-invalid={issue ? true : undefined}
                 aria-describedby={issue ? id + '-error' : undefined} required type={key === 'email' ? 'email' : 'text'}
                 readOnly={!!customer && key === 'email'} value={contact[key]}
                 maxLength={key === 'email' ? 180 : key === 'street' ? 160 : 60}
@@ -138,11 +138,6 @@ export default function CheckoutFlow({order, addresses, shippingMethods, payment
                         <div><Link className="link" href="/sign-in?redirectTo=/checkout">{d('signIn')}</Link>
                             {' · '}<Link className="link" href="/register?redirectTo=/checkout">{d('createAccount')}</Link></div>
                     </div>}
-                    <button type="button" className="link" onClick={() => setContact({
-                        firstName: customer?.firstName || 'Demo', lastName: customer?.lastName || 'Student',
-                        email: customer?.emailAddress || 'guest-' + order.code.toLowerCase() + '@example.invalid',
-                        street: 'Demo Campus, Gate 4',
-                    })}>{d('sample')}</button>
                     {Object.keys(issues).length > 0 &&
                         <p role="alert" className="validation-summary">{t('checkFields')}</p>}
                     <div className="contact-fields">

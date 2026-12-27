@@ -15,7 +15,7 @@
     "emailAddressLabel": "Email Address",
     "firstNameLabel": "First Name",
     "lastNameLabel": "Last Name",
-    "phoneNumberLabel": "Sample phone (optional)",
+    "phoneNumberLabel": "Phone number (optional)",
     "passwordLabel": "Password",
     "confirmPasswordLabel": "Confirm Password",
     "passwordMinLength": "Password must be at least 8 characters",
@@ -24,7 +24,7 @@
     "signInLink": "Sign in",
     "welcomeBack": "Welcome back. Sign in to access your orders, manage your account, and keep shopping.",
     "enterCredentials": "Enter your credentials to access your account",
-    "joinUs": "Join us today. Create your account to enjoy faster checkout, order tracking, and exclusive offers.",
+    "joinUs": "Save your favourite styles and review your orders in one place.",
     "signUpMessage": "Sign up to start shopping with us",
     "featureFast": "Fast",
     "featureCheckout": "Checkout",
@@ -51,7 +51,11 @@
     "resettingPassword": "Resetting password...",
     "saveNotice": "Sign in or verify your account in this tab within ten minutes to save your item.",
     "tryAgain": "Please try again.",
-    "saveAgain": "After signing in, tap the heart again to save this item."
+    "saveAgain": "After signing in, tap the heart again to save this item.",
+    "phoneInvalid": "Enter up to 40 digits (0–9) without spaces or punctuation.",
+    "nameRequired": "Enter a name of up to 60 characters.",
+    "passwordMaxLength": "Use up to 128 characters.",
+    "emailUnavailable": "We couldn’t create an account with this email. Try signing in or use another address."
   },
   "Verify": {
     "invalidLink": "Invalid Verification Link",

@@ -3,6 +3,13 @@
     grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
     gap: .6rem;
 }
+.mudan-care .care-summary:first-child > div {
+    border-radius: .65rem;
+    padding: .85rem;
+    background: color-mix(in srgb, var(--primary) 5%, var(--card));
+    overflow-wrap: anywhere;
+}
+.mudan-care .care-summary strong { margin-block: .25rem; color: var(--primary); }
 .mudan-care :is(small, strong) { display: block; }
 .mudan-care small { color: var(--muted-foreground); font-size: .78rem; }
 .mudan-care strong { font-size: 1rem; }

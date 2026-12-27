@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useRef, useState, useSyncExternalStore} from 'react';
 import {useTranslations} from 'next-intl';
 import {useSearchParams} from 'next/navigation';
 import {MessageCircle, ArrowUp, RotateCcw, Search} from 'lucide-react';
@@ -33,16 +33,35 @@ function Status({reason}: {reason: string}) {
     return <small className="guide-status">{t(code)}</small>;
 }
 
-function Privacy({enabled, share, set}: {enabled: boolean; share: boolean; set: (value: boolean) => void}) {
+const changeEvent = 'mudan-privacy';
+function consent(allow: boolean) {
+    try {
+        if (allow) sessionStorage.setItem(changeEvent, 'allowed');
+        else sessionStorage.removeItem(changeEvent);
+    } catch { /* Storage is optional. The default is local only. */ }
+    window.dispatchEvent(new Event(changeEvent));
+}
+function preference() {
+    try { return sessionStorage.getItem(changeEvent) === 'allowed'; } catch { return false; }
+}
+function subscribe(listener: () => void) {
+    window.addEventListener(changeEvent, listener);
+    return () => window.removeEventListener(changeEvent, listener);
+}
+function useSharing() {
+    return useSyncExternalStore(subscribe, preference, () => false);
+}
+function Privacy({enabled, share}: {enabled: boolean; share: boolean}) {
     const t = useTranslations('Assistant');
     return enabled ? (
-        <label className="guide-consent">
-            <input type="checkbox" checked={share} onChange={(e) => set(e.target.checked)} />
-            <span>{t('consent')}</span>
-        </label>
-    ) : (
-        <Status reason="local" />
-    );
+        <details className="guide-consent">
+            <summary>{t('privacy')} · {share ? 'Gemini' : t('local')}</summary>
+            <p>{t('consent')}</p>
+            <button type="button" className="link" onClick={() => consent(!share)}>
+                {t(share ? 'revoke' : 'allow')}
+            </button>
+        </details>
+    ) : <Status reason="local" />;
 }
 
 function useSessionReset(clear: () => void) {
@@ -55,22 +74,64 @@ function useSessionReset(clear: () => void) {
         const end = () => reset.current();
         channel?.addEventListener('message', end);
         window.addEventListener('mudan-session', end);
-        window.addEventListener('pagehide', end);
+        window.addEventListener('pageshow', restore);
+        function restore(event: PageTransitionEvent) { if (event.persisted) end(); }
         return () => {
             channel?.removeEventListener('message', end);
             window.removeEventListener('mudan-session', end);
-            window.removeEventListener('pagehide', end);
+            window.removeEventListener('pageshow', restore);
         };
     }, []);
+}
+
+// Keep the normal corner position as a stable reference when a purchase action scrolls past.
+function useLauncherPosition(path: string, enabled: boolean) {
+    const anchor = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const corner = anchor.current;
+        if (!corner || !enabled) return;
+        const position = () => {
+            const box = corner.getBoundingClientRect();
+            let lift = 0;
+            const actions = document.querySelectorAll('.purchase, .favorite-item .primary, .hero .primary, .guide-searchline button, .bar-tools');
+            // Work upwards so clearing one row cannot cover the row above it.
+            for (const action of Array.from(actions).reverse()) {
+                const rect = action.getBoundingClientRect();
+                if (rect.right > box.left && rect.left < box.right && rect.bottom > box.top - lift && rect.top < box.bottom - lift) {
+                    lift = box.bottom - rect.top + 10;
+                }
+            }
+            let inset = 0;
+            for (const heart of document.querySelectorAll('.wish')) {
+                const rect = heart.getBoundingClientRect();
+                if (rect.right > box.left - 4 && rect.left < box.right && rect.bottom > box.top - lift - 4 && rect.top < box.bottom - lift + 4) {
+                    inset = box.right - rect.left + 10;
+                }
+            }
+            corner.style.setProperty('--lift', lift + 'px');
+            corner.style.setProperty('--inset', inset + 'px');
+        };
+        const observer = new ResizeObserver(position);
+        observer.observe(document.body);
+        window.addEventListener('scroll', position, {passive: true});
+        window.addEventListener('resize', position);
+        return () => {
+            observer.disconnect();
+            window.removeEventListener('scroll', position);
+            window.removeEventListener('resize', position);
+        };
+    }, [path, enabled]);
+    return anchor;
 }
 
 export function Assistant({guide}: {guide: Guide}) {
     const t = useTranslations('Assistant');
     const path = usePathname();
+    const anchor = useLauncherPosition(path, guide.assistant);
     const [open, show] = useState(false);
     const [turns, set] = useState<Turn[]>([]);
     const [value, change] = useState('');
-    const [share, consent] = useState(false);
+    const share = useSharing();
     const [pending, wait] = useState('');
     const last = useRef<HTMLDivElement>(null);
     const input = useRef<HTMLInputElement>(null);
@@ -102,21 +163,26 @@ export function Assistant({guide}: {guide: Guide}) {
         wait(question);
         change('');
         const previous = [...turns].reverse().find((turn) => turn.reply.previous)?.reply.previous;
-        const reply = await ask('chat', question, share, previous);
+        const reply = await ask('chat', question, guide.external && share && preference(), previous);
         if (generation.current !== ticket) return;
         set((list) => [...list.slice(-5), {question, reply}]);
         wait('');
     }
     return (
-        <div className="mudan guide-launch">
-            <button className="guide-open" onClick={() => show(true)} aria-haspopup="dialog">
-                <MessageCircle size={17} />
-                {t('open')}
+        <div className="mudan guide-launch" ref={anchor}>
+            <button type="button" className="guide-open" aria-label={t('open')} aria-haspopup="dialog"
+                aria-expanded={open} onClick={event => {
+                    // Panel restores the previously focused element, including on touch browsers.
+                    event.currentTarget.focus({preventScroll: true});
+                    show(true);
+                }}>
+                <MessageCircle aria-hidden="true" />
+                <span aria-hidden="true">{t('open')}</span>
             </button>
             {open && (
                 <Panel close={() => show(false)} title={t('title')}>
                     <div className="guide-top">
-                        <Privacy enabled={guide.external} share={share} set={consent} />
+                        <Privacy enabled={guide.external} share={share} />
                         <button className="guide-reset" onClick={reset}>
                             <RotateCcw size={15} />
                             {t('reset')}
@@ -206,38 +272,52 @@ export function Assistant({guide}: {guide: Guide}) {
 
 export function IntelligentSearch({external}: {external: boolean}) {
     const t = useTranslations('Assistant');
-    const [text, change] = useState('');
-    const [share, consent] = useState(false);
+    const params = useSearchParams();
+    const term = params.get('q') ?? '';
+    const [text, change] = useState(term);
+    const share = useSharing();
     const [pending, wait] = useState(false);
     const [reply, set] = useState<Reply>();
-    const params = useSearchParams();
     const router = useRouter();
     const generation = useRef(0);
     useSessionReset(() => {
         ++generation.current;
-        change('');
+        change(term);
         consent(false);
         wait(false);
         set(undefined);
     });
+    useEffect(() => {
+        ++generation.current;
+        wait(false);
+        change(term);
+    }, [term]);
     async function submit() {
-        if (!text.trim() || pending) return;
+        const raw = text.trim();
+        if (pending) return;
+        if (/@|https?:|www\.|\d(?:[\s()+-]*\d){6,}|\b(password|token|secret|api[_ -]?key|order number)\b/i.test(raw)) {
+            set({reason: 'private'});
+            return;
+        }
         const ticket = ++generation.current;
         wait(true);
         set(undefined);
-        // Native sorting overrides smart ordering. Native facets can narrow the result to one style.
-        const constrained = ['sort', 'facets', 'category', 'color', 'size', 'price'].some((key) => params.has(key));
-        const answer = await ask('search', text.trim(), share && !constrained);
+        const constrained = ['sort','facets','category','color','size','price'].some(key => params.has(key));
+        const answer: Reply = raw && external && share && preference() && !constrained
+            ? await ask('search', raw, true) : {reason: 'local'};
         if (ticket !== generation.current) return;
         wait(false);
         set(answer);
-        if (answer.query) {
-            change('');
-            const url = new URLSearchParams(params);
-            url.set('q', answer.query);
-            url.delete('page');
-            router.push('/search?' + url, {scroll: false});
+        const url = new URLSearchParams(params);
+        if (raw) url.set('q', raw);
+        else url.delete('q');
+        // Keep exactly what the shopper typed, including when Gemini supplied a sort.
+        if (answer.reason === 'live') {
+            const sort = answer.parts?.find(p => p.key === 'sort')?.query;
+            if (sort) url.set('sort', sort === 'cheapest' ? 'price-asc' : sort === 'premium' ? 'price-desc' : 'newest');
         }
+        url.delete('page');
+        router.push('/search' + (url.size ? '?' + url : ''), {scroll: false});
     }
     return (
         <form
@@ -263,10 +343,10 @@ export function IntelligentSearch({external}: {external: boolean}) {
                     <option value={t('example')} />
                     <option value={t('another')} />
                 </datalist>
-                <button disabled={pending || !text.trim()}>{pending ? t('loading') : t('smart')}</button>
+                <button disabled={pending || (!text.trim() && !term)}>{pending ? t('loading') : t('smart')}</button>
             </div>
             <div role="status">
-                {external && <Privacy enabled share={share} set={consent} />}
+                {external && <Privacy enabled share={share} />}
                 {reply ? (
                     <>
                         <Status reason={reply.reason} /> {reply.answer}

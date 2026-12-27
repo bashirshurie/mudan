@@ -1,14 +1,26 @@
-# MUDAN | Phase 08
+# MUDAN | Bilingual fashion commerce
 
-MUDAN is a local English and Somali storefront with a Vendure backend and a Next.js frontend. The Dashboard manages products and the homepage. Payments are simulated and development mail is delivered to files. No deployment is configured.
+MUDAN is a local English and Somali storefront with a Vendure backend and a Next.js frontend. The Dashboard manages products and the homepage. Payments are simulated and development mail is delivered to files. Public deployment remains blocked.
+
+## University submission
+
+Start with the [project report and diagrams](docs/report.md), [ten-minute demonstration](docs/presentation.md) and [deployment review](docs/deployment.md). The submission archive includes the final verification record and screenshot examples under review/. The runnable Windows installation depends on a separately provisioned, pinned database. Private records and credentials are excluded.
+
+## Dashboard demonstration
+
+Use the [Phase 09.2 walkthrough](docs/phase09-2.md) for sign-in, catalog editing, homepage previews, simulated orders and customer care. See [local development](docs/local-development.md) for the installed runtime and checks.
 
 ## Shopping assistant and intelligent search
 
 Choose **Ask MUDAN** on the [English](http://127.0.0.1:3001/en) or [Somali](http://127.0.0.1:3001/so) storefront. Try [a black abaya in M under $70](http://127.0.0.1:3001/en/search?q=black+abaya+size+M+under+%2470), then remove a filter. The assistant checks live variants and public policies locally. Use [Marketing → AI & Search](http://127.0.0.1:3000/dashboard/ai-search) for bilingual messages, synonyms, feature switches and usage.
 
-The consolidated installation offers **Gemini 3.5 Flash-Lite** on the Free Tier. Shoppers can opt in to preference interpretation in chat or smart search. The checkbox starts unchecked. Vendure selects variants and calculates prices locally, including when the provider is offline or limited. The shared caps are 5 attempts per minute and 40 per rolling 24 hours.
+The consolidated installation offers **Gemini 3.5 Flash-Lite** on the Free Tier. Shoppers can opt in to preference interpretation in chat or smart search. Open Privacy to opt in for the current tab or revoke access. Local mode is the default. Vendure selects variants and calculates prices locally, including when the provider is offline or limited. The shared caps are 5 attempts per minute and 40 per rolling 24 hours.
 
 New installations start with Gemini disabled. Keep the key in the private server environment and use only a verified project with no linked billing account. See the [AI and search guide](docs/ai-search.md) and [Phase 08 verification report](docs/phase08-verification.md).
+
+## Storefront review
+
+See the [Phase 09.1 guide](docs/phase09-1.md) for the local registration option, bilingual catalog changes, review checks and recovery steps.
 
 ## Search and sharing
 

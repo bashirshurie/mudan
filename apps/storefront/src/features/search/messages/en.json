@@ -13,7 +13,7 @@
     "local": "Local only · MUDAN catalog",
     "live": "Gemini interpreted your preference · MUDAN catalog",
     "notice": "Keep personal and payment details out of chat.",
-    "consent": "Use Gemini for shopping preferences. Google may use these signals to improve its services. Leave unchecked for local only.",
+    "consent": "For complex preferences, Google Gemini receives only the language and a preset phrase. Google may use these to improve its services. You can turn this off at any time.",
     "private": "Kept local · Try a short shopping request.",
     "limit": "Gemini paused · Using local results.",
     "fallback": "Gemini unavailable · Using local results.",
@@ -21,7 +21,10 @@
     "disabled": "This tool is off. Use the store search.",
     "smart": "Smart search",
     "example": "Black abaya under $70 in size M",
-    "another": "Available jackets under $60"
+    "another": "Available jackets under $60",
+    "privacy": "Privacy",
+    "allow": "Allow for this tab",
+    "revoke": "Turn off Gemini"
   },
   "Sort": {
     "nameAsc": "Name: A to Z",
@@ -72,6 +75,10 @@
     "try": "Try another search or clear your filters.",
     "previous": "Previous",
     "next": "Next",
-    "page": "Page {page} of {pages}"
+    "page": "Page {page} of {pages}",
+    "apply": "Apply filters",
+    "more": "Load more",
+    "visible": "Showing {shown} of {total} products",
+    "loadError": "Could not load more products. Please try again."
   }
 }

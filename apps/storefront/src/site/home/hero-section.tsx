@@ -56,13 +56,13 @@ export async function HeroSection({searchParams}: Pick<PageProps<'/[locale]'>, '
                 <h1>{banner.title}</h1>
                 <p className="lead">{banner.tagline}</p>
                 <div className="hero-actions">
-                    <Link className="primary" href={banner.target}>{banner.actionLabel}</Link>
+                    <Link className="primary" prefetch={false} href={banner.target}>{banner.actionLabel}</Link>
                     {look}
                 </div>
             </div>
         </section> : <div className="wrap no-banner"><h1>MUDAN</h1>{look}</div>}
         {home?.featured.length ? <FeaturedProducts ids={home.featured.map(p => p.id)}
             heading={home.featuredHeading} params={await searchParams}/> :
-            <div className="empty"><Link className="primary" href="/search">{locale === 'so' ? 'Dhammaan dharka' : 'Shop All'}</Link></div>}
+            <div className="empty"><Link className="primary" prefetch={false} href="/search">{locale === 'so' ? 'Dhammaan dharka' : 'Shop All'}</Link></div>}
     </main>;
 }

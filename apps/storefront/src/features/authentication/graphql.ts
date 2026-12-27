@@ -1,5 +1,7 @@
 import {graphql} from '@/platform/vendure/graphql';
 
+export const LoginSession = graphql(`query LoginSession { activeCustomer { id } }`);
+
 export const LoginMutation = graphql(`
     mutation Login($username: String!, $password: String!) {
         login(username: $username, password: $password) {
@@ -85,6 +87,23 @@ export const ResetPasswordMutation = graphql(`
                 errorCode
                 message
             }
+        }
+    }
+`);
+
+export const PrivateRegistration = graphql(`query PrivateRegistration { privateCustomerRegistration }`);
+export const DemoCustomer = graphql(`
+    mutation DemoCustomer($input: JSON!) { createDemoCustomer(input: $input) }
+`);
+export const RegistrationSession = graphql(`
+    query RegistrationSession { activeCustomer { id emailAddress } }
+`);
+
+export const PrivateLogin = graphql(`
+    mutation PrivateLogin($input: PrivateCustomerInput!) {
+        authenticate(input: { privateCustomer: $input }) {
+            __typename
+            ... on CurrentUser { id identifier }
         }
     }
 `);

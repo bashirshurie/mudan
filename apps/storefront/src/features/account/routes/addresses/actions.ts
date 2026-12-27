@@ -1,5 +1,6 @@
 'use server';
 
+import {digitsOnly} from '@/platform/phone';
 import {mutate} from '@/platform/vendure/api';
 import {CreateCustomerAddressMutation, UpdateCustomerAddressMutation, DeleteCustomerAddressMutation} from '@/features/account/graphql';
 import {revalidatePath} from 'next/cache';
@@ -22,6 +23,7 @@ interface UpdateAddressInput extends AddressInput {
 }
 
 export async function createAddress(address: AddressInput) {
+    if (!address.phoneNumber || !digitsOnly(address.phoneNumber)) throw Error('Invalid phone');
     const result = await mutate(
         CreateCustomerAddressMutation,
         {input: address},
@@ -39,6 +41,7 @@ export async function createAddress(address: AddressInput) {
 
 export async function updateAddress(address: UpdateAddressInput) {
     const {id, ...input} = address;
+    if (input.phoneNumber !== undefined && (!input.phoneNumber || !digitsOnly(input.phoneNumber))) throw Error('Invalid phone');
 
     const result = await mutate(
         UpdateCustomerAddressMutation,

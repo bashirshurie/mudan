@@ -68,7 +68,7 @@ export async function Receipt({code}: {code: string}) {
                     {cancelled ? state('Cancelled') : payment?.state === 'Settled' ? t('paid') : t('due')}
                 </strong></p>
                 <p className="subtle">{d('policy')}</p>
-                <Link href="/search" className="primary full">{d('more')}</Link>
+                <Link prefetch={false} href="/search" className="primary full">{d('more')}</Link>
             </section>
         </div>
     </article>;

@@ -5,8 +5,9 @@ import {Skeleton} from '@/components/ui/skeleton';
 
 export default function OrdersLoading() {
     const t = useTranslations('Account');
+    const common = useTranslations('Common');
     return (
-        <div>
+        <div aria-busy="true" role="status" aria-label={common('loading')}>
             <h1 className="text-3xl font-bold mb-6">{t('myOrders')}</h1>
 
             <div className="border rounded-lg">

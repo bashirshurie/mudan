@@ -1,5 +1,9 @@
 # MUDAN local development
 
+## Phase 09.2 classroom setup
+
+Use the [Dashboard walkthrough](phase09-2.md) with the existing installation. The changes use the installed Vendure Dashboard, the existing server and the local storefront. No schema migration, asset import or new service is required. Branding is enabled by default at build time. Keep the existing private registration settings and loopback configuration.
+
 ## Daily use
 
 Use Windows PowerShell as the Windows user who owns the private files. Open a shell without inherited database, service, cookie, channel or Node overrides. The installation runs the compiled applications on IPv4 loopback.
@@ -45,7 +49,7 @@ Run `.\scripts\launcher-state.test.ps1` to exercise stale records, PID reuse, co
 - Visit the [Dashboard](http://127.0.0.1:3000/dashboard/) on a private screen. Open `apps/server/.env` locally in an editor and use **SUPERADMIN_USERNAME** and **SUPERADMIN_PASSWORD**. Never paste the file into chat, logs, slides or Git. The database login is separate. Editing the file alone cannot reset an existing Vendure account. If you change the password in the Dashboard, update the matching private setting for local tools.
 - Select the default channel for the populated catalog and reports. Use **Catalog → Products** for product details, variants, stock and images, **Catalog → Homepage** for merchandising and **Sales → Orders** for simulated payments and fulfillment. The worker processes jobs and generates local email.
 - Vendure serves `/admin-api`, `/shop-api`, `/dashboard/` and `/assets/` on `http://127.0.0.1:3000`. Next.js uses `http://127.0.0.1:3001`. Keep the backend and storefront origins in `CORS_ORIGINS` and the default channel in `apps/storefront/.env.local`.
-- View account verification and order messages privately in `apps/server/static/email/test-emails`. Use the same browser tab to follow the local verification link when resuming a save. Never share a message containing a token.
+- The [private customer policy](phase09-1.md) supports immediate local sign-in with a supplied email. With that policy disabled, view account verification and order messages privately in `apps/server/static/email/test-emails`. Use the same browser tab to follow the local verification link when resuming a save. Never share a message containing a token.
 
 ## Permanent data and guards
 
@@ -106,7 +110,7 @@ Open **Sales → Business reports** in the [Dashboard](http://127.0.0.1:3000/das
 
 ## Validation
 
-Run from the root with the installation running. The first four commands work without PostgreSQL. The CRM, reporting, campaign, SEO and AI search suites independently check the local cluster and SQL identity, create a schema in an uncommitted transaction, exclude `public` from the search path, and roll back their fixtures. Run them serially. They do not start an application or require another database. The automated Phase 08 tests use a mocked provider and consume no live quota.
+Run from the root with the installation running. See [Phase 09.1](phase09-1.md) for the private customer registration workflow and browser checks. The first four commands work without PostgreSQL. The CRM, reporting, campaign, SEO and AI search suites independently check the local cluster and SQL identity, create a schema in an uncommitted transaction, exclude `public` from the search path, and roll back their fixtures. Run them serially. They do not start an application or require another database. The automated Phase 08 tests use a mocked provider and consume no live quota.
 
 ```powershell
 npm.cmd run catalog:test
@@ -115,6 +119,7 @@ npm.cmd test -w storefront
 npm.cmd run upgrade:validate -w storefront
 node --test --test-concurrency=1 scripts/phase05-1.test.mjs scripts/phase05-2.test.cjs scripts/phase06.test.cjs scripts/phase07.test.cjs
 node --test --test-concurrency=1 scripts/phase08.test.cjs
+node --test --test-concurrency=1 scripts/phase09-1.test.cjs
 npm.cmd run check-types -w server
 .\apps\server\node_modules\.bin\tsc.cmd --noEmit -p apps/server/tsconfig.dashboard.json
 npm.cmd run check-types -w storefront

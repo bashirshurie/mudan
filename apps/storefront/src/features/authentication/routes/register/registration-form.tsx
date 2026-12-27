@@ -18,17 +18,18 @@ import {
     FormMessage,
 } from '@/components/ui/form';
 import { Link } from '@/platform/i18n/navigation';
-import {pendingSave, clearPending} from '@/features/products/favorite-session';
+import {digitsOnly} from '@/platform/phone';
+import {finishLogin, pendingSave, clearPending} from '@/features/products/favorite-session';
 import {saveFlow} from '@/features/products/favorite-intent';
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 
 function createRegistrationSchema(t: ReturnType<typeof useTranslations<'Auth'>>) {
     return z.object({
-        emailAddress: z.string().email(t('emailValidation')),
-        firstName: z.string().optional(),
-        lastName: z.string().optional(),
-        phoneNumber: z.string().optional(),
-        password: z.string().min(8, t('passwordMinLength')),
+        emailAddress: z.string().trim().email(t('emailValidation')).max(254, t('emailValidation')),
+        firstName: z.string().trim().min(1, t('nameRequired')).max(60, t('nameRequired')),
+        lastName: z.string().trim().min(1, t('nameRequired')).max(60, t('nameRequired')),
+        phoneNumber: z.string().refine(digitsOnly, t('phoneInvalid')).optional(),
+        password: z.string().min(8, t('passwordMinLength')).max(128, t('passwordMaxLength')),
         confirmPassword: z.string(),
     }).refine((data) => data.password === data.confirmPassword, {
         message: t('passwordsMismatch'),
@@ -43,6 +44,7 @@ interface RegistrationFormProps {
 }
 
 export function RegistrationForm({ redirectTo }: RegistrationFormProps) {
+    const locale = useLocale();
     const t = useTranslations('Auth');
     const [isPending, startTransition] = useTransition();
     const [serverError, setServerError] = useState<string | null>(null);
@@ -70,13 +72,19 @@ export function RegistrationForm({ redirectTo }: RegistrationFormProps) {
             if (data.lastName) formData.append('lastName', data.lastName);
             if (data.phoneNumber) formData.append('phoneNumber', data.phoneNumber);
             formData.append('password', data.password);
+            formData.append('confirmPassword', data.confirmPassword);
             if (redirectTo) {
                 formData.append('redirectTo', redirectTo);
             }
 
-            const result = await registerAction(undefined, formData, redirectTo === saveFlow ? pendingSave() : undefined);
-            if (result?.error) {
+            const intent = redirectTo === saveFlow ? pendingSave() : undefined;
+            const result = await registerAction(undefined, formData, intent);
+            if (result?.path) {
                 clearPending();
+                finishLogin(locale,result.path,result.notice,intent);
+                return;
+            }
+            if (result?.error) {
                 setServerError(result.error);
             }
         });
@@ -89,28 +97,9 @@ export function RegistrationForm({ redirectTo }: RegistrationFormProps) {
     return (
         <Card>
             <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)}>
+                <form noValidate onSubmit={form.handleSubmit(onSubmit)}>
                     <CardContent className="space-y-4">
                         {redirectTo === saveFlow && <p role="status">{t('saveNotice')}</p>}
-                        <FormField
-                            control={form.control}
-                            name="emailAddress"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>{t('emailAddressLabel')}</FormLabel>
-                                    <FormControl>
-                                        <Input
-                                            type="email"
-                                            placeholder="student@example.invalid"
-                                            disabled={isPending}
-                                            {...field}
-                                        />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-
                         <div className="grid grid-cols-2 gap-4">
                             <FormField
                                 control={form.control}
@@ -120,8 +109,8 @@ export function RegistrationForm({ redirectTo }: RegistrationFormProps) {
                                         <FormLabel>{t('firstNameLabel')}</FormLabel>
                                         <FormControl>
                                             <Input
-                                                type="text"
-                                                placeholder="John"
+                                                type="text" autoComplete="given-name" maxLength={60} required
+                                                placeholder="Ali"
                                                 disabled={isPending}
                                                 {...field}
                                             />
@@ -139,8 +128,8 @@ export function RegistrationForm({ redirectTo }: RegistrationFormProps) {
                                         <FormLabel>{t('lastNameLabel')}</FormLabel>
                                         <FormControl>
                                             <Input
-                                                type="text"
-                                                placeholder="Doe"
+                                                type="text" autoComplete="family-name" maxLength={60} required
+                                                placeholder="Ahmed"
                                                 disabled={isPending}
                                                 {...field}
                                             />
@@ -153,6 +142,25 @@ export function RegistrationForm({ redirectTo }: RegistrationFormProps) {
 
                         <FormField
                             control={form.control}
+                            name="emailAddress"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>{t('emailAddressLabel')}</FormLabel>
+                                    <FormControl>
+                                        <Input
+                                            type="email" autoComplete="email" maxLength={254} required
+                                            placeholder="ali@example.com"
+                                            disabled={isPending}
+                                            {...field}
+                                        />
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+
+                        <FormField
+                            control={form.control}
                             name="phoneNumber"
                             render={({ field }) => (
                                 <FormItem>
@@ -160,7 +168,7 @@ export function RegistrationForm({ redirectTo }: RegistrationFormProps) {
                                     <FormControl>
                                         <Input
                                             type="tel"
-                                            placeholder="DEMO-001"
+                                            inputMode="numeric" autoComplete="tel" placeholder="0612345678"
                                             disabled={isPending}
                                             {...field}
                                         />
@@ -177,7 +185,7 @@ export function RegistrationForm({ redirectTo }: RegistrationFormProps) {
                                 <FormItem>
                                     <FormLabel>{t('passwordLabel')}</FormLabel>
                                     <FormControl>
-                                        <PasswordInput
+                                        <PasswordInput autoComplete="new-password" maxLength={128} required
                                             placeholder="••••••••"
                                             disabled={isPending}
                                             {...field}
@@ -195,7 +203,7 @@ export function RegistrationForm({ redirectTo }: RegistrationFormProps) {
                                 <FormItem>
                                     <FormLabel>{t('confirmPasswordLabel')}</FormLabel>
                                     <FormControl>
-                                        <PasswordInput
+                                        <PasswordInput autoComplete="new-password" maxLength={128} required
                                             placeholder="••••••••"
                                             disabled={isPending}
                                             {...field}
@@ -207,7 +215,7 @@ export function RegistrationForm({ redirectTo }: RegistrationFormProps) {
                         />
 
                         {serverError && (
-                            <div className="text-sm text-destructive">
+                            <div role="alert" className="text-sm text-destructive">
                                 {serverError}
                             </div>
                         )}

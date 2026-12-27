@@ -1,0 +1,5 @@
+*.env
+*.secret
+tls/
+*.dump
+*.tar*

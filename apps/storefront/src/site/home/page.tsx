@@ -1,4 +1,5 @@
 import type {Metadata} from "next";
+import {StoreLoading} from '@/components/ui/store-loading';
 import {Suspense} from "react";
 import {HeroSection} from "@/site/home/hero-section";
 import {metadataFor} from '@/platform/seo/pages';
@@ -9,7 +10,7 @@ export function generateMetadata(): Promise<Metadata> {
 }
 
 export default function Home({searchParams}: PageProps<'/[locale]'>) {
-    return <Suspense fallback={<p role="status" className="p-8">MUDAN…</p>}>
+    return <Suspense fallback={<StoreLoading layout="home"/>}>
         <StructuredData route=""/>
         <HeroSection searchParams={searchParams}/>
     </Suspense>;

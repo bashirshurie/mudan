@@ -3,12 +3,13 @@ import {useTranslations} from 'next-intl';
 
 import {useState} from 'react';
 import {useSearchParams} from 'next/navigation';
-import {Panel, Photo, Quantity} from '@/components/ui/mudan';
+import {Panel, Quantity} from '@/components/ui/mudan';
 import {Link} from '@/platform/i18n/navigation';
 import {useBag} from '@/features/cart/bag';
 import {Price} from '@/features/pricing/price';
 import {getDisplayOptionGroups, type ProductDetail} from '../product-options';
 import {groupKey, inStock, sizeOrder, selectOptions} from '../options';
+import {Gallery, productImages} from '../gallery';
 import {Wish} from '../wishlist';
 import {PriceRange} from '../price-range';
 
@@ -25,8 +26,8 @@ export function ProductInfo({product, currency, modal}: {product: ProductDetail;
     const color = selected.get('color');
     const category = product.collections.find(c => c.parent?.id);
     const fields = product.customFields;
-    const photo = variant?.featuredAsset ?? product.featuredAsset ?? product.assets[0];
-    const shown = !variant?.featuredAsset && fields?.shownColor
+    const {hasColor, images} = productImages(product, variant, color?.id);
+    const shown = !hasColor && fields?.shownColor
         ? groups.flatMap(g => g.options).find(o => o.code === fields.shownColor?.toLowerCase())?.name ?? fields.shownColor : null;
     const description = product.description.replace(/<[^>]*>/g, ' ').trim();
     const priced = product.variants.filter(v => !color || v.options.some(o => o.id === color.id));
@@ -49,11 +50,10 @@ export function ProductInfo({product, currency, modal}: {product: ProductDetail;
 
     const Title = modal ? 'h2' : 'h1';
     const content = <div className="detail-grid">
-        <div className="photo">
-            <Photo src={photo?.preview} alt={variant?.featuredAsset ? variant.name : fields?.localAlt || fields?.imageAlt || product.name}/>
+        <Gallery key={images.map(i => i.id).join(',')} images={images} shown={shown}
+            alt={hasColor ? [product.name,color?.name].join(' · ') : fields?.localAlt || fields?.imageAlt || product.name}>
             <Wish product={product} variantId={variant?.id} detail/>
-            {shown && <p className="caption" id="shown">{t('shown',{color:shown})}</p>}
-        </div>
+        </Gallery>
         <div className="spec">
             {category && <p className="overline"><Link href={'/collection/' + category.slug}>{category.name}</Link></p>}
             <Title>{product.name}</Title>

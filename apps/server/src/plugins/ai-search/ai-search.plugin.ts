@@ -19,8 +19,9 @@ import gql from 'graphql-tag';
 import { z } from 'zod';
 import { staff } from '../reports/reports.plugin';
 import { BudgetService, optionsToken } from './budget';
-import { ShoppingCatalog } from './catalog';
-import { interpret, normalize, pieces, policy, request, settings } from './intent';
+import { catalogInput } from './page';
+import { ShoppingCatalog, NarrowRequest } from './catalog';
+import { interpret, faqKey, messageLanguage, pieces, policy, request, settings } from './intent';
 import { configured, Options } from './provider';
 
 const read = new PermissionDefinition({
@@ -114,6 +115,15 @@ export class AiShop {
         };
     }
 
+    @Query()
+    @Allow(Permission.Public)
+    async catalogPage(@Ctx() ctx: RequestContext, @Args('input') value: unknown) {
+        const parsed = catalogInput.safeParse(value);
+        if (!parsed.success) throw new UserInputError('Invalid catalog filters.');
+        const s = await this.budget.config(ctx);
+        return this.catalog.page(ctx, parsed.data, s.search ? s.synonyms : []);
+    }
+
     // This read path is always local, including URL navigation, sorting and language changes.
     @Query()
     @Allow(Permission.Public)
@@ -139,6 +149,11 @@ export class AiShop {
         if (!parsed.success) throw new UserInputError('Use a short shopping question.');
         const { kind, text, previous, external } = parsed.data;
         const s = await this.budget.config(ctx);
+        const language = messageLanguage(text, ctx.languageCode);
+        if (kind === 'chat' && language !== ctx.languageCode) {
+            // Shadow only the translation preference. Preserve the request, session, transaction and channel.
+            ctx = Object.create(ctx, {languageCode: {value: language}});
+        }
         const so = ctx.languageCode === 'so';
         if (!(kind === 'chat' ? s.assistant : s.search)) return { reason: 'disabled' };
         const finish = async (reason: string, data: object, empty = false) => {
@@ -147,9 +162,10 @@ export class AiShop {
         };
         if (kind === 'chat') {
             if (policy(text)) return finish('local', { answer: await this.catalog.policyAnswer(ctx, text) });
-            const faq = (so ? s.so : s.en).faq.find((f) => normalize(f.question) === normalize(text));
+            const faq = (so ? s.so : s.en).faq.find((f) => faqKey(f.question) === faqKey(text));
             if (faq) return finish('local', { answer: faq.answer });
         }
+        try {
         const intent = interpret(text, kind === 'chat' ? previous : {}, s.synonyms);
         const f = intent.filters;
         const clarify = {
@@ -187,6 +203,12 @@ export class AiShop {
             return finish(reason, { query: parts.map((p) => p.query).join(' '), parts, goal }, !hits.length);
         const { empty, ...reply } = this.catalog.reply(ctx, intent, hits);
         return finish(reason, { ...reply, previous: f, parts, goal }, empty);
+        } catch (error) {
+            if (!(error instanceof NarrowRequest)) throw error;
+            return finish('local', {answer: so
+                ? 'Doorashooyin badan ayaa jira. Ku dar nooca dharka, midabka ama cabbirka.'
+                : 'There are many options. Add a garment, colour or size, or browse all results in search.'});
+        }
     }
 }
 @VendurePlugin({
@@ -224,6 +246,7 @@ export class AiShop {
         resolvers: [AiShop],
         schema: gql`
             extend type Query {
+                catalogPage(input: JSON!): JSON!
                 shoppingGuide: JSON!
                 shoppingMatches(text: String!): JSON
             }

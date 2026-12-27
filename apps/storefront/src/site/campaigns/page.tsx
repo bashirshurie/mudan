@@ -53,7 +53,7 @@ export default async function CampaignPage({ params }: PageProps<'/[locale]/camp
     if (!result) return <Retry />;
     const page = result.data.mudanCampaign;
     const shop = (
-        <Link className="link" href="/search">
+        <Link className="link" prefetch={false} href="/search">
             {so ? 'Dhammaan dharka' : 'Shop all'}
         </Link>
     );

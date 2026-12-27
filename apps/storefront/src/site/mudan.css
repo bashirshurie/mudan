@@ -1602,7 +1602,90 @@ html:has(.mudan dialog[open]) {
 .account-shell :is(h1,[data-slot=card-title]) { font-family: var(--serif); color: var(--wine); font-weight: 400 }
 .account-shell .receipt { width: 100%; padding: 0 }
 .account-shell .checkout-grid { grid-template-columns: 1fr }
-:lang(so) .hero h1 { font-size: clamp(2.4rem,5.4vw,5.5rem) }
+/* Reserve the Dashboard artwork before it loads. Keep the subject clear of the copy. */
+.mudan .hero h1 { text-wrap: balance; }
+@media (min-width: 641px) {
+  .mudan .hero {
+    min-height: 245px;
+    aspect-ratio: 3;
+    padding-block: 14px;
+  }
+  .mudan .hero-copy { width: 41%; margin-left: 6%; padding: 0; }
+  .mudan .hero picture img { object-position: 72% top; }
+  .mudan .hero h1 { font-size: clamp(2.4rem, 5.9vw, 7.5rem); }
+  :lang(so) .hero h1 { font-size: clamp(2.15rem, 5.25vw, 6.7rem); }
+}
+@media (min-width: 641px) and (max-width: 1024px) {
+  .mudan .hero .primary { min-height: 44px; margin-top: 1.6vw; padding-inline: 20px; }
+  .mudan .hero .overline { font-size: .7rem; }
+}
+@media (max-width: 640px) {
+  .mudan .hero {
+    display: grid;
+    grid-template-rows: auto;
+    min-height: 0;
+    padding-top: 74.5%;
+    background: #fcf6ed;
+    align-items: center;
+  }
+  .mudan .hero picture { height: auto; aspect-ratio: 4 / 5; bottom: auto; }
+  .mudan .hero picture img { object-position: center top; }
+  .mudan .hero:before, .mudan .hero:has(picture) .hero-copy::before { content: none; }
+  .mudan .hero-copy {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    text-align: center;
+    padding: 22px 12px 25px;
+    margin: 0;
+    max-width: none;
+    min-height: 50.5vw;
+  }
+  .mudan .hero :is(h1,.lead,.overline) { color: var(--wine); text-shadow: none; }
+  .mudan .hero .overline { font-size: .6875rem; }
+  .mudan .hero h1 { font-size: clamp(1.85rem, 9vw, 3.6rem); }
+  :lang(so) .hero h1 { font-size: clamp(1.8rem, 8.5vw, 3.25rem); }
+  .mudan .hero .lead { color: var(--dark); margin-bottom: 16px; }
+  .mudan .hero-actions { justify-content: center; }
+  .mudan .hero .primary { background: var(--wine); color: white; padding-inline: 24px; }
+  .mudan .hero .primary:not(:disabled):hover { background: #39101d; }
+  .mudan .hero:not(:has(picture)) { padding-top: 0; }
+}
+.mudan .pagination { display:grid; justify-items:center; gap:12px; padding-block:32px; }
+.mudan .gallery-main { display:block; position:relative; width:100%; cursor:zoom-in; touch-action:pan-y pinch-zoom; }
+.mudan .gallery-main svg, .mudan .gallery-zoom button {
+  position:absolute; right:14px; top:14px; padding:10px; width:44px; height:44px;
+  background:var(--warm-white); color:var(--wine); border-radius:50%;
+}
+.mudan .gallery-thumbs { display:flex; justify-content:center; gap:12px; padding:12px; }
+.mudan .gallery-thumbs button { border:2px solid transparent; padding:2px; }
+.mudan .gallery-thumbs button[aria-pressed=true] { border-color:var(--wine); }
+.mudan .photo .gallery-thumbs button img { width:50px; height:63px; min-height:0; object-fit:cover; }
+.mudan .photo:has(.gallery-thumbs) .caption { bottom:98px; }
+.mudan .photo :is(.gallery-main,.gallery-thumbs button,.gallery-zoom button):focus-visible {
+  outline:3px solid var(--wine); outline-offset:2px; box-shadow:0 0 0 5px white;
+}
+.mudan .photo dialog.gallery-zoom { width:min(98vw,1250px); height:94dvh; overflow:auto; }
+.mudan .photo dialog.gallery-zoom button { position:sticky; display:block; top:12px; margin:0 14px -44px auto; z-index:2; }
+.mudan .photo dialog.gallery-zoom img { width:max(100%,850px); max-width:none; min-height:0; height:auto; object-fit:contain; }
+.mudan .ghost { background-color:#eee6de; border-radius:3px; }
+.mudan .ghost-line, .mudan .ghost-short { width:76%; height:18px; margin:16px 0; }
+.mudan .ghost-short { width:32%; height:14px; }
+.mudan .ghost-title { width:48%; height:42px; margin-block:16px; }
+.mudan .ghost-product { aspect-ratio:557/697; min-height:540px; }
+.mudan .ghost-buttons { height:48px; margin-top:32px; }
+.mudan .ghost-search { height:60px; max-width:760px; margin-bottom:54px; border-radius:32px; }
+.mudan .ghost.collection-image { aspect-ratio:3/1; }
+@media (max-width:850px) { .mudan .ghost-product { min-height:0; } }
+@media (max-width:640px) { .mudan .ghost-product { height:min(45dvh,105vw); margin:auto; } }
+@media (prefers-reduced-motion:no-preference) {
+  .mudan .ghost { animation: mudan-breathe 1.55s ease-in-out .25s infinite alternate; }
+  [data-slot=skeleton] { animation-delay:.25s; }
+}
+@keyframes mudan-breathe { to { background-color:#f8f4ef; } }
+@media (prefers-reduced-motion:reduce) {
+  [data-slot=skeleton], .animate-pulse, .mudan dialog[open] { animation:none; }
+}
 @media (min-width:851px) and (max-width:1100px) {
   /* Compact tools leave room for the full Somali story link above the menu breakpoint. */
   .mudan .mast nav { max-width: calc(100vw - 2 * var(--pad) - 320px) }

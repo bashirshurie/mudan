@@ -20,7 +20,7 @@ export function SearchInput() {
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        if (!searchValue.trim()) return;
+        if (!searchValue.trim()) return router.push('/search');
         startTransition(() => {
             router.push(`/search?q=${encodeURIComponent(searchValue.trim())}`);
         });
@@ -30,7 +30,7 @@ export function SearchInput() {
         <form onSubmit={handleSubmit} className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"/>
             <Input
-                type="search"
+                type="search" name="q" maxLength={240} aria-label={t('searchProducts')}
                 placeholder={t('searchProducts')}
                 className="pl-9 w-64 bg-transparent"
                 value={searchValue}

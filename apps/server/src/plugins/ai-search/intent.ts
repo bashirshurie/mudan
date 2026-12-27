@@ -1,12 +1,40 @@
 import { z } from 'zod';
 
+// Only explicitly mapped historical titles become aliases. Stable slugs carry the original lookup words.
+const formerTitles = new Map(Object.entries({
+    "hodan crepe abaya": "hodan",
+    "cabaayadda hodan ee kareebka ah": "hodan",
+    "imaan tailored jacket": "imaan",
+    "jaakadda imaan ee si gaar ah loo tolay": "imaan",
+    "ruun chiffon garbasaar": "ruun",
+    "garbasaarka ruun ee shiifoonka ah": "ruun",
+    "layla embroidered abaya": "layla",
+    "cabaayadda layla ee daabacan": "layla",
+    "ayan modal garbasaar": "ayan",
+    "garbasaarka ayan ee moodaalka ah": "ayan",
+    "idil wrap abaya": "idil",
+    "cabaayadda idil ee la isku duubo": "idil",
+    "sagal suede jacket": "sagal",
+    "jaakadda sagal ee u eg haragga jilicsan": "sagal",
+    "safa chiffon garbasaar": "safa",
+    "garbasaarka safa ee shiifoonka ah": "safa",
+    "najax longline jacket": "najax",
+    "jaakadda dheer ee najax": "najax",
+    "nasra satin garbasaar": "nasra",
+    "garbasaarka nasra ee saataniga ah": "nasra",
+    "amal drape abaya": "amal",
+    "cabaayadda amal ee laalaabka leh": "amal",
+    "hani trench jacket": "hani",
+    "jaakadda gaaban ee hani": "hani"
+}));
+
 const category = {
-    abayas: 'abaya abayas abya abyaa abbaya abayaas cabaayad cabaayadda cabaayado cabaayadaha abaayo abaaya cabayad',
-    jackets: 'jacket jackets jaket jackt jaakad jaakadda jaakado jaakadaha',
-    garbasaar: 'garbasaar garbasaarka garbasaaro garbasar scarf scarves hijab shawl',
+    abayas: 'abaya abayas abayaah abyas abya abyaa abbaya abayaas cabaayad cabaayadda cabaayado cabaayadaha abaayo abaaya cabayad',
+    jackets: 'jacket jackets jaket jakets jackt jakcet jacktes jaakad jaakadda jaakado jaakadaha',
+    garbasaar: 'garbasaar garbassar garbasaarka garbasaaro garbasar scarf scarves hijab shawl',
 };
 const color = {
-    black: 'black madow madaw blak',
+    black: 'black madow madaw blak balck',
     merlot: 'merlot maroon burgundy',
     ivory: 'ivory foolmaroodi',
     espresso: 'espresso',
@@ -95,7 +123,7 @@ export const defaults: Settings = {
     en: {
         welcome: 'What would you like to find? I can check sizes, compare prices or suggest a matching piece.',
         prompts: ['Black abaya under $70 in size M', 'Compare two available jackets', 'Do you offer pickup?'],
-        faq: [{ question: 'What is MUDAN?', answer: 'MUDAN is a bilingual university storefront demo.' }],
+        faq: [{ question: 'What is MUDAN?', answer: 'MUDAN is a modest fashion store offering abayas, jackets and garbasaar in English and Somali. Orders here are simulated.' }],
     },
     so: {
         welcome:
@@ -108,7 +136,7 @@ export const defaults: Settings = {
         faq: [
             {
                 question: 'Waa maxay MUDAN?',
-                answer: 'MUDAN waa dukaan tijaabo ah oo laba luqadood ku shaqeeya, looguna talagalay waxbarashada jaamacadda.',
+                answer: 'MUDAN waa dukaan dharka asturan oo iibiya cabaayado, jaakado iyo garbasaar. Dalabyadu waa tijaabo.',
             },
         ],
     },
@@ -127,7 +155,7 @@ export function policy(s: string) {
     const text = normalize(s);
     if (/\b(return\w*|refund\w*|exchange\w*|celin\w*|soo celi\w*)\b/.test(text)) return 'returns';
     if (/\b(pickup|pick up|collection point|soo qaad\w*|dukaanka)\b/.test(text)) return 'pickup';
-    if (/\b(deliver\w*|shipping|ship|geyn\w*|gaarsiin\w*|keenis\w*|keenid\w*)\b/.test(text)) return 'delivery';
+    if (/\b(deliver\w*|shipping|ship|geyn\w*|gaarsiin\w*|keentaan|keenaysaan|keenis\w*|keenid\w*)\b/.test(text)) return 'delivery';
     if (/\b(pay\w*|cash|mobile money|lacag\w*|bixin\w*|card|kaart\w*)\b/.test(text)) return 'payment';
     if (/\b(policy|coupon\w*|promo\w*|discount\w*|dhiimis\w*|guarantee\w*|warranty)\b/.test(text)) return 'other';
 }
@@ -199,7 +227,10 @@ export type Intent = {
     unknown: string[];
 };
 export function interpret(raw: string, previous: Filters = {}, synonyms: Settings['synonyms'] = []): Intent {
-    const text = normalize(raw)
+    const normalized = normalize(raw);
+    const text = (formerTitles.get(normalized) ?? normalized)
+        .replace(/\b(ruun|ruuun|ruunn)\b/g, 'ruun')
+        .replace(/\bshiifon\b/g, 'shiifoon')
         .replace(
             /\bbetween\s+\$?(\d{1,4}(?:\.\d{1,2})?)\s+and\s+\$?(\d{1,4}(?:\.\d{1,2})?)\b/g,
             'at least $1 up to $2',
@@ -384,4 +415,17 @@ export function pieces(f: Filters, so: boolean) {
                     : (so ? 'Qiime' : 'Price') + (f.sort === 'price-asc' ? ' ↑' : ' ↓'),
         });
     return parts;
+}
+
+export function messageLanguage(text: string, fallback: string) {
+    const words = normalize(text).split(/\s+/);
+    const so = /^(waa|maxay|maxaa|ma|igu|rabaa|waxaan|muuji|ii|ka|yar|cabbir\w*|qiim\w*|immisa|isbarbar|dhig|laba|jaakad\w*|cabaay\w*|madow|madaw|muqdisho|keentaan|gaarsiin\w*|helloow|soo|celin\w*|lacag\w*|midab\w*|heli|karaa|dukaanka|jaban|cusub|dheer|ah|oo)$/;
+    const en = /^(what|is|are|can|do|you|your|the|me|show|i|want|under|over|compare|two|jacket\w*|abaya\w*|black|size\w*|color\w*|colour\w*|price\w*|stock|cash|deliver\w*|mogadishu|shipping|return\w*|pickup|payment\w*|available|scarf|cheapest|newest|about|tell|please)$/;
+    const score = words.reduce((n, word) => n + Number(so.test(word)) - Number(en.test(word)), 0);
+    return score > 0 ? 'so' : score < 0 ? 'en' : fallback;
+}
+export function faqKey(text: string) {
+    return normalize(text)
+        .replace(/^(?:tell me about|what['’]s|what is|who is|who are|waa maxay|waa maxeey|maxay tahay|waa kuma) (?:the )?mudan(?: store)?$/, 'mudan')
+        .replace(/^mudan waa maxay$/, 'mudan');
 }

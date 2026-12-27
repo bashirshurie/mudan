@@ -50,7 +50,7 @@ export function EditEmailForm({ currentEmail }: EditEmailFormProps) {
                             id="newEmailAddress"
                             name="newEmailAddress"
                             type="email"
-                            placeholder="new.email@example.com"
+                            placeholder="ali@example.com"
                             required
                             disabled={isPending}
                         />

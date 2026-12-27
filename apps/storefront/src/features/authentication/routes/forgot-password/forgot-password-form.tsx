@@ -97,7 +97,7 @@ export function ForgotPasswordForm() {
                                     <FormControl>
                                         <Input
                                             type="email"
-                                            placeholder="student@example.invalid"
+                                            placeholder="ali@example.com"
                                             disabled={isPending}
                                             {...field}
                                         />

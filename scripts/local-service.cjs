@@ -18,6 +18,7 @@ process.env.NEXT_TELEMETRY_DISABLED = '1';
 
 async function startService() {
     if (service !== 'storefront') {
+        process.env.MUDAN_LOCAL_LAUNCH = service;
         const entry = service === 'server' ? './dist/index.js' : './dist/index-worker.js';
         const result = await load(entry).startup;
         if (!result) throw new Error('Vendure startup failed');

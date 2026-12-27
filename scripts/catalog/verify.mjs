@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {session,login,list} from './api.mjs';
+import {session,login,list,readHome} from './api.mjs';
 import {inputs,hodan,original} from './input.mjs';
 
 const {catalog,home}=await inputs();
@@ -39,10 +39,11 @@ for(const p of catalog.products) {
     assert.equal(product.customFields.imageAlt,p.featuredAsset.alt);
     assert.equal(product.customFields.shownColor,p.featuredAsset.shownColor);
     const {product:detail}=await shop(`query CheckProduct($slug:String!){
-        product(slug:$slug){id featuredAsset{id} collections{slug} optionGroups{name options{name customFields{swatch}}}
+        product(slug:$slug){id name featuredAsset{id} collections{slug} optionGroups{name options{name customFields{swatch}}}
             variants{id sku currencyCode priceWithTax stockLevel options{name}}}
     }`,{slug:p.slug});
     assert.equal(detail.id,product.id);
+    assert.equal(detail.name,p.name);
     assert.equal(detail.featuredAsset.id,product.featuredAsset.id);
     assert.ok(detail.collections.some(c=>c.slug===p.collection));
     assert.equal(detail.variants.length,p.variants.length);
@@ -70,15 +71,21 @@ for(const p of catalog.products) {
         assert.deepEqual(row.facetValues.map(o=>o.name).sort(),[v.size,v.color].sort());
     }
 }
-const {mudanHomepage:page}=await shop('{mudanHomepage{banner{title desktop{name} mobile{name} target} featured{slug} look{color product{slug}}}}');
+const {mudanHomepage:page}=await shop('{mudanHomepage{banner{title desktop{id name} mobile{id name} target alt} featured{slug} look{color product{slug}}}}');
 assert.equal(page.banner.title,home.title);
 assert.equal(page.banner.target,'/search');
-assert.equal('images/'+page.banner.desktop.name,home.desktopImage);
-assert.equal('images/'+page.banner.mobile.name,home.mobileImage);
+// Homepage artwork and product associations are managed separately from the seed catalog.
+const saved=await readHome(admin);
+assert.equal(page.banner.desktop.id,saved.desktopId);
+assert.equal(page.banner.mobile.id,saved.mobileId);
+assert.equal(page.banner.alt,saved.alt);
+for(const image of [page.banner.desktop,page.banner.mobile]) {
+    assert.ok(assets.some(asset=>asset.id===image.id && asset.name===image.name));
+}
 assert.deepEqual(page.featured.map(p=>p.slug),home.featuredProductSlugs);
-assert.deepEqual(page.look.map(x=>({slug:x.product.slug,color:x.color})),home.shopTheLook.products);
+assert.deepEqual(page.look.map(x=>({slug:x.product.slug,color:x.color})),saved.look.map(x=>({slug:products.find(p=>p.id===x.productId)?.slug,color:x.color})));
 const color=(await list(admin,'facets','code values{id code}')).find(f=>f.code==='mudan-color').values.find(c=>c.code==='merlot');
-const result=await shop(`query Filter($id:ID!){search(input:{term:"Hodan",collectionSlug:"abayas",facetValueFilters:[{and:$id}],groupByProduct:false}){items{sku}}}`,{id:color.id});
+const result=await shop(`query Filter($id:ID!){search(input:{term:"Crepe",collectionSlug:"abayas",facetValueFilters:[{and:$id}],groupByProduct:false}){items{sku}}}`,{id:color.id});
 assert.equal(result.search.items.length,6);
 assert.ok(result.search.items.every(x=>x.sku.includes('-MER-')));
 console.log('Verified 12 slugs, 156 indexed SKUs, prices, stock, options, swatches, 14 previews, 3 filtered collections, Merlot search and published links.');

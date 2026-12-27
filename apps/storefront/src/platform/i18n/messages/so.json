@@ -3,7 +3,7 @@
     "loading": "Waa la soo rarayaa…",
     "sending": "Waa la dirayaa…",
     "sku": "SKU",
-    "siteDescription": "Dharka asturan ee {siteName}. Tijaabo jaamacadeed oo gaar ah."
+    "siteDescription": "Dharka asturan ee {siteName}. Ka dhex dooro cabaayado, jaakado iyo garbasaar."
   },
   "Errors": {
     "fieldsRequired": "Buuxi meelaha bannaan oo dhan",
@@ -41,7 +41,7 @@
     "more": "Bogag kale"
   },
   "Demo": {
-    "notice": "Tijaabo jaamacadeed · Isticmaal xog mala-awaal ah oo keliya",
+    "notice": "Dalab tijaabo ah · Isticmaal xog mala-awaal ah oo keliya",
     "policy": "Lacag ama gaadhsiin dhab ah ma jirto. Ku soo celi toddoba maalmood gudahood.",
     "guest": "Sii wad adigoon akoon samaysan",
     "sample": "Isticmaal xogta tusaalaha",
@@ -61,7 +61,7 @@
     "conflict": "Iimaylkan waa la isticmaalay. Soo gal ama isticmaal iimayl kale.",
     "decline": "Lacag bixinta tijaabada ah waa la diiday. Dooro natiijo kale oo mar kale isku day.",
     "error": "Lacag bixinta tijaabada ah lama xaqiijin. Hubi dambiisha ka hor intaadan mar kale isku dayin.",
-    "policyLong": "Tijaabo jaamacadeed oo keliya. Gaadhsiinta Muqdisho waxay qaadataa 1–2 maalmood. Hodan bilaash uga qaado. Alaabta tijaabada ah ku soo celi toddoba maalmood gudahood.",
+    "policyLong": "Lacag-bixinta iyo gaarsiintu waa tijaabo. Gaadhsiinta Muqdisho waxay qaadataa 1–2 maalmood. Hodan bilaash uga qaado. Alaabta tijaabada ah ku soo celi toddoba maalmood gudahood.",
     "greeting": "Salaan, {name}",
     "stockLimit": "Waxaad dalban kartaa inta taalla oo keliya. Hubi dambiisha.",
     "more": "Sii dukaamayso",

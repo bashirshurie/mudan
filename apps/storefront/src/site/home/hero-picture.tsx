@@ -8,9 +8,9 @@ export function HeroPicture({desktop, mobile, alt}: {desktop: string; mobile: st
     const fallback = failed.includes(desktop) ? mobile : desktop;
     if (failed.includes(fallback)) return null;
     return <picture>
-        {!failed.includes(mobile) && <source media="(max-width: 640px)" srcSet={mobile}/>}
+        {!failed.includes(mobile) && <source media="(max-width: 640px)" width={1080} height={1350} srcSet={mobile} sizes="100vw"/>}
         <Image key={failed.length} unoptimized fetchPriority="high" loading="eager" src={fallback}
-            alt={alt} width={2172} height={724} onError={e => {
+            sizes="100vw" alt={alt} width={2172} height={724} onError={e => {
                 const url = e.currentTarget.currentSrc || e.currentTarget.src;
                 setFailed(previous => [...previous, url]);
             }}/>

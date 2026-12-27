@@ -13,7 +13,7 @@
     "local": "Gudaha oo keliya · Alaabta MUDAN",
     "live": "Gemini ayaa fasiray dookhaaga · Alaabta MUDAN",
     "notice": "Ha qorin xogtaada gaarka ah ama tan lacag-bixinta.",
-    "consent": "Gemini ha adeegsado dookhaaga dharka. Google xogtan ayuu ku horumarin karaa adeegyadiisa. Haddii aadan saxin, xogtu waxay ku ekaanaysaa dukaanka.",
+    "consent": "Haddii aad oggolaato, Google Gemini wuxuu helayaa luqadda iyo weedh dookh oo diyaarsan oo keliya. Google wuu u adeegsan karaa horumarinta adeegyadiisa. Waad ka noqon kartaa mar kasta.",
     "private": "Waxay ku ekaatay dukaanka · Qor codsi kooban.",
     "limit": "Gemini waa hakad · Natiijooyinku waa kuwa dukaanka.",
     "fallback": "Gemini lama heli karo · Natiijooyinku waa kuwa dukaanka.",
@@ -21,7 +21,10 @@
     "disabled": "Adeeggan wuu xiran yahay. Adeegso raadinta dukaanka.",
     "smart": "Raadin caqli leh",
     "example": "Cabaayad madow cabbir M oo ka yar $70",
-    "another": "Jaakado ka yar $60"
+    "another": "Jaakado ka yar $60",
+    "privacy": "Asturnaanta",
+    "allow": "Oggolow inta aad halkan joogto",
+    "revoke": "Dami Gemini"
   },
   "Sort": {
     "nameAsc": "Magaca A ilaa Z",
@@ -72,6 +75,10 @@
     "try": "Wax kale raadi ama ka saar shaandhaynta.",
     "previous": "Hore",
     "next": "Xiga",
-    "page": "Bogga {page} ee {pages}"
+    "page": "Bogga {page} ee {pages}",
+    "apply": "Muuji natiijooyinka",
+    "more": "Muuji kuwo kale",
+    "visible": "{shown} ka mid ah {total} shay",
+    "loadError": "Alaabta lama soo bandhigi karin. Mar kale isku day."
   }
 }

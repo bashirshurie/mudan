@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "enabled": true,
-  "eyebrow": "New season",
-  "title": "The Dune Edit",
+  "eyebrow": "DISCOVER MUDAN",
+  "title": "The Art of Modesty",
   "tagline": "Elegance You Deserve.",
   "desktopImage": "images/dune-desktop.webp",
   "mobileImage": "images/dune-mobile.webp",
@@ -13,7 +13,7 @@
   },
   "shopTheLook": {
     "label": "Shop the look",
-    "description": "Pair the Hodan abaya with the Safa garbasaar in Merlot. Each piece is available separately.",
+    "description": "Pair the classic crepe abaya with the long chiffon garbasaar in Merlot. Each piece is available separately.",
     "products": [
       {
         "slug": "hodan-crepe-abaya",

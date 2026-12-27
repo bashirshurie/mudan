@@ -1,5 +1,6 @@
 'use client';
 
+import {digitsOnly} from '@/platform/phone';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Field, FieldLabel, FieldError, FieldGroup } from '@/components/ui/field';
@@ -44,7 +45,7 @@ interface CustomerAddress {
 interface AddressFormProps {
   countries: Country[];
   address?: CustomerAddress;
-  onSubmit: (data: AddressFormData & { id?: string }) => Promise<void>;
+  onSubmit: (data: Omit<AddressFormData, 'phoneNumber'> & { id?: string; phoneNumber?: string }) => Promise<void>;
   onCancel: () => void;
   isSubmitting: boolean;
 }
@@ -68,6 +69,9 @@ export function AddressForm({ countries, address, onSubmit, onCancel, isSubmitti
   });
 
   const handleFormSubmit = async (data: AddressFormData) => {
+    if (address && data.phoneNumber === address.phoneNumber && !digitsOnly(data.phoneNumber)) {
+      return onSubmit({...data, id: address.id, phoneNumber: undefined});
+    }
     await onSubmit(address ? { ...data, id: address.id } : data);
   };
 
@@ -78,7 +82,7 @@ export function AddressForm({ countries, address, onSubmit, onCancel, isSubmitti
           <Field className="col-span-2">
             <FieldLabel htmlFor="fullName">{t('fullName')}</FieldLabel>
             <Input
-              id="fullName"
+              id="fullName" placeholder="Ali Ahmed"
               {...register('fullName', { required: t('fullNameRequired') })}
               disabled={isSubmitting}
             />
@@ -108,7 +112,7 @@ export function AddressForm({ countries, address, onSubmit, onCancel, isSubmitti
           <Field>
             <FieldLabel htmlFor="city">{t('city')}</FieldLabel>
             <Input
-              id="city"
+              id="city" placeholder={t('cityExample')}
               {...register('city', { required: t('cityRequired') })}
               disabled={isSubmitting}
             />
@@ -156,12 +160,12 @@ export function AddressForm({ countries, address, onSubmit, onCancel, isSubmitti
           <Field className="col-span-2">
             <FieldLabel htmlFor="phoneNumber">{t('phoneNumberField')}</FieldLabel>
             <Input
-              id="phoneNumber" placeholder="DEMO-001"
-              type="text"
-              {...register('phoneNumber', { required: t('phoneRequired') })}
+              id="phoneNumber" placeholder="0612345678" type="tel" inputMode="numeric" autoComplete="tel"
+              aria-invalid={!!errors.phoneNumber} aria-describedby="address-phone-error"
+              {...register('phoneNumber', { required: t('phoneRequired'), validate: value => digitsOnly(value) || value === address?.phoneNumber || t('phoneInvalid') })}
               disabled={isSubmitting}
             />
-            <FieldError>{errors.phoneNumber?.message}</FieldError>
+            <FieldError id="address-phone-error">{errors.phoneNumber?.message}</FieldError>
           </Field>
         </div>
       </FieldGroup>

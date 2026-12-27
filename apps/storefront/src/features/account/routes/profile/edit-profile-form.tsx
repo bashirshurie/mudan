@@ -1,6 +1,7 @@
 'use client';
 
-import { useActionState, useEffect } from 'react';
+import {digitsOnly} from '@/platform/phone';
+import { useActionState, useEffect, useState } from 'react';
 import { updateCustomerAction } from './actions';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -18,6 +19,7 @@ interface EditProfileFormProps {
 
 export function EditProfileForm({ customer }: EditProfileFormProps) {
     const t = useTranslations('Account');
+    const [invalid, setInvalid] = useState(false);
     const [state, formAction, isPending] = useActionState(updateCustomerAction, undefined);
 
     useEffect(() => {
@@ -35,7 +37,7 @@ export function EditProfileForm({ customer }: EditProfileFormProps) {
                     {t('updatePersonalDetails')}
                 </CardDescription>
             </CardHeader>
-            <form id="edit-profile-form" action={formAction}>
+            <form id="edit-profile-form" action={formAction} onSubmit={e => { if (invalid) e.preventDefault(); }}>
                 <CardContent className="space-y-4">
                     <div className="space-y-2">
                         <Label htmlFor="firstName">{t('firstName')}</Label>
@@ -43,7 +45,7 @@ export function EditProfileForm({ customer }: EditProfileFormProps) {
                             id="firstName"
                             name="firstName"
                             type="text"
-                            placeholder="John"
+                            placeholder="Ali"
                             defaultValue={customer?.firstName || ''}
                             required
                             disabled={isPending}
@@ -55,7 +57,7 @@ export function EditProfileForm({ customer }: EditProfileFormProps) {
                             id="lastName"
                             name="lastName"
                             type="text"
-                            placeholder="Doe"
+                            placeholder="Ahmed"
                             defaultValue={customer?.lastName || ''}
                             required
                             disabled={isPending}
@@ -64,10 +66,14 @@ export function EditProfileForm({ customer }: EditProfileFormProps) {
                     <div className="space-y-2">
                         <Label htmlFor="phoneNumber">{t('profilePhone')}</Label>
                         <Input id="phoneNumber" name="phoneNumber" type="tel" autoComplete="tel"
-                               maxLength={40} defaultValue={customer?.phoneNumber ?? ''} disabled={isPending} />
+                               inputMode="numeric" placeholder="0612345678" aria-invalid={invalid}
+                               aria-describedby={invalid ? 'phone-error' : undefined}
+                               onChange={e => setInvalid(!digitsOnly(e.target.value) && e.target.value !== customer?.phoneNumber)}
+                               defaultValue={customer?.phoneNumber ?? ''} disabled={isPending} />
+                        {invalid && <p id="phone-error" role="alert">{t('phoneInvalid')}</p>}
                     </div>
                     {state?.error && (
-                        <div className="text-sm text-destructive">
+                        <div role="alert" className="text-sm text-destructive">
                             {state.error}
                         </div>
                     )}

@@ -1,6 +1,6 @@
 {
   "Account": {
-    "profilePhone": "Phone number with country code (optional)",
+    "profilePhone": "Phone number (optional)",
     "preferences": {
       "title": "Communication preferences",
       "notice": "You can change these choices at any time. They do not verify your number or affect your orders.",
@@ -131,6 +131,8 @@
       "verifyingDesc": "Please wait while we verify your email address."
     },
     "addressActions": "Address actions",
-    "name": "Name"
+    "name": "Name",
+    "phoneInvalid": "Enter up to 40 digits (0–9) without spaces or punctuation.",
+    "cityExample": "Mogadishu"
   }
 }

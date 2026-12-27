@@ -3,6 +3,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
+    container-type: inline-size;
     padding: clamp(1rem, 2.2vw, 2rem);
     max-width: 82rem;
     margin: auto;
@@ -49,3 +50,26 @@
 .br-key span + span::before { border-top: 2px dashed var(--br-teal); }
 .mudan-reports .recharts-wrapper { font-size: .75rem; }
 .mudan-reports .recharts-cartesian-axis-tick-value { fill: var(--muted-foreground); }
+
+.mudan-kpis {
+    display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .85rem;
+    font-variant-numeric: tabular-nums;
+}
+.mudan-kpis > div {
+    display: flex; flex-direction: column; justify-content: center; gap: .3rem;
+    padding: 1rem; border-radius: .85rem; border: 1px solid var(--border);
+    background: var(--card); overflow-wrap: anywhere;
+}
+.mudan-kpis span { font-size: .82rem; font-weight: 500; }
+.mudan-kpis strong { color: var(--primary); font-size: clamp(1.25rem,2.5cqi,1.85rem); letter-spacing: -.035em; }
+.mudan-kpis small { font-size: .76rem; color: var(--muted-foreground); }
+.mudan-reports .mudan-kpis > div:last-child { background: var(--primary); color: var(--primary-foreground); }
+.mudan-reports .mudan-kpis > div:last-child :is(strong,small) { color: inherit; }
+.mudan-reports :is(form,.br-scroll thead th) { background: color-mix(in srgb, var(--primary) 5%, var(--card)); }
+.mudan-reports form { padding: .8rem; gap: .8rem; border-radius: .75rem; }
+.mudan-reports tbody tr:hover { background: var(--muted); }
+@container (max-width: 800px) { .mudan-reports .mudan-kpis { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@container (max-width: 380px) {
+    .mudan-reports .mudan-kpis { gap: .45rem; }
+    .mudan-reports .mudan-kpis > div { padding: .65rem; }
+}

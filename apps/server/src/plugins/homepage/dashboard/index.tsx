@@ -1,9 +1,14 @@
 import {registerMudanAdmin} from './mudan-admin';
-import {api, defineDashboardExtension, useChannel} from './host.js';
+import {api, defineDashboardExtension, useChannel, usePermissions} from './host.js';
 import {useEffect, useState} from 'react';
 
 type Look = {productId: string; color: string};
 const localized = ['eyebrow','title','tagline','alt','actionLabel','featuredHeading','lookLabel','lookDescription'] as const;
+const copyLabels = {
+    eyebrow: 'Intro line', title: 'Banner title', tagline: 'Tagline', alt: 'Image description',
+    actionLabel: 'Button label', featuredHeading: 'Featured section title',
+    lookLabel: 'Look heading', lookDescription: 'Look description',
+};
 type Page = {
     so?: Partial<Record<(typeof localized)[number], string>>;
     published: boolean; bannerVisible: boolean;
@@ -20,7 +25,7 @@ async function choices<T>(entity: 'products'|'assets', fields: string) {
     const items:T[]=[];
     for (;;) {
         const result=await api.query<Record<string,{items:T[];totalItems:number}>>(
-            `query Choices($skip:Int!){${entity}(options:{skip:$skip,take:100}){totalItems items{${fields}}}}`,
+            `query Choices($skip:Int!){${entity}(options:{skip:$skip,take:100,sort:{id:ASC}}){totalItems items{${fields}}}}`,
             {skip:items.length},
         );
         items.push(...result[entity].items);
@@ -37,6 +42,7 @@ function HomepageEditor() {
     const [products,setProducts]=useState<Item[]>([]);
     const [assets,setAssets]=useState<Image[]>([]);
     const [message,notify]=useState('Loading…');
+    const [language,setLanguage]=useState<'en'|'so'>('en');
     const [busy,setBusy]=useState(false);
     useEffect(()=>{
         let current=true;
@@ -49,6 +55,8 @@ function HomepageEditor() {
         return ()=>{current=false;};
     },[]);
     if (!page) return <p className="p-6">{message}</p>;
+    const preview=language==='so'?{...page,...page.so}:page;
+    const dirty=JSON.stringify(page)!==JSON.stringify(saved);
     const patch=(changes:Partial<Page>)=>{setPage({...page,...changes});notify('Unsaved changes');};
     const field='w-full rounded-md border bg-background p-2 text-sm';
     function input(key:keyof Page,label:string) {
@@ -59,12 +67,20 @@ function HomepageEditor() {
     }
     function imageSelect(key:'desktopId'|'mobileId',label:string) {
         const image=assets.find(a=>a.id===page![key]);
-        return <label className="grid gap-2 text-sm">{label}
+        return <label className="mudan-art">{label}
             <select className={field} required value={page![key]} onChange={e=>patch({[key]:e.target.value})}>
                 <option value="">Choose an image</option>
                 {assets.map(a=><option key={a.id} value={a.id}>{a.name}</option>)}
             </select>
-            {image && <img className="h-28 w-full rounded-md object-contain bg-muted" src={image.preview} alt={image.name}/>}
+            <div className="mudan-frame" data-mobile={key==='mobileId'}>
+                {image ? <>
+                    <img src={image.preview} alt={preview.alt}/>
+                    <div lang={language}>
+                        <small>{preview.eyebrow}</small><b>{preview.title}</b>
+                        <span>{preview.tagline}</span><em>{preview.actionLabel}</em>
+                    </div>
+                </> : <span>Choose an image to preview</span>}
+            </div>
         </label>;
     }
     const colors=(id:string)=>products.find(p=>p.id===id)?.optionGroups.find(g=>g.name==='Color')?.options??[];
@@ -100,8 +116,8 @@ function HomepageEditor() {
             </select>
         </>;
     }
-    return <form className="mx-auto grid max-w-4xl gap-6 p-6" onSubmit={async event=>{
-        event.preventDefault();setBusy(true);
+    return <form className="mudan-home" onSubmit={async event=>{
+        event.preventDefault();if (busy || !dirty) return; setBusy(true);
         try{
             if(JSON.stringify(await loadPage())!==JSON.stringify(saved)) {
                 notify('Another edit was saved. Refresh before editing.');return;
@@ -113,27 +129,46 @@ function HomepageEditor() {
         }catch{notify('Save failed. Check permissions and try again.');}finally{setBusy(false);}
     }}>
         <header className="flex flex-wrap items-center justify-between gap-4">
-            <h1 className="text-2xl font-semibold">MUDAN homepage</h1>
-            <span role="status">{message}</span>
-            <button disabled={busy} className="rounded-md bg-primary px-4 py-2 text-primary-foreground" type="submit">Save homepage</button>
+            <div><h1 className="text-2xl font-semibold">Homepage</h1>
+                <p>Saved version · {saved?.published ? saved.bannerVisible ? 'Published with banner' : 'Published without banner' : 'Unpublished'}</p>
+            </div>
+            <span role="status">{busy ? 'Saving…' : message}</span>
+            <button disabled={busy || !dirty} className="rounded-md bg-primary px-4 py-2 text-primary-foreground" type="submit">
+                {!page.published && saved?.published ? 'Unpublish homepage' : page.published && !saved?.published ? 'Publish homepage' : 'Save homepage'}
+            </button>
         </header>
         <fieldset disabled={busy} className="grid gap-4">
-            <div className="flex gap-6">
+            <div className="mudan-publish">
                 <label><input type="checkbox" checked={page.published} onChange={e=>patch({published:e.target.checked})}/> Published</label>
                 <label><input type="checkbox" checked={page.bannerVisible} onChange={e=>patch({bannerVisible:e.target.checked})}/> Show banner</label>
+                <p>{!page.published ? 'Saving hides this homepage in both languages.' :
+                    page.bannerVisible ? 'Saving updates both languages.' : 'Saving hides the banner in both languages.'}</p>
             </div>
+            <section>
+                <div className="mudan-preview-head">
+                    <h2>Banner preview</h2>
+                    <div>{(['en','so'] as const).map(lang => <button type="button" key={lang}
+                        aria-pressed={lang===language} onClick={() => setLanguage(lang)}>{lang==='so'?'Somali':'English'}</button>)}</div>
+                </div>
+                <div className="mudan-previews">
+                    {imageSelect('desktopId','Desktop · 3:1')}{imageSelect('mobileId','Mobile · 4:5')}
+                </div>
+                <p>Approximate layout · Check text, faces and the logo before saving.</p>
+            </section>
+            <section><h2>English banner</h2>
             <div className="grid gap-4 md:grid-cols-2">
-                {input('eyebrow','Eyebrow')}{input('title','Banner title')}{input('tagline','Tagline')}{input('alt','Image alt text')}
-                {imageSelect('desktopId','Desktop image')}{imageSelect('mobileId','Mobile image')}
+                {input('eyebrow','Intro line')}{input('title','Banner title')}{input('tagline','Tagline')}{input('alt','Image alt text')}
                 {input('actionLabel','Button label')}{input('target','Internal link (/search, /product/slug, /collection/slug or /campaigns/slug)')}
             </div>
-            <h2 className="text-lg font-semibold">Shop the look</h2>
+            </section>
+            <section><h2>Shop the look</h2>
+            <p>Only link confirmed items in the photograph. Leave this list empty to hide the link.</p>
             {input('lookLabel','Link heading')}{input('lookDescription','Look description')}{picker('look')}
-            <h2 className="text-lg font-semibold">Featured products</h2>
+            </section><section><h2>Featured products</h2>
             {input('featuredHeading','Section title')}{picker('featured')}
-            <h2 className="text-lg font-semibold">Somali copy</h2>
+            </section><section><h2>Somali copy</h2><p>Blank fields use the English text.</p>
             <div className="grid gap-4 md:grid-cols-2">
-                {localized.map(key => <label className="grid gap-1 text-sm" key={key}>{key}
+                {localized.map(key => <label className="grid gap-1 text-sm" key={key}>{copyLabels[key]}
                     <input className={field} lang="so" maxLength={250} placeholder={page[key]}
                         value={page.so?.[key] ?? ''} onChange={e=>{
                             const so={...page.so};
@@ -142,12 +177,15 @@ function HomepageEditor() {
                         }}/>
                 </label>)}
             </div>
+            </section>
         </fieldset>
     </form>;
 }
 
 function HomepageRoute() {
     const {activeChannel}=useChannel();
+    const {hasPermissions}=usePermissions();
+    if (!hasPermissions(['ManageHomepage'])) return <p className="p-6">Homepage access unavailable for this channel.</p>;
     return activeChannel?<HomepageEditor key={activeChannel.id}/>:null;
 }
 defineDashboardExtension({

@@ -1,6 +1,8 @@
 'use server';
 
-import {mutate} from '@/platform/vendure/api';
+import {digitsOnly} from '@/platform/phone';
+import {query, mutate} from '@/platform/vendure/api';
+import {graphql} from '@/platform/vendure/graphql';
 import {UpdateCustomerPasswordMutation, UpdateCustomerMutation, RequestUpdateCustomerEmailAddressMutation} from '@/features/account/graphql';
 import {revalidatePath} from 'next/cache';
 import {getLocale, getTranslations} from 'next-intl/server';
@@ -45,8 +47,12 @@ export async function updateCustomerAction(prevState: { error?: string; success?
     const t = await getTranslations('Errors');
     const firstName = formData.get('firstName') as string;
     const lastName = formData.get('lastName') as string;
-    const phoneNumber = String(formData.get('phoneNumber') ?? '').trim();
-    if (phoneNumber.length > 40) return {error: t('failedUpdateCustomer')};
+    let phoneNumber = String(formData.get('phoneNumber') ?? '') as string | undefined;
+    if (phoneNumber && !digitsOnly(phoneNumber)) {
+        const current = await query(graphql(`query ExistingPhone { activeCustomer { phoneNumber } }`), undefined, {useAuthToken:true});
+        if (current.data.activeCustomer?.phoneNumber !== phoneNumber) return {error: (await getTranslations('Account'))('phoneInvalid')};
+        phoneNumber = undefined;
+    }
 
     if (!firstName || !lastName) {
         return {error: t('firstLastNameRequired')};

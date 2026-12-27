@@ -22,6 +22,8 @@ export function groups(selected: Facet[]) {
     return byKind;
 }
 
+// Retained as a reference for the original grouping and pagination regression suite.
+// Production pages use Vendure catalogPage and never materialize this list.
 export function buildSearchInput(params: Params, selected: Facet[], collectionSlug?: string) {
     const filters = groups(selected);
     filters.delete('price');
@@ -35,7 +37,6 @@ export function buildSearchInput(params: Params, selected: Facet[], collectionSl
     };
 }
 
-// The drawer previews the full result set, even if the current URL shows one page.
 export function matching<T extends Item>(items: T[], selected: Facet[], hits?: Set<string>) {
     const filters = groups(selected);
     return items.flatMap(item => {

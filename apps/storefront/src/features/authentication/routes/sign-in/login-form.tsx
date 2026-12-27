@@ -60,11 +60,12 @@ export function LoginForm({redirectTo}: LoginFormProps) {
             }
 
             const intent = redirectTo === saveFlow ? pendingSave() : undefined;
-            clearPending();
             try {
                 const result = await loginAction(undefined, formData, intent);
-                if (result.path) finishLogin(locale, result.path, result.notice, intent);
-                else {
+                if (result.path) {
+                    clearPending();
+                    finishLogin(locale, result.path, result.notice, intent);
+                } else {
                     setFailed(true);
                     setServerError(result.error ?? t('tryAgain'));
                 }
@@ -94,7 +95,7 @@ export function LoginForm({redirectTo}: LoginFormProps) {
                                     <FormControl>
                                         <Input
                                             type="email"
-                                            placeholder="student@example.invalid"
+                                            placeholder="ali@example.com"
                                             disabled={isPending}
                                             {...field}
                                         />
@@ -132,7 +133,7 @@ export function LoginForm({redirectTo}: LoginFormProps) {
                         />
 
                         {serverError && (
-                            <div className="text-sm text-destructive">
+                            <div role="alert" className="text-sm text-destructive">
                                 {serverError}
                             </div>
                         )}

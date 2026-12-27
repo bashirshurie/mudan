@@ -5,8 +5,8 @@ function copy(ctx: RequestContext, path: string, en: string, so: string) {
     const somali = ctx.languageCode === 'so';
     return {
         title: somali ? so : en,
-        notice: somali ? 'Tijaabo jaamacadeed oo keliya. Lacag dhab ah lama bixinayo.' :
-            'University simulation only. No real payment.',
+        notice: somali ? 'Dalabka waa tijaabo. Lacag dhab ah lama bixinayo.' :
+            'Orders and payments are simulated. No money is collected.',
         url: 'http://127.0.0.1:3001' + (somali ? '/so/' : '/en/') + path,
     };
 }

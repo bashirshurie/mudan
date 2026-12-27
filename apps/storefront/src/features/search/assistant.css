@@ -1,8 +1,97 @@
 .mudan.guide-launch {
-    background: var(--tint);
-    border-block-end: 1px solid var(--line);
+    --edge: 24px;
+    --diameter: 56px;
+    --right: calc(var(--edge) + env(safe-area-inset-right, 0px));
+    --bottom: calc(var(--edge) + env(safe-area-inset-bottom, 0px));
+    position: fixed;
+    z-index: 4;
+    right: var(--right);
+    bottom: var(--bottom);
+    pointer-events: none;
 }
-.mudan .guide-open,
+.mudan .guide-open {
+    pointer-events: auto;
+    position: relative;
+    bottom: var(--lift, 0px);
+    right: var(--inset, 0px);
+    display: grid;
+    place-items: center;
+    width: var(--diameter);
+    height: var(--diameter);
+    border-radius: 50%;
+    background: var(--wine);
+    color: white;
+    box-shadow: 0 4px 16px #35151c33, 0 1px 4px #35151c1a;
+    transition: background-color 160ms, box-shadow 160ms;
+}
+.mudan .guide-open span {
+    display: none;
+    position: absolute;
+    right: calc(100% + 10px);
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: var(--dark);
+    font-size: .89rem;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.mudan .guide-open:focus-visible span {
+    display: block;
+}
+@media (hover: hover) {
+    .mudan .guide-open:hover {
+        background: var(--dark);
+        box-shadow: 0 5px 18px #35151c42;
+    }
+    .mudan .guide-open:hover span { display: block; }
+}
+body:has(dialog[open]) .guide-open {
+    opacity: 0;
+    pointer-events: none;
+}
+.guide-launch dialog.drawer {
+    pointer-events: auto;
+    inset: auto var(--right) var(--bottom) auto;
+    margin: 0;
+    width: min(410px, calc(100% - 2 * var(--right)));
+    height: min(640px, calc(100dvh - 2 * var(--bottom)));
+    border-radius: 20px;
+    box-shadow: 0 12px 48px #35151c33;
+}
+.guide-launch dialog.drawer::backdrop {
+    background: #21131738;
+}
+.guide-launch .panel-head h2 {
+    font-size: 1.65rem;
+}
+.guide-launch .guide-top {
+    max-height: 30dvh;
+    overflow-y: auto;
+    flex: none;
+}
+.guide-launch .guide-top:has(details[open]) {
+    align-items: flex-start;
+}
+.guide-launch .guide-log {
+    min-height: 90px;
+}
+.guide-launch .guide-consent summary {
+    gap: 8px;
+}
+@media (max-width: 850px) {
+    .mudan.guide-launch {
+        --edge: 16px;
+        --diameter: 48px;
+    }
+    .guide-launch dialog.drawer {
+        inset: auto 0 0;
+        width: 100%;
+        height: min(720px, 92dvh);
+        padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+        border-radius: 20px 20px 0 0;
+    }
+    .guide-launch dialog.drawer::backdrop { background: #21131770; }
+}
 .mudan .guide-reset {
     display: flex;
     gap: 8px;
@@ -11,9 +100,8 @@
     font-weight: 700;
     font-size: 0.89rem;
     min-height: 40px;
-    margin: auto;
+    flex-shrink: 0;
 }
-.mudan .guide-open:hover,
 .mudan .guide-reset:hover {
     text-decoration: underline;
 }
@@ -25,13 +113,8 @@
     background: var(--tint);
     padding: 8px 22px;
 }
-.mudan .guide-reset {
-    margin: 0;
-    flex-shrink: 0;
-}
 .mudan .guide-log {
     flex: 1;
-    min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 8px 22px 20px;
@@ -176,17 +259,12 @@
     margin: 6px 0;
 }
 .mudan .guide-consent {
-    display: flex;
+    display: block;
     gap: 9px;
     align-items: flex-start;
 }
-.mudan .guide-consent input {
-    accent-color: var(--wine);
-    flex: none;
-    width: 18px;
-    height: 18px;
-    min-height: 0;
-}
+.mudan .guide-consent summary {cursor: pointer; padding-block: 8px;}
+.mudan .guide-consent p {max-width: 52ch; margin-bottom: 8px;}
 .mudan .guide-search {
     margin: 0 0 20px;
     max-width: 760px;

@@ -1,3 +1,4 @@
+import { PrivateRegistrationPlugin, PrivateCustomerStrategy, privateSettings } from './plugins/demo/registration.plugin';
 import { DemoCheckoutPlugin, cashHandoff, cash, mobile, demoRate, demoProcess, receiptAccess } from './plugins/demo/checkout.plugin';
 import { defaultOrderProcess, defaultFulfillmentProcess, defaultShippingCalculator } from '@vendure/core';
 import { HomepagePlugin } from './plugins/homepage/homepage.plugin';
@@ -7,6 +8,8 @@ import { BusinessReportsPlugin } from './plugins/reports/reports.plugin';
 import { CampaignsPlugin } from './plugins/campaigns/campaigns.plugin';
 import { DEFAULT_CHANNEL_CODE } from '@vendure/common/lib/shared-constants';
 import {
+    LanguageCode,
+    NativeAuthenticationStrategy,
     dummyPaymentHandler,
     DefaultJobQueuePlugin,
     DefaultSchedulerPlugin,
@@ -33,6 +36,8 @@ if (serverPort !== 3000 || origins.length !== localOrigins.length || !localOrigi
     throw new Error('Expected the local MUDAN server and database. Check apps/server/.env.');
 }
 
+const nativeShop = new NativeAuthenticationStrategy();
+
 export const config: VendureConfig = {
     defaultChannelToken: DEFAULT_CHANNEL_CODE,
     apiOptions: {
@@ -47,6 +52,8 @@ export const config: VendureConfig = {
         },
     },
     authOptions: {
+        requireVerification: true,
+        shopAuthenticationStrategy: [nativeShop, new PrivateCustomerStrategy(nativeShop)],
         tokenMethod: ['bearer', 'cookie'],
         superadminCredentials: {
             identifier: process.env.SUPERADMIN_USERNAME,
@@ -75,20 +82,21 @@ export const config: VendureConfig = {
     },
     customFields: {
         Product: [
-            { name: 'localFabric', type: 'localeString', nullable: true },
-            { name: 'localCare', type: 'localeText', nullable: true },
-            { name: 'localAlt', type: 'localeString', nullable: true },
-            { name: 'fabric', type: 'string', nullable: true },
-            { name: 'care', type: 'text', nullable: true },
-            { name: 'dimensions', type: 'string', nullable: true },
-            { name: 'imageAlt', type: 'string', nullable: true },
-            { name: 'shownColor', type: 'string', nullable: true },
+            { name: 'localFabric', label: [{ languageCode: LanguageCode.en, value: 'Fabric in this language' }], type: 'localeString', nullable: true },
+            { name: 'localCare', label: [{ languageCode: LanguageCode.en, value: 'Care instructions in this language' }], type: 'localeText', nullable: true },
+            { name: 'localAlt', label: [{ languageCode: LanguageCode.en, value: 'Image description in this language' }], type: 'localeString', nullable: true },
+            { name: 'fabric', label: [{ languageCode: LanguageCode.en, value: 'Fabric (default)' }], type: 'string', nullable: true },
+            { name: 'care', label: [{ languageCode: LanguageCode.en, value: 'Care instructions (default)' }], type: 'text', nullable: true },
+            { name: 'dimensions', label: [{ languageCode: LanguageCode.en, value: 'Measurements' }], type: 'string', nullable: true },
+            { name: 'imageAlt', label: [{ languageCode: LanguageCode.en, value: 'Image description (default)' }], type: 'string', nullable: true },
+            { name: 'shownColor', label: [{ languageCode: LanguageCode.en, value: 'Colour in the photograph' }], type: 'string', nullable: true },
         ],
         ProductOption: [
-            { name: 'swatch', type: 'string', nullable: true, pattern: '^#[0-9a-fA-F]{6}$' },
+            { name: 'swatch', label: [{ languageCode: LanguageCode.en, value: 'Colour swatch (hex code)' }], type: 'string', nullable: true, pattern: '^#[0-9a-fA-F]{6}$' },
         ],
     },
     plugins: [
+        PrivateRegistrationPlugin.init(privateSettings(process.env)),
         HomepagePlugin, DemoCheckoutPlugin, FavoritesPlugin, CustomerCarePlugin, BusinessReportsPlugin,
         CampaignsPlugin,
         SeoPlugin.init({ assetUrlPrefix, storefront: localOrigins[1] }),

@@ -418,7 +418,7 @@ defineDashboardExtension({
         id: 'mudan-seo-' + kind,
         title: 'Search and sharing',
         requiresPermission: 'ReadSeo',
-        location: { pageId: kind + '-detail', column: 'main', position: { blockId: 'main-form', order: 'after' } },
+        location: { pageId: kind + '-detail', column: 'main', position: { blockId: kind === 'product' ? 'custom-fields' : 'main-form', order: 'after' } },
         shouldRender: (ctx) => !!ctx.entity?.id,
         component: ({ context }) => <Seo record={kind + ':' + context.entity.id} />,
     })),

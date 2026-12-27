@@ -72,6 +72,8 @@
     "out": "Wuu dhammaaday",
     "care": "Marada iyo daryeelkeeda",
     "delivery": "Gaadhsiinta iyo celinta",
-    "neutral": "Cabaayad kareeb ah oo si dabacsan u dhacaysa."
+    "neutral": "Cabaayad kareeb ah oo si dabacsan u dhacaysa.",
+    "zoom": "Weynee sawirka",
+    "view": "{name}, sawirka {number} ee {total}"
   }
 }

@@ -1,0 +1,28 @@
+name: Manual staging deployment
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Approved full main commit SHA
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  stage:
+    if: github.event.repository.private && github.ref == 'refs/heads/main' && inputs.revision == github.sha && vars.STAGING_ENABLED == 'true'
+    environment: private-staging
+    runs-on: [self-hosted, linux, mudan-staging]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate and activate the prebuilt approved release
+        env:
+          RELEASE: ${{ github.sha }}
+        run: |
+          set -eu
+          test -f /etc/mudan/approved/"$RELEASE"
+          for f in server.env web.env db-admin.secret tls; do ln -s "/etc/mudan/$f" "deploy/$f"; done
+          docker compose -f deploy/compose.yaml --profile staging config -q
+          docker compose -f deploy/compose.yaml --profile staging up --no-build --wait

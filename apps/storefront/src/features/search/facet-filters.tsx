@@ -4,17 +4,17 @@ import {useTranslations} from 'next-intl';
 import {useEffect, useRef, useState, useTransition, type ReactNode} from 'react';
 import {usePathname, useRouter} from '@/platform/i18n/navigation';
 import {Icon, Panel} from '@/components/ui/mudan';
-import {choices, matching, prices, type Facet, type Item, type Params} from './search-helpers';
+import {choices, prices, type Facet, type Params} from './search-helpers';
 import {sizeOrder} from '@/features/products/options';
 import type {Part} from './shopping-data';
 
 
 type Props = {
     children: ReactNode; facets: Facet[]; params: Params; collection?: string;
-    preview: Item[]; page: number; pages: number; count: number; curated: boolean; parts?: Part[];
+    page: number; pages: number; count: number; curated: boolean; parts?: Part[];
 };
 
-export function FacetFilters({children, facets, params, collection, preview, count, page, pages, curated, parts}: Props) {
+export function FacetFilters({children, facets, params, collection, count, page, curated, parts}: Props) {
     const t = useTranslations('Browse');
     const sorts = [
         ['newest', t('newest'), t('sort')],
@@ -34,7 +34,6 @@ export function FacetFilters({children, facets, params, collection, preview, cou
     const term = typeof params.q === 'string' ? params.q.trim() : '';
     const options = curated ? [['', t('featured'), t('sort')], ...sorts] : sorts;
     const changed = active.length || sort || term;
-    const total = draft ? matching(preview, draft).length : 0;
 
     useEffect(() => {
         if (!sorting) return;
@@ -108,7 +107,7 @@ export function FacetFilters({children, facets, params, collection, preview, cou
             </div>
             <div className="bottom">
                 <button className="primary full" onClick={() => navigate(draft)} aria-live="polite">
-                    {t('show', {count:total})}
+                    {t('apply')}
                 </button>
                 <button className="link" onClick={() => setDraft([])}>{t('reset')}</button>
             </div>
@@ -130,10 +129,6 @@ export function FacetFilters({children, facets, params, collection, preview, cou
             <p>{t('try')}</p>
             <button className="primary" disabled={pending} onClick={() => navigate([], '', 1, '')}>{t('reset')}</button>
         </div>}
-        {pages > 1 && <div className="row pagination">
-            <button disabled={pending || page === 1} onClick={() => navigate(active, sort, page - 1)}>{t('previous')}</button>
-            <span>{t('page',{page,pages})}</span>
-            <button disabled={pending || page === pages} onClick={() => navigate(active, sort, page + 1)}>{t('next')}</button>
-        </div>}
+
     </>;
 }

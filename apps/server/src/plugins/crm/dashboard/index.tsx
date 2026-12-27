@@ -7,7 +7,7 @@ type Task = {
     id: string; customerId: string; customer: string; subject: string; dueDate: string; overdue: boolean;
     creator: string; actor: string; createdAt: string; updatedAt: string; completedAt: string | null;
 };
-type Detail = { id: string; createdAt: string; updatedAt: string; user?: { verified: boolean } };
+type Detail = { emailAddress?: string; phoneNumber?: string; id: string; createdAt: string; updatedAt: string; user?: { verified: boolean } };
 type Overview = {
     sales?: { count: number; latest?: { id: string; code: string; state: string };
         payments: { amount: string; currencyCode: string }[] };
@@ -142,7 +142,12 @@ function CustomerOverview({ entity }: { entity: Detail }) {
     return <div className="mudan-care grid gap-3 text-sm">
         <div className="care-summary">
             <div><small>Customer since</small><strong>{date(entity.createdAt)}</strong>
-                {!entity.user && <p>Guest · no account</p>}</div>
+                <p>{!entity.user ? 'Guest · no account' : entity.user.verified ? 'Verified account' : 'Registered · email unverified'}</p>
+            </div>
+            <div><small>Contact on file</small>
+                <p>{entity.emailAddress || 'No email saved'}</p>
+                <p>{entity.phoneNumber || 'No phone saved'}</p>
+            </div>
             {sales && <>
                 <div><small>Placed orders</small><strong>{sales.count}</strong>
                     {sales.latest ? <p><Link to="/orders/$id" params={{ id: sales.latest.id }}>{sales.latest.code}</Link>

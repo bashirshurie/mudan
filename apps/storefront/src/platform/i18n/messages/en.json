@@ -3,7 +3,7 @@
     "loading": "Loading...",
     "sending": "Sending...",
     "sku": "SKU",
-    "siteDescription": "{siteName} modest wear. Private university demonstration."
+    "siteDescription": "{siteName} modest wear. Explore abayas, jackets and garbasaar."
   },
   "Errors": {
     "fieldsRequired": "All fields are required",
@@ -41,10 +41,10 @@
     "more": "More pages"
   },
   "Demo": {
-    "notice": "University simulation · Use fictional details only",
+    "notice": "Simulated checkout · Use fictional details only",
     "policy": "No real payment or delivery. Demo returns within seven days.",
     "guest": "Continue as guest",
-    "sample": "Use sample details",
+    "sample": "Use fictional details",
     "city": "Mogadishu",
     "saved": "Choose a saved address",
     "scenario": "Simulate a mobile payment",
@@ -58,10 +58,10 @@
     "invalid": "Enter both names, a valid email and a street of at least four characters for delivery.",
     "changed": "Your bag or total changed. Check your bag and review again.",
     "stock": "Stock has changed. Edit your bag before trying again.",
-    "conflict": "This email is in use. Sign in or use another sample address.",
+    "conflict": "This email is in use. Sign in or use another fictional address.",
     "decline": "Demo payment declined. Choose another outcome and retry.",
     "error": "Demo payment could not be confirmed. Check your bag before retrying.",
-    "policyLong": "University simulation only. Mogadishu delivery takes 1–2 days. Pickup in Hodan is free. Demo returns within seven days.",
+    "policyLong": "Payments and delivery are simulated. Mogadishu delivery takes 1–2 days. Pickup in Hodan is free. Demo returns within seven days.",
     "greeting": "Hi, {name}",
     "stockLimit": "Only available stock can be added. Check the updated bag.",
     "more": "Continue shopping",

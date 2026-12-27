@@ -2,6 +2,8 @@ import { Inject, Injectable } from '@nestjs/common';
 import { Channel, ProductVariantService, RequestContext, TransactionalConnection } from '@vendure/core';
 import { optionsToken } from './budget';
 import { Filters, Intent, normalize, policy } from './intent';
+import { pageQuery, CatalogInput } from './page';
+import { Settings } from './intent';
 import { Options } from './provider';
 
 // Join both channel memberships, exact translation and currency before loading Vendure prices.
@@ -40,7 +42,7 @@ JOIN LATERAL (
 LEFT JOIN asset_channels_channel ac ON ac."assetId"=coalesce(v."featuredAssetId",p."featuredAssetId") AND ac."channelId"=$1
 LEFT JOIN asset a ON a.id=ac."assetId"
 WHERE v.enabled AND v."deletedAt" IS NULL
-ORDER BY v.id LIMIT 1001`;
+`;
 type Pair = { color: string; size: string };
 export type Row = {
     id: string;
@@ -120,6 +122,8 @@ export function card(hit: Hit, base: string) {
     };
 }
 
+export class NarrowRequest extends Error {}
+
 @Injectable()
 export class ShoppingCatalog {
     constructor(
@@ -127,12 +131,27 @@ export class ShoppingCatalog {
         private variants: ProductVariantService,
         @Inject(optionsToken) private options: Options,
     ) {}
+    async page(ctx: RequestContext, input: CatalogInput, synonyms: Settings['synonyms']) {
+        const {sql, values, parts} = pageQuery(String(ctx.channelId), ctx.languageCode, ctx.currencyCode, input, synonyms);
+        const rows: {id: string; variants: string[]; total: number}[] =
+            await this.db.getRepository(ctx, Channel).query(sql, values);
+        const count = rows[0]?.total ?? 0;
+        const pages = Math.max(1, Math.ceil(count / input.take));
+        return {count, pages, page: Math.min(input.page, pages), parts,
+            items: rows.map(({id, variants}) => ({id, variants}))};
+    }
     async find(ctx: RequestContext, intent: Intent) {
         if (ctx.currencyCode !== 'USD' || !['en', 'so'].includes(ctx.languageCode) || intent.ambiguous) return [];
-        const rows: Row[] = await this.db
-            .getRepository(ctx, Channel)
-            .query(catalogSql, [ctx.channelId, ctx.languageCode, ctx.currencyCode]);
-        if (rows.length > 1000) throw new Error('Shopping catalog exceeds the local limit.');
+        // Apply constraints before the cap. Never treat a truncated set as complete.
+        const f = intent.filters;
+        const scoped = 'SELECT * FROM (' + catalogSql + ') supplied WHERE ' +
+            "($4::text IS NULL OR category=$4) AND ($5::text IS NULL OR codes->>'color'=$5) " +
+            "AND ($6::text IS NULL OR codes->>'size'=$6) AND NOT EXISTS " +
+            "(SELECT FROM unnest($7::text[]) word WHERE strpos(lower(name||' '||replace(slug,'-',' ')),word)=0) " +
+            'ORDER BY id::int LIMIT 257';
+        const rows: Row[] = await this.db.getRepository(ctx, Channel).query(scoped,
+            [ctx.channelId, ctx.languageCode, ctx.currencyCode, f.category, f.color, f.size, f.term?.split(' ') ?? []]);
+        if (rows.length > 256) throw new NarrowRequest();
         const list = rows.filter((r) => eligible(r, intent.filters));
         const hits: Hit[] = [];
         for (let i = 0; i < list.length; i += 32) {

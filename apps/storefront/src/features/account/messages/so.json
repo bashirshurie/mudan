@@ -1,6 +1,6 @@
 {
   "Account": {
-    "profilePhone": "Lambarka telefoonka oo leh summadda waddanka (ikhtiyaari)",
+    "profilePhone": "Lambarka telefoonka (ikhtiyaari)",
     "preferences": {
       "title": "Fariimaha aad rabto",
       "notice": "Doorashooyinkan waad beddeli kartaa wakhti kasta. Ma xaqiijiyaan lambarkaaga, dalabyadaadana waxba kama beddelaan.",
@@ -105,14 +105,14 @@
     "stateProvince": "Gobolka *",
     "postalCode": "Koodhka boostada *",
     "country": "Dalka *",
-    "phoneNumberField": "Telefoonka tijaabada *",
+    "phoneNumberField": "Lambarka telefoonka *",
     "fullNameRequired": "Geli magaca oo dhan",
     "streetRequired": "Geli cinwaanka waddada",
     "cityRequired": "Geli magaalada",
     "stateProvinceRequired": "Geli gobolka",
     "postalCodeRequired": "Geli koodhka boostada",
     "countryRequired": "Dooro dalka",
-    "phoneRequired": "Geli telefoonka tijaabada",
+    "phoneRequired": "Geli lambarka telefoonka",
     "verifyEmail": {
       "invalidLink": "Xidhiidhka xaqiijintu waa khaldan yahay",
       "invalidLinkDesc": "Xidhiidhku waa khaldan yahay ama wuu maqan yahay.",
@@ -131,6 +131,8 @@
       "verifyingDesc": "Sug inta aan xaqiijinayno iimaylkaaga."
     },
     "addressActions": "Maaraynta cinwaanka",
-    "name": "Magac"
+    "name": "Magac",
+    "phoneInvalid": "Geli tirooyin keliya (0–9), ugu badnaan 40.",
+    "cityExample": "Muqdisho"
   }
 }
