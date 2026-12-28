@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
     cacheComponents: true,
     // Keep the local course demonstration inspectable in raw HTML, even without JavaScript.
     htmlLimitedBots: /.*/,
+    // Keep storefront images on the current browser origin. The upstream is fixed.
+    async rewrites() {
+        return [{source: '/assets/:path*', destination: 'http://127.0.0.1:3000/assets/:path*'}];
+    },
     async headers() {
         return [{
             source: '/:path*',
@@ -20,6 +24,7 @@ const nextConfig: NextConfig = {
         // This is necessary to display images from your local Vendure instance
         dangerouslyAllowLocalIP: true,
         remotePatterns: [
+            {protocol: 'http', hostname: 'localhost', port: '3000', pathname: '/assets/**'},
             {
                 protocol: 'http',
                 hostname: '127.0.0.1',

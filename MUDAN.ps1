@@ -69,7 +69,9 @@ function Start-Component([string] $Name, [string] $Url = '') {
 }
 
 function Wait-Component([string] $Name, [string] $Url = '') {
-    $until = [DateTime]::UtcNow.AddSeconds(240)
+    # A cold Vendure start can exceed four minutes on the classroom machine.
+    # Keep checking the same managed process and fail immediately if it exits.
+    $until = [DateTime]::UtcNow.AddMinutes(10)
     do {
         $record = Get-ServiceRecord $Name
         if (!$record.Process) { throw "$Name is stopped. Check .local/logs/$Name.err.log." }
@@ -137,8 +139,8 @@ function Invoke-Launcher {
         if (Test-Ready $records.server) { Write-Output 'Dashboard served by Vendure on 3000' }
         return
     }
-    $dashboard = 'http://127.0.0.1:3000/dashboard/'
-    $shop = 'http://127.0.0.1:3001'
+    $dashboard = 'http://localhost:3000/dashboard/'
+    $shop = 'http://localhost:3001'
     if ($Action -eq 'check') {
         if (!(Test-Database)) { throw 'Local PostgreSQL is stopped.' }
         & $node $runner check
@@ -147,6 +149,9 @@ function Invoke-Launcher {
         Wait-Component worker
         Wait-Component storefront "$shop/en"
         Wait-Component storefront "$shop/so"
+        Wait-Component server 'http://127.0.0.1:3000/dashboard/'
+        Wait-Component storefront 'http://127.0.0.1:3001/en'
+        Wait-Component storefront 'http://127.0.0.1:3001/so'
         & $node (Join-Path $root 'scripts\shop-smoke.mjs')
         if ($LASTEXITCODE) { throw 'Shop API check failed.' }
         return

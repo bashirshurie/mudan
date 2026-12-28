@@ -8,6 +8,7 @@ const history = [
     'Favorites1797970000000',
     'CustomerCare1798000000000',
     'Campaigns1798010000000',
+    'OrderContact1798400000000',
 ];
 
 // The server and the worker must both refuse an unknown cluster before Vendure starts.
@@ -50,16 +51,20 @@ export async function verifyLocalDatabase(config: VendureConfig, beforeMigration
                 AND r.code = '__super_admin_role__' AND u.identifier = $1) AS initialized,
             to_regclass('public.mudan_campaign') IS NOT NULL AS campaigns,
             to_regclass('public.mudan_campaign_link') IS NOT NULL AS links,
+            (SELECT CASE WHEN data_type = 'character varying' AND character_maximum_length = 180
+                AND is_nullable = 'YES' AND column_default IS NULL THEN 'ready' ELSE 'invalid' END
+                FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'order'
+                AND column_name = 'customFieldsContactemail') AS contact,
             to_regclass('public.mudan_favorite') IS NOT NULL AS favorites,
             to_regclass('public.mudan_follow_up') IS NOT NULL AND
             to_regclass('public.mudan_preference_event') IS NOT NULL AND
             EXISTS (SELECT FROM pg_trigger WHERE tgrelid = 'public.customer'::regclass
                 AND tgname = 'mudan_contact_changed' AND tgenabled = 'O') AS care`, [process.env.SUPERADMIN_USERNAME]);
-        const ready = state.history === history.join(',') && state.campaigns && state.links;
-        const previous = beforeMigration && !state.campaigns && !state.links &&
+        const ready = state.history === history.join(',') && state.contact === 'ready';
+        const previous = beforeMigration && state.contact === null &&
             state.history === history.slice(0,-1).join(',');
-        if (!state.initialized || !state.favorites || !state.care || !(ready || previous)) {
-            throw new Error('Expected the MUDAN administrator, Favorites, customer care and reviewed campaign migration history.');
+        if (!state.initialized || !state.favorites || !state.care || !state.campaigns || !state.links || !(ready || previous)) {
+            throw new Error('Expected the MUDAN administrator, Favorites, customer care, campaigns and reviewed order contact migration history.');
         }
     } finally {
         await check.destroy();

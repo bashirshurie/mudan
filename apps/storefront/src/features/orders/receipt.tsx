@@ -9,7 +9,7 @@ import {Draft} from './draft';
 const GetReceipt = graphql(`
     query GetReceipt($code: String!) {
         orderByCode(code: $code) {
-            code state orderPlacedAt subTotalWithTax shippingWithTax totalWithTax
+            code state orderPlacedAt orderContactEmail subTotalWithTax shippingWithTax totalWithTax
             lines { id quantity linePriceWithTax productVariant { sku name } }
             discounts { amountWithTax }
             shippingLines { shippingMethod { code name } }
@@ -56,6 +56,7 @@ export async function Receipt({code}: {code: string}) {
             </section>
             <section className="sheet totals">
                 <h2>{a('orderSummary')}</h2>
+                {order.orderContactEmail && <p className="break-all">{d('orderContact')} · {order.orderContactEmail}</p>}
                 {order.lines.map(l => <div className="row" key={l.id}>
                     <div>{l.productVariant.name}<small>{l.productVariant.sku} × {l.quantity}</small></div>
                     <Price value={l.linePriceWithTax}/>

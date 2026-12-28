@@ -5,7 +5,8 @@ import {LoginMutation, LoginSession, PrivateLogin, PrivateRegistration, Registra
 
 // Temporary local review trace. Only fixed stage names, result types and flags are logged.
 function trace(stage: string, result: string | boolean) {
-    if (process.env.MUDAN_LOGIN_DIAGNOSTICS === '1' && process.env.NEXT_PUBLIC_SITE_URL === 'http://127.0.0.1:3001') {
+    if (process.env.MUDAN_LOGIN_DIAGNOSTICS === '1' &&
+        ['http://localhost:3001', 'http://127.0.0.1:3001'].includes(process.env.NEXT_PUBLIC_SITE_URL ?? '')) {
         console.info('[shop-login]', stage, result);
     }
 }

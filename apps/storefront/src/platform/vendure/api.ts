@@ -1,4 +1,5 @@
 import {getLocale} from 'next-intl/server';
+import {headers as requestHeaders} from 'next/headers';
 import type {TadaDocumentNode} from 'gql.tada';
 import {print} from 'graphql';
 import {getAuthToken} from './auth-token';
@@ -73,6 +74,10 @@ export async function query<TResult, TVariables>(
     headers[VENDURE_CHANNEL_TOKEN_HEADER] = channelToken || VENDURE_CHANNEL_TOKEN;
 
     const url = new URL(VENDURE_API_URL!);
+    if (document.definitions.some(d => d.kind === 'OperationDefinition' && d.operation === 'mutation')) {
+        const host = (await requestHeaders()).get('host');
+        headers.Origin = host === '127.0.0.1:3001' ? 'http://127.0.0.1:3001' : 'http://localhost:3001';
+    }
     if (languageCode || useAuthToken || token) {
         url.searchParams.set('languageCode', languageCode ?? await getLocale());
     }

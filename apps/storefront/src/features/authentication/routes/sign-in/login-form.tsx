@@ -35,6 +35,7 @@ interface LoginFormProps {
 
 export function LoginForm({redirectTo}: LoginFormProps) {
     const t = useTranslations('Auth');
+    const demo = useTranslations('Demo');
     const locale = useLocale();
     const [isPending, startTransition] = useTransition();
     const [failed, setFailed] = useState(false);
@@ -83,7 +84,7 @@ export function LoginForm({redirectTo}: LoginFormProps) {
     return (
         <Card>
             <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)}>
+                <form method="post" onSubmit={form.handleSubmit(onSubmit)}>
                     <CardContent className="space-y-4">
                         {redirectTo === saveFlow && <p role="status">{t(failed ? 'saveAgain' : 'saveNotice')}</p>}
                         <FormField
@@ -142,6 +143,8 @@ export function LoginForm({redirectTo}: LoginFormProps) {
                         </Button>
                     </CardContent>
                     <CardFooter className="flex flex-col space-y-4 mt-2">
+                        {redirectTo === '/checkout' && !isPending &&
+                            <a className="text-sm underline" href={`/${locale}/checkout`}>{demo('returnCheckout')}</a>}
                         <div className="text-muted-foreground text-sm text-center">
                             {t('noAccount')}{' '}
                             <Link href={registerHref} className="hover:text-primary underline">

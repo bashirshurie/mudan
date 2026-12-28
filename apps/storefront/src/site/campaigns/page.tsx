@@ -71,7 +71,7 @@ export default async function CampaignPage({ params }: PageProps<'/[locale]/camp
             <StructuredData route={'/campaigns/' + slug}/>
             <article className={styles.feature}>
                 {page.preview && (
-                    <Photo src={'http://127.0.0.1:3000/assets/' + page.preview} alt="" className={styles.image} />
+                    <Photo src={'/assets/' + page.preview} alt="" className={styles.image} />
                 )}
                 <div className={styles.copy}>
                     <p className="overline">MUDAN &nbsp; / &nbsp; {so ? 'Xulashada maanta' : 'In focus'}</p>

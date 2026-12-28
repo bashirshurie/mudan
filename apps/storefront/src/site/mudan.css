@@ -1734,6 +1734,10 @@ html:has(.mudan dialog[open]) {
 .mudan .save-actions { display: grid; gap: 12px; max-width: 30rem }
 .mudan .save-actions p { margin-bottom: 10px }
 .mudan .save-actions .link, .mudan .favorite-item .link { min-height: 44px }
+.mudan .checkout-recovery { margin-block: 12px; padding: 16px; border-left: 3px solid var(--wine); background: var(--tint) }
+.mudan .checkout-recovery p { margin-block: 4px 12px }
+.mudan .checkout-recovery .primary { display: inline-flex }
+.mudan .checkout-field .subtle { margin-block: 0 8px }
 .mudan .guest-path { margin: 12px 0; padding: 8px 16px; background: var(--tint) }
 .mudan .guest-path button.link { font-weight: 700; font-size: 1rem; text-align: left }
 .mudan .favorite-list {

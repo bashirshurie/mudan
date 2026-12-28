@@ -1,8 +1,8 @@
 # MUDAN local development
 
-## Phase 09.2 classroom setup
+## Phase 10.3 classroom setup
 
-Use the [Dashboard walkthrough](phase09-2.md) with the existing installation. The changes use the installed Vendure Dashboard, the existing server and the local storefront. No schema migration, asset import or new service is required. Branding is enabled by default at build time. Keep the existing private registration settings and loopback configuration.
+Use the [Dashboard walkthrough](phase09-2.md) with the existing installation. Before the first upgrade, capture a verified private PostgreSQL dump and the matching source revision. The launcher applies migration seven on API startup. Keep the existing private registration settings and loopback configuration.
 
 ## Daily use
 
@@ -45,10 +45,11 @@ Run `.\scripts\launcher-state.test.ps1` to exercise stale records, PID reuse, co
 
 ## Addresses and private access
 
-- Open the [English](http://127.0.0.1:3001/en) or [Somali](http://127.0.0.1:3001/so) storefront. Use the same hostname throughout to keep cookies and account links consistent.
-- Visit the [Dashboard](http://127.0.0.1:3000/dashboard/) on a private screen. Open `apps/server/.env` locally in an editor and use **SUPERADMIN_USERNAME** and **SUPERADMIN_PASSWORD**. Never paste the file into chat, logs, slides or Git. The database login is separate. Editing the file alone cannot reset an existing Vendure account. If you change the password in the Dashboard, update the matching private setting for local tools.
+- Prefer the [English](http://localhost:3001/en) or [Somali](http://localhost:3001/so) storefront and [Dashboard](http://localhost:3000/dashboard/). The [numeric English](http://127.0.0.1:3001/en), [numeric Somali](http://127.0.0.1:3001/so) and [numeric Dashboard](http://127.0.0.1:3000/dashboard/) addresses still work. Keep one browser hostname throughout. Each has separate cookies, bags and sign-ins.
+- Visit the [Dashboard](http://localhost:3000/dashboard/) on a private screen. Open `apps/server/.env` locally in an editor and use **SUPERADMIN_USERNAME** and **SUPERADMIN_PASSWORD**. Never paste the file into chat, logs, slides or Git. The database login is separate. Editing the file alone cannot reset an existing Vendure account. If you change the password in the Dashboard, update the matching private setting for local tools.
 - Select the default channel for the populated catalog and reports. Use **Catalog → Products** for product details, variants, stock and images, **Catalog → Homepage** for merchandising and **Sales → Orders** for simulated payments and fulfillment. The worker processes jobs and generates local email.
-- Vendure serves `/admin-api`, `/shop-api`, `/dashboard/` and `/assets/` on `http://127.0.0.1:3000`. Next.js uses `http://127.0.0.1:3001`. Keep the backend and storefront origins in `CORS_ORIGINS` and the default channel in `apps/storefront/.env.local`.
+- Vendure serves `/admin-api`, `/shop-api`, `/dashboard/` and `/assets/` on port 3000. Next.js serves port 3001 and forwards image paths to the fixed local asset service. Keep `VENDURE_SHOP_API_URL=http://127.0.0.1:3000/shop-api` for server requests. Both services listen on IPv4 loopback only. A browser may try `::1` first and fall back to IPv4. An IPv6-only client needs the numeric IPv4 address.
+- Use the four exact HTTP origins in the server example. The original pair of numeric origins is also accepted and expanded to the same four in memory. No wildcard or LAN address is allowed. The Dashboard follows the browser host and port. Set `NEXT_PUBLIC_SITE_URL=http://localhost:3001` for new installations. The original numeric metadata setting remains valid. Rebuild after changing public settings.
 - The [private customer policy](phase09-1.md) supports immediate local sign-in with a supplied email. With that policy disabled, view account verification and order messages privately in `apps/server/static/email/test-emails`. Use the same browser tab to follow the local verification link when resuming a save. Never share a message containing a token.
 
 ## Permanent data and guards
@@ -62,7 +63,16 @@ The active database was promoted from a clean, offline Phase 05.2 copy. Its syst
 3. `Bilingual1797869900000` updates the catalog and commerce configuration.
 4. `Favorites1797970000000` adds customer and channel scoped Favorites.
 5. `CustomerCare1798000000000` adds follow-ups, preference events and the contact-change trigger.
-6. `Campaigns1798010000000` adds channel campaigns and their order attribution. Only the API pre-migration check accepts the exact preceding five entries with both new tables absent. After migration the API, worker and launcher check require all six and both tables. See [campaign operations and rollback](campaigns.md).
+6. `Campaigns1798010000000` adds channel campaigns and their order attribution. Keep both tables.
+7. `OrderContact1798400000000` adds the nullable `order.customFieldsContactemail` column (180 characters). Only the API pre-migration check accepts the exact preceding six with this column absent. The API, worker and health checks require seven entries and the expected column after migration.
+
+### Order contact and recovery
+
+A new guest may check out normally. An account holder can sign in from checkout or return to the bag without signing in. A matching guest-only address cannot prove identity. Correct a typo, use a different address under your control or contact staff. Never link an old guest record by email. The storefront keeps delivery and payment choices in the tab for the same order. It does not save typed names, email or street in browser storage. Review the details again after authentication.
+
+Signed-in customers can edit the order contact at checkout. The receipt and Account → Orders use the saved value. Sales → Orders → Email details shows the order contact and the linked account email for staff with the corresponding permissions. Older orders have no recorded contact. File-only demo mail continues to use the customer record. A contact address grants no access or consent.
+
+For application rollback, stop the stack and preserve a fresh backup. Revert the affected UI and checkout behavior while keeping the seventh migration, its startup checks and column. Rebuild and check both hosts. The previous six-entry guard rejects a migrated database. Never drop the column or overwrite live data to roll back a view. Restore a private dump only into a separate, approved recovery environment.
 
 Only `apps/server/static/assets/source` and `preview` supply the store’s original and preview files. Keep their database-relative paths. The 17 files in `catalog/` are checked by `scripts/catalog/inputs.sha256.json`. The importer expects existing data and can change it. Do not use import, access or exercise commands to initialize or health-check the installation.
 
@@ -98,7 +108,7 @@ Under **Account → Profile**, a verified customer can choose email and WhatsApp
 
 ## Marketing
 
-Use [Marketing → AI & Search](http://127.0.0.1:3000/dashboard/ai-search) for assistant settings, synonyms, usage and lower limits. The consolidated installation offers opt-in Gemini interpretation. Follow the [Free Tier guide](ai-search.md) for private configuration, restart checks, fallback and rollback. The Git examples keep external processing off.
+Use [Marketing → AI & Search](http://localhost:3000/dashboard/ai-search) for assistant settings, synonyms, usage and lower limits. The consolidated installation offers opt-in Gemini interpretation. Follow the [Free Tier guide](ai-search.md) for private configuration, restart checks, fallback and rollback. The Git examples keep external processing off.
 
 Use [SEO management](seo.md) for localized metadata, search and sharing previews, the page audit and the local sitemap. Leave `MUDAN_SITE_MODE` unset or set it to `local`.
 
@@ -106,7 +116,7 @@ Use **Marketing → Campaigns** for links, content and results. Manage discounts
 
 ## Business reports
 
-Open **Sales → Business reports** in the [Dashboard](http://127.0.0.1:3000/dashboard/business-reports). See the [metric definitions, permissions and classroom walkthrough](business-reports.md). For the populated December example choose a custom range covering 19 December 2026. Current snapshots and relative date windows change over time.
+Open **Sales → Business reports** in the [Dashboard](http://localhost:3000/dashboard/business-reports). See the [metric definitions, permissions and classroom walkthrough](business-reports.md). For the populated December example choose a custom range covering 19 December 2026. Current snapshots and relative date windows change over time.
 
 ## Validation
 
@@ -120,6 +130,7 @@ npm.cmd run upgrade:validate -w storefront
 node --test --test-concurrency=1 scripts/phase05-1.test.mjs scripts/phase05-2.test.cjs scripts/phase06.test.cjs scripts/phase07.test.cjs
 node --test --test-concurrency=1 scripts/phase08.test.cjs
 node --test --test-concurrency=1 scripts/phase09-1.test.cjs
+node --test --test-concurrency=1 scripts/dependency-security.test.cjs scripts/phase10-3.test.cjs
 npm.cmd run check-types -w server
 .\apps\server\node_modules\.bin\tsc.cmd --noEmit -p apps/server/tsconfig.dashboard.json
 npm.cmd run check-types -w storefront

@@ -97,7 +97,7 @@ export function RegistrationForm({ redirectTo }: RegistrationFormProps) {
     return (
         <Card>
             <Form {...form}>
-                <form noValidate onSubmit={form.handleSubmit(onSubmit)}>
+                <form method="post" noValidate onSubmit={form.handleSubmit(onSubmit)}>
                     <CardContent className="space-y-4">
                         {redirectTo === saveFlow && <p role="status">{t('saveNotice')}</p>}
                         <div className="grid grid-cols-2 gap-4">
