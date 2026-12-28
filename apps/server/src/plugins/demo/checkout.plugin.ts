@@ -1,11 +1,12 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
-import { Args, Mutation, Resolver } from '@nestjs/graphql';
+import { Args, Mutation, Parent, ResolveField, Resolver } from '@nestjs/graphql';
 import {
     Allow, ConfigService, Ctx, CustomerService, ID, LanguageCode, Order, OrderByCodeAccessStrategy,
     OrderProcess, OrderService, PaymentMethodHandler, Permission, PluginCommonModule, RequestContext,
     SessionService, ShippingCalculator, Transaction, TransactionalConnection, VendurePlugin,
-    isGraphQlErrorResult, Customer, FulfillmentProcess,
+    isGraphQlErrorResult, Customer, FulfillmentProcess, DefaultGuestCheckoutStrategy, Injector,
 } from '@vendure/core';
+import { GuestCheckoutError, EmailAddressConflictError } from '@vendure/core/dist/common/error/generated-graphql-shop-errors';
 import gql from 'graphql-tag';
 import { z } from 'zod';
 import { deliveryFee } from './rates';
@@ -94,12 +95,62 @@ export const cashHandoff: FulfillmentProcess<string> = {
 };
 
 const name = z.string().trim().min(1).max(60);
-const details = z.object({
+export const details = z.object({
     orderId: z.coerce.string().regex(/^\d+$/), method: z.enum(['mudan-mobile','mudan-cash']),
     scenario: z.enum(['success','decline','error']), shipping: z.enum(['mudan-pickup','mudan-delivery']),
     street: z.string().trim().max(160), firstName: name, lastName: name,
     email: z.email().max(180), review: z.string().max(12000),
 });
+
+// Vendure's default strategy updates an existing guest by email. Protect both the
+// native Shop mutation and demo placement, including a concurrent registration.
+export class DemoGuestStrategy extends DefaultGuestCheckoutStrategy {
+    private connection!: TransactionalConnection;
+
+    override init(injector: Injector) {
+        super.init(injector);
+        this.connection = injector.get(TransactionalConnection);
+    }
+
+    override async setCustomerForOrder(...args: Parameters<DefaultGuestCheckoutStrategy['setCustomerForOrder']>) {
+        const [ctx, order, input] = args;
+        if (ctx.activeUserId) return super.setCustomerForOrder(...args);
+        const repo = this.connection.getRepository(ctx, Customer);
+        await repo.query('LOCK TABLE customer IN SHARE ROW EXCLUSIVE MODE');
+        const existing = await repo.createQueryBuilder('c')
+            .leftJoinAndSelect('c.user', 'u')
+            .where('lower(trim(c.emailAddress)) = :email', { email: input.emailAddress.trim().toLowerCase() })
+            .getOne();
+        if (existing?.user) return new EmailAddressConflictError();
+        if (existing && String(existing.id) !== String(order.customerId)) {
+            return new GuestCheckoutError({ errorDetail: 'Check the guest contact details.' });
+        }
+        return super.setCustomerForOrder(...args);
+    }
+}
+
+declare module '@vendure/core/dist/entity/custom-entity-fields' {
+    interface CustomOrderFields { contactEmail?: string | null }
+}
+
+@Resolver('Order')
+class OrderContactResolver {
+    constructor(private customers: CustomerService) {}
+
+    @ResolveField()
+    async orderContactEmail(@Ctx() ctx: RequestContext, @Parent() order: Order) {
+        const email = order.customFields?.contactEmail;
+        if (!email || order.active || !order.orderPlacedAt) return null;
+        if (ctx.apiType === 'admin') {
+            return ctx.userHasPermissions([Permission.ReadOrder]) ? email : null;
+        }
+        if (ctx.activeUserId) {
+            const owner = await this.customers.findOneByUserId(ctx, ctx.activeUserId);
+            return owner && String(owner.id) === String(order.customerId) ? email : null;
+        }
+        return await receiptAccess.canAccessOrder(ctx, order) ? email : null;
+    }
+}
 
 // A snapshot is a precondition, never a source of prices.
 function snapshot(order: Order) {
@@ -126,7 +177,8 @@ class DemoResolver {
         const locked = await repo.findOne({ where: { id }, lock: { mode: 'pessimistic_write' } });
         if (!locked?.active || locked.state !== 'AddingItems') return { status: 'changed' };
         const user = ctx.activeUserId && await this.customers.findOneByUserId(ctx, ctx.activeUserId);
-        if (user ? String(locked.customerId) !== String(user.id) : String(ctx.session.activeOrderId) !== id) {
+        if (ctx.activeUserId ? !user || String(locked.customerId) !== String(user.id) :
+            String(ctx.session.activeOrderId) !== id) {
             return { status: 'changed' };
         }
         const order = await this.orders.findOne(ctx,id);
@@ -134,13 +186,12 @@ class DemoResolver {
         const shipping = (await this.orders.getEligibleShippingMethods(ctx,id)).find(m => m.code === data.shipping);
         if (!shipping) return { status: 'changed' };
         if (!user) {
-            // Do not let a second guest reuse someone else's customer record.
-            const existing = await this.connection.getRepository(ctx, Customer).findOneBy({emailAddress:data.email.toLowerCase()});
-            if (existing && String(existing.id) !== String(order.customerId)) return { status: 'conflict' };
             const guest = await this.config.orderOptions.guestCheckoutStrategy.setCustomerForOrder(ctx, order, {
                 emailAddress: data.email, firstName: data.firstName, lastName: data.lastName,
             });
-            if (isGraphQlErrorResult(guest)) return { status: 'conflict' };
+            if (isGraphQlErrorResult(guest)) {
+                return { status: guest.errorCode === 'EMAIL_ADDRESS_CONFLICT_ERROR' ? 'signIn' : 'conflict' };
+            }
             await this.orders.addCustomerToOrder(ctx,id,guest);
         }
         if (pickup) {
@@ -169,6 +220,8 @@ class DemoResolver {
                 paid.errorCode === 'PAYMENT_FAILED_ERROR' ? 'error' : 'changed'};
         }
         if (paid.active || !paid.orderPlacedAt) throw new Error('Incomplete demo placement');
+        // Persist only after successful payment, in the same transaction as the receipt.
+        await repo.update(id, { customFields: { contactEmail: data.email } });
         await repo.query(freezeLink, [ctx.session.id, ctx.channelId, id, ctx.activeUserId ?? null]);
         if (!user) await repo.query('INSERT INTO mudan_receipt ("orderId","sessionId") VALUES ($1,$2)',[id,ctx.session.id]);
         await this.sessions.unsetActiveOrder(ctx,ctx.session);
@@ -178,8 +231,14 @@ class DemoResolver {
 
 @VendurePlugin({
     imports: [PluginCommonModule], compatibility: '^3.9.0',
+    dashboard: './dashboard/index.tsx',
+    adminApiExtensions: {
+        schema: gql`extend type Order { orderContactEmail: String }`,
+        resolvers: [OrderContactResolver],
+    },
     shopApiExtensions: {
         schema: gql`
+            extend type Order { orderContactEmail: String }
             input DemoOrderInput {
                 orderId: ID!, method: String!, scenario: String!, shipping: String!, street: String!,
                 firstName: String!, lastName: String!, email: String!, review: String!
@@ -187,7 +246,7 @@ class DemoResolver {
             type DemoPlacement { status: String!, code: String }
             extend type Mutation { placeDemoOrder(input: DemoOrderInput!): DemoPlacement! }
         `,
-        resolvers: [DemoResolver],
+        resolvers: [DemoResolver, OrderContactResolver],
     },
 })
 export class DemoCheckoutPlugin {}

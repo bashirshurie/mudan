@@ -113,7 +113,11 @@ function Logo() {
     return <span className="mudan-admin-mark">MUDAN</span>;
 }
 function Welcome() {
-    return <div className="mudan-welcome">
+    // Keep the native form fallback from serializing credentials in the URL.
+    return <div className="mudan-welcome" ref={node => {
+        const form = node?.closest('form');
+        if (form) form.method = 'post';
+    }}>
         <h1>Store administration</h1>
         <p>Sign in to manage your catalog and orders.</p>
     </div>;

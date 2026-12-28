@@ -12,7 +12,7 @@ Use the [Phase 09.2 walkthrough](docs/phase09-2.md) for sign-in, catalog editing
 
 ## Shopping assistant and intelligent search
 
-Choose **Ask MUDAN** on the [English](http://127.0.0.1:3001/en) or [Somali](http://127.0.0.1:3001/so) storefront. Try [a black abaya in M under $70](http://127.0.0.1:3001/en/search?q=black+abaya+size+M+under+%2470), then remove a filter. The assistant checks live variants and public policies locally. Use [Marketing → AI & Search](http://127.0.0.1:3000/dashboard/ai-search) for bilingual messages, synonyms, feature switches and usage.
+Choose **Ask MUDAN** on the [English](http://localhost:3001/en) or [Somali](http://localhost:3001/so) storefront. Try [a black abaya in M under $70](http://localhost:3001/en/search?q=black+abaya+size+M+under+%2470), then remove a filter. The assistant checks live variants and public policies locally. Use [Marketing → AI & Search](http://localhost:3000/dashboard/ai-search) for bilingual messages, synonyms, feature switches and usage.
 
 The consolidated installation offers **Gemini 3.5 Flash-Lite** on the Free Tier. Shoppers can opt in to preference interpretation in chat or smart search. Open Privacy to opt in for the current tab or revoke access. Local mode is the default. Vendure selects variants and calculates prices locally, including when the provider is offline or limited. The shared caps are 5 attempts per minute and 40 per rolling 24 hours.
 
@@ -24,13 +24,13 @@ See the [Phase 09.1 guide](docs/phase09-1.md) for the local registration option,
 
 ## Search and sharing
 
-Open [Marketing → SEO management](http://127.0.0.1:3000/dashboard/seo) to review English and Somali titles, descriptions, images and page eligibility. See the [SEO walkthrough](docs/seo.md) for previews, permissions and verification. The local demonstration blocks indexing.
+Open [Marketing → SEO management](http://localhost:3000/dashboard/seo) to review English and Somali titles, descriptions, images and page eligibility. See the [SEO walkthrough](docs/seo.md) for previews, permissions and verification. The local demonstration blocks indexing.
 
 ## Digital marketing and campaigns
 
-Open [Marketing → Campaigns](http://127.0.0.1:3000/dashboard/campaigns) to edit bilingual creative, preview an audience and check attributed orders. Use [Marketing → Promotions](http://127.0.0.1:3000/dashboard/promotions) for all discounts. Both the bag and checkout accept Vendure coupons.
+Open [Marketing → Campaigns](http://localhost:3000/dashboard/campaigns) to edit bilingual creative, preview an audience and check attributed orders. Use [Marketing → Promotions](http://localhost:3000/dashboard/promotions) for all discounts. Both the bag and checkout accept Vendure coupons.
 
-The local **Demo · The Hodan Edit** has [English](http://127.0.0.1:3001/en/campaigns/hodan-edit) and [Somali](http://127.0.0.1:3001/so/campaigns/hodan-edit) pages. This example advertises a product without offering a discount. See the [classroom walkthrough, access rules and metrics](docs/campaigns.md). No marketing messages or advertisements are sent.
+The local **Demo · The Hodan Edit** has [English](http://localhost:3001/en/campaigns/hodan-edit) and [Somali](http://localhost:3001/so/campaigns/hodan-edit) pages. This example advertises a product without offering a discount. See the [classroom walkthrough, access rules and metrics](docs/campaigns.md). No marketing messages or advertisements are sent.
 
 ## What this baseline preserves
 
@@ -44,6 +44,8 @@ The local **Demo · The Hodan Edit** has [English](http://127.0.0.1:3001/en/camp
 
 ## One local installation
 
+Use localhost for the demo. The equivalent 127.0.0.1 browser addresses work independently. Keep the same hostname when signing in and checking out.
+
 Use Windows PowerShell under the account that owns the project. The root launcher starts the consolidated store. All changes persist locally, including classroom orders, stock movements, saved products, customer care and preferences.
 
 ```powershell
@@ -54,11 +56,11 @@ Set-Location -LiteralPath 'C:\Projects\MUDAN'
 
 | Service | Address |
 | --- | --- |
-| Next.js | [English](http://127.0.0.1:3001/en) · [Somali](http://127.0.0.1:3001/so) |
-| Vendure and its queue worker | [Shop API](http://127.0.0.1:3000/shop-api) · [Admin API](http://127.0.0.1:3000/admin-api) |
-| Dashboard served by Vendure | [Sign in](http://127.0.0.1:3000/dashboard/) · [Business reports](http://127.0.0.1:3000/dashboard/business-reports) |
+| Next.js | [English](http://localhost:3001/en) · [Somali](http://localhost:3001/so) |
+| Vendure and its queue worker | [Shop API](http://localhost:3000/shop-api) · [Admin API](http://localhost:3000/admin-api) |
+| Dashboard served by Vendure | [Sign in](http://localhost:3000/dashboard/) · [Business reports](http://localhost:3000/dashboard/business-reports) |
 | Native PostgreSQL 18.7 | `127.0.0.1:55434` · `mudan` · `public` |
-| Uploads | `apps/server/static/assets` served at `http://127.0.0.1:3000/assets/` |
+| Uploads | `apps/server/static/assets` served at `http://localhost:3000/assets/` |
 
 Use `.\MUDAN.ps1 status`, `.\MUDAN.ps1 restart` and `.\MUDAN.ps1 stop` for the whole system. The Dashboard uses the same port as the backend. See [local development](docs/local-development.md) for private administrator access, rebuilds, troubleshooting and offline recovery files.
 

@@ -14,7 +14,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Readiness check failed' }
 
 Expect the Dashboard on port 3000, one worker, both storefront languages on 3001 and a passing catalog search. Use [local development](local-development.md) for recovery, the stop and rebuild sequence, and private administrator access. A new checkout lacks the installed catalog, uploads, accounts and database. Never initialize or import over this installation.
 
-Sign in privately at [MUDAN](http://127.0.0.1:3000/dashboard/) before sharing the screen. Use the default channel. Close personal tabs and avoid projecting identifiers, customer contact records or System settings. Use sanitized screenshots for those pages. Session and display preferences can persist even when you only browse. The review ZIP contains examples from isolated test data.
+Sign in privately at [MUDAN](http://localhost:3000/dashboard/) before sharing the screen. Use the default channel. Close personal tabs and avoid projecting identifiers, customer contact records or System settings. Use sanitized screenshots for those pages. Session and display preferences can persist even when you only browse. The review ZIP contains examples from isolated test data.
 
 ## Five-minute walkthrough
 
@@ -24,7 +24,7 @@ Sign in privately at [MUDAN](http://127.0.0.1:3000/dashboard/) before sharing th
 4. **Sales → Orders.** Choose a queue for its recent orders. The full table keeps independent search and state filters. Open the details and check the payment and fulfillment history. All collection is simulated. Cash may ship while authorized. Record simulated cash collection before delivery. Practice state changes only with isolated orders. They affect inventory and reports.
 5. **Sales → Business reports.** Use a custom date such as 19 December 2026 with USD. Compare placed value, order count, average order and simulated net collected. Check the daily values and previous period. See [definitions](business-reports.md) for eligibility, refunds and rounding. Do not describe net receipts as profit.
 6. **Customers and Marketing.** Check account status, contact availability, latest permitted orders and follow-ups privately. Registration does not establish mailbox verification. A group records membership. It gives no consent to send marketing. Keep memberships, promotions and campaign publications unchanged.
-7. **Storefront.** Open [English](http://127.0.0.1:3001/en) and [Somali](http://127.0.0.1:3001/so). Search the catalog, open a product and try Ask MUDAN in local mode. Use Escape and reopen it. Use synthetic shoppers for signup, Favorites, bag and checkout. Follow the [private registration guide](phase09-1.md). Do not carry demo exemptions into another environment.
+7. **Storefront.** Open [English](http://localhost:3001/en) and [Somali](http://localhost:3001/so). Search the catalog, open a product and try Ask MUDAN in local mode. Use Escape and reopen it. Use synthetic shoppers for signup, Favorites, bag and checkout. Follow the [private registration guide](phase09-1.md). Do not carry demo exemptions into another environment.
 
 ## Rehearsal and recovery
 

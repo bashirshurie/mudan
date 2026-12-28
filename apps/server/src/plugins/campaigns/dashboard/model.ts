@@ -83,7 +83,8 @@ export function blank(): Campaign {
 export function creative(c: Campaign, language: 'so' | 'en', coupon?: string) {
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(c.slug) || c.slug.length > 80 || !Object.keys(media).includes(c.medium))
         return;
-    const link = `http://127.0.0.1:3001/${language}/campaigns/${c.slug}?utm_source=mudan&utm_medium=${c.medium}&utm_campaign=${c.slug}`;
+    const host = globalThis.location?.hostname === '127.0.0.1' ? '127.0.0.1' : 'localhost';
+    const link = `http://${host}:3001/${language}/campaigns/${c.slug}?utm_source=mudan&utm_medium=${c.medium}&utm_campaign=${c.slug}`;
     const { title, message, cta } = c[language];
     const code = coupon
         ? (language === 'so' ? 'Ka hubi markaad dalbanayso' : 'Check at checkout') + ' · ' + coupon

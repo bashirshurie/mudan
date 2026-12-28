@@ -39,14 +39,14 @@ async function run() {
         const shop = parseEnv(fs.readFileSync(path.join(root, 'apps/storefront/.env.local'), 'utf8'));
         if ((shop.MUDAN_SITE_MODE ?? 'local') !== 'local' || process.env.MUDAN_SITE_MODE && process.env.MUDAN_SITE_MODE !== 'local' ||
             shop.VENDURE_SHOP_API_URL !== 'http://127.0.0.1:3000/shop-api' ||
-            shop.NEXT_PUBLIC_SITE_URL !== 'http://127.0.0.1:3001' ||
+            !['http://localhost:3001', 'http://127.0.0.1:3001'].includes(shop.NEXT_PUBLIC_SITE_URL) ||
             shop.VENDURE_CHANNEL_TOKEN !== '__default_channel__' || !shop.REVALIDATION_SECRET) {
             throw new Error('Check the permanent storefront settings in apps/storefront/.env.local');
         }
         if (service === 'check') {
             const {config} = load('./dist/vendure-config.js');
             await load('./dist/local-database.js').verifyLocalDatabase(config);
-            console.log('Verified PostgreSQL identity, administrator and six migrations.');
+            console.log('Verified PostgreSQL identity, administrator and seven migrations.');
         }
         return;
     }

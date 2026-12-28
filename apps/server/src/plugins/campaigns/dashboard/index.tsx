@@ -40,7 +40,7 @@ function Preview({ item, data }: { item: Campaign; data: Data }) {
                 ))}
             </div>
             <article lang={locale}>
-                {image && <img src={'http://127.0.0.1:3000/assets/' + image.preview} alt="" />}
+                {image && <img src={'/assets/' + image.preview} alt="" />}
                 <div>
                     <small>M U D A N</small>
                     <h3>{text.title || '…'}</h3>

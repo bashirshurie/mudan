@@ -14,7 +14,12 @@ export async function loginAction(prevState: { error?: string } | undefined, for
     const redirectTo = formData.get('redirectTo') as string | null;
 
     const before = await readBag().catch(() => null);
-    const result = await customerSession(username.trim().toLowerCase(), password);
+    if (typeof username !== 'string' || typeof password !== 'string' || !password) {
+        return {error: t('invalidCredentials')};
+    }
+    // Never forward API exception text or login variables to the client or action logs.
+    const result = await customerSession(username.trim().toLowerCase(), password).catch(() => null);
+    if (!result) return {error: t('unexpectedError')};
     if (result.token === undefined) return {error: t(result.error)};
     const saving = redirectTo === saveFlow;
     const notice = await afterAuth(result.token, result.signedIn ? null : before, saving ? intent : undefined);

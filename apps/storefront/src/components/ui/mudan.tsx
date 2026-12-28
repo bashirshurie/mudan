@@ -2,6 +2,7 @@
 import {useTranslations} from 'next-intl';
 
 import Image from 'next/image';
+import {localAsset} from '@/platform/vendure/asset';
 import {useId, useLayoutEffect, useRef, useState, type ReactNode} from 'react';
 import paths from './icon-paths.json';
 
@@ -66,7 +67,7 @@ export function Photo({src, alt, className, eager}: {eager?: boolean; src?: stri
     const t = useTranslations('Controls');
     const [broken, setBroken] = useState('');
     if (!src || broken === src) return <span className="missing" role="img" aria-label={alt}>{t('missing')}</span>;
-    return <Image src={src} loading={eager ? 'eager' : 'lazy'} unoptimized width={557} height={697} alt={alt} className={className}
+    return <Image src={localAsset(src)} loading={eager ? 'eager' : 'lazy'} unoptimized width={557} height={697} alt={alt} className={className}
         onError={() => setBroken(src)}/>;
 }
 

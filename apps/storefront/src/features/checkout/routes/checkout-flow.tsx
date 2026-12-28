@@ -22,12 +22,17 @@ export default function CheckoutFlow({order, addresses, shippingMethods, payment
     const d = useTranslations('Demo');
     const locale = useLocale();
     const router = useRouter();
+    // Cross the authentication boundary with a fresh document. A prefetched
+    // sign-in page can otherwise reuse a form without its checkout destination.
+    const signIn = `/${locale}/sign-in?redirectTo=/checkout`;
+    const register = `/${locale}/register?redirectTo=/checkout`;
     const bag = useBag();
     const key = 'mudan.checkout.' + order.id;
     const [choices, setChoices] = useState(defaults);
     const [review, setReview] = useState<Awaited<ReturnType<typeof quoteDelivery>>>(null);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
+    const recovery = useRef<HTMLDivElement>(null);
     const lock = useRef(false);
     const form = useRef<HTMLFormElement>(null);
     const [attempted, setAttempted] = useState(false);
@@ -43,6 +48,9 @@ export default function CheckoutFlow({order, addresses, shippingMethods, payment
             if (saved) setChoices({shipping:saved.shipping, method:saved.method, scenario:saved.scenario});
         } catch { /* Storage can be unavailable. */ }
     }, [key]);
+    useEffect(() => {
+        if (error === 'signIn' || error === 'conflict') recovery.current?.focus();
+    }, [error]);
     function choose(patch: Partial<typeof defaults>) {
         const next = {...choices, ...patch};
         setChoices(next);
@@ -91,7 +99,7 @@ export default function CheckoutFlow({order, addresses, shippingMethods, payment
         const result = await submitDemo({...contact, ...choices, orderId:order.id,
             street: delivery ? contact.street : '',
             review: JSON.stringify([total,fee,review.lines.map(l => [l.id,l.quantity,l.linePriceWithTax]).sort()]),
-        });
+        }).catch(() => ({status: 'error', code: null}));
         if (result.code) {
             try {sessionStorage.removeItem(key);} catch { /* Optional. */ }
             window.location.replace('/' + locale + '/order-confirmation/' + encodeURIComponent(result.code));
@@ -106,13 +114,18 @@ export default function CheckoutFlow({order, addresses, shippingMethods, payment
     function field(key: keyof typeof contact, label: string) {
         const issue = issues[key];
         const id = 'checkout-' + key;
+        const orderEmail = !!customer && key === 'email';
         return <div key={key} className="checkout-field">
             <label htmlFor={id}>{label}</label>
             <input id={id} name={key} placeholder={{firstName: 'Ali', lastName: 'Ahmed', email: 'ali@example.com', street: locale === 'so' ? 'Wadada Maka Al-Mukarama, Muqdisho' : 'Maka Al-Mukarama Road, Mogadishu'}[key]} aria-invalid={issue ? true : undefined}
-                aria-describedby={issue ? id + '-error' : undefined} required type={key === 'email' ? 'email' : 'text'}
-                readOnly={!!customer && key === 'email'} value={contact[key]}
+                aria-describedby={issue ? id + '-error' : orderEmail ? id + '-help' : undefined}
+                required type={key === 'email' ? 'email' : 'text'} value={contact[key]}
                 maxLength={key === 'email' ? 180 : key === 'street' ? 160 : 60}
-                onChange={e => setContact({...contact,[key]:e.target.value})}/>
+                onChange={e => {
+                    if (key === 'email') setError('');
+                    setContact({...contact,[key]:e.target.value});
+                }}/>
+            {orderEmail && <p id={id + '-help'} className="subtle">{d('contactHelp')}</p>}
             {issue && <span id={id + '-error'} className="field-error">{t(issue)}</span>}
         </div>;
     }
@@ -123,7 +136,7 @@ export default function CheckoutFlow({order, addresses, shippingMethods, payment
             <section className="sheet">
                 {review ? <>
                     <h2>{t('contactInformation')}</h2>
-                    <p>{contact.firstName} {contact.lastName}<br/>{contact.email}</p>
+                    <p>{contact.firstName} {contact.lastName}<br/>{d('orderContact')} · {contact.email}</p>
                     <h2>{t('deliveryMethod')}</h2>
                     <p>{shipping?.name} · {shipping?.description}</p>
                     {delivery && <p>{contact.street}, {d('city')}</p>}
@@ -135,15 +148,27 @@ export default function CheckoutFlow({order, addresses, shippingMethods, payment
                         <button type="button" className="link" onClick={() => document.getElementById('checkout-firstName')?.focus()}>
                             {d('guest')}
                         </button>
-                        <div><Link className="link" href="/sign-in?redirectTo=/checkout">{d('signIn')}</Link>
-                            {' · '}<Link className="link" href="/register?redirectTo=/checkout">{d('createAccount')}</Link></div>
+                        <div><a className="link" href={signIn}>{d('signIn')}</a>
+                            {' · '}<a className="link" href={register}>{d('createAccount')}</a></div>
                     </div>}
                     {Object.keys(issues).length > 0 &&
                         <p role="alert" className="validation-summary">{t('checkFields')}</p>}
                     <div className="contact-fields">
                         {field('firstName',t('firstName'))}{field('lastName',t('lastName'))}
                     </div>
-                    {field('email',t('emailAddress'))}
+                    {field('email',customer ? d('orderContact') : t('emailAddress'))}
+                    {!customer && (error === 'signIn' || error === 'conflict') &&
+                        <div ref={recovery} role="alert" tabIndex={-1} className="checkout-recovery">
+                            {error === 'signIn' ? <>
+                                <strong>{d('accountQuestion')}</strong>
+                                <p>{d('checkoutLogin')}</p>
+                                <a className="primary" href={signIn}>{d('signIn')}</a>
+                            </> : <>
+                                <p>{d('conflict')}</p>
+                                <button type="button" className="link"
+                                    onClick={() => document.getElementById('checkout-email')?.focus()}>{d('reviewEmail')}</button>
+                            </>}
+                        </div>}
                     <fieldset><legend>{t('deliveryMethod')}</legend>
                         {shippingMethods.map(m => <label key={m.code} className="method">
                             <input type="radio" name="shipping" value={m.code} checked={choices.shipping === m.code}
@@ -183,7 +208,8 @@ export default function CheckoutFlow({order, addresses, shippingMethods, payment
                 <div className="row total" aria-live="polite">{t('total')} ({order.currencyCode})<Price value={total}/></div>
                 {!review && <CouponControls codes={order.couponCodes} disabled={busy} checkout/>}
                 <p className="subtle">{d('policy')}</p>
-                {(error || changed) && <p role="alert" className="error">{d(error || 'changed')}</p>}
+                {((error && !['signIn','conflict'].includes(error)) || changed) &&
+                    <p role="alert" className="error">{d(changed ? 'changed' : error)}</p>}
                 <button type="submit" disabled={busy || bag.busy || changed || !shipping || !payment} className="primary full">
                     {busy ? d('working') : review ? d('place') : t('continueToReview')}
                 </button>
